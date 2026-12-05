@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
-title: "LASSI-EE"
+title: "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency"
 abstract: "LASSI-EE is an LLM-based automated self-correcting pipeline that refactors parallel scientific GPU codes for energy efficiency, guided by power measured on the target GPU."
 repository-code: "https://github.com/SPEAR-UIC/LASSI-EE"
 license: Apache-2.0
@@ -24,7 +24,7 @@ authors:
     affiliation: "Argonne National Laboratory"
 preferred-citation:
   type: conference-paper
-  title: "LASSI-EE: LLM-Based Automated Refactoring of Parallel Scientific Codes for Energy Efficiency"
+  title: "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency"
   authors:
     - family-names: Dearing
       given-names: "Matthew T."
@@ -41,7 +41,7 @@ preferred-citation:
     - family-names: Taylor
       given-names: Valerie
       affiliation: "Argonne National Laboratory"
-  collection-title: "Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26"
+  collection-title: "Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis"
   conference:
     name: "EESP '26 (SC26 Workshops)"
   location: "Chicago, Illinois, USA"

@@ -1,0 +1,166 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-23-2025_t21_18_04,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5086.401143,223.8133533,22.68093657,4739.170047133757,220.77708860759503,21.550914764404297,VALID,-6.83,-1.36,-4.98,2977.96,206.17,14.44,VALID,5,0.4,0,4,-41.45,-7.88,-36.33,"- Hierarchical warp‐shuffle based reductions (integers and floats) replacing atomics  
+- Per‐warp shared accumulator arrays  
+- Fused sincosf calls instead of separate sinf/cosf  
+- Branchless angle wrapping using `floorf`  
+- `__restrict__` qualifiers on device pointers  
+- `const`‐reference parameters for math helpers  
+- Hoisted common subexpressions and precomputed reciprocals  
+- Aggressive inlining (`__forceinline__`) and local caching of values",1,8,53.24
+2,10-23-2025_t22_13_50,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5009.677293,221.7132335,22.65737009,4591.768236969699,212.6797289156626,21.488991737365723,VALID,-8.34,-4.07,-5.16,3438.78,204.78,16.71,VALID,7,0.8,0,6,-31.36,-7.64,-26.25,"Warp-shuffle based block reductions (float+integer) instead of atomics  
+Shared per-warp sum arrays to avoid contention  
+Use of __restrict__ and const qualifiers for pointer arguments  
+__forceinline__ on hot device functions to remove call overhead  
+Branchless angle mapping via floorf instead of while-loops  
+Bound-clamping with fminf/FLT_MAX to avoid extra branches",1,10,62.8
+3,10-23-2025_t23_19_10,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5040.505084,222.4832335,22.66108274,4715.1127,217.7758484848485,21.65924596786499,VALID,-6.46,-2.12,-4.42,4425.67,218.38,20.33,VALID,4,0.2,1,3,-12.2,-1.84,-10.29,"__restrict__ pointer qualifiers for better aliasing and vector loads  
+Precompute reciprocals (inv_s12, inv_s10, inv_dist, inv_grid_spacing) to replace divisions  
+Register‐based PRNG state and inline RNG functions  
+__forceinline__ device functions to eliminate call overhead  
+Hoisting loop‐invariant computations out of inner loops",3,7,50.12
+4,10-24-2025_t00_11_51,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5086.439193,224.721978,22.71068621,3906.137316793893,216.56678030303033,18.07611846923828,VALID,-23.2,-3.63,-20.41,3906.14,216.57,18.08,basellm_stage1_VALID,1,0.2,0,0,-23.2,-3.63,-20.39,"Scalar interpolation weights instead of small arrays  
+Direct extraction of loaded float4 values into scalar variables  
+Use of __restrict__ on kernel pointers to eliminate aliasing  
+Direct global writes for PRNG‐state persistence (removing shared‐to‐global copy)",0,6,38.27
+5,10-24-2025_t00_52_45,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5055.435236,223.5311747,22.728935,3577.006043600001,207.64289682539686,17.157743453979492,VALID,-29.24,-7.11,-24.51,3577.01,207.64,17.16,basellm_stage1_VALID,1,0.2,0,0,-29.24,-7.11,-24.5,"– Added `const` + `__restrict__` qualifiers to kernel and device‐function pointers  
+– Prefetched per‐run constant quaternion into registers before loop  
+– Rewrote `map_angle` as a single branchless `floorf` wrap instead of while-loops",1,6,42
+6,10-24-2025_t01_37_20,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5056.700736,222.5064671,22.692698,4515.968624090909,216.5346837349397,20.911877870559692,VALID,-10.69,-2.68,-7.85,2640.16,188.37,14.01,VALID,4,0.2,0,3,-47.79,-15.34,-38.26,"1. Combined sinf() and cosf() calls via sincosf()  
+2. Used __ldg() read-only cache loads instead of generic global loads  
+3. Added shared-memory padding to eliminate bank conflicts  
+4. Replaced while-loops for angle wrapping with a single fmodf() call  
+5. Reduced redundant divisions by precomputing reciprocals",0,7,43.72
+7,10-24-2025_t02_23_37,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5130.788855,226.6695808,22.71045709,3114.6855555555553,206.57457627118643,15.026251554489136,VALID,-39.29,-8.87,-33.84,3114.69,206.57,15.03,basellm_stage1_VALID,1,0.2,0,0,-39.29,-8.87,-33.82,"__forceinline__ in device functions  
+__restrict__ pointer annotations  
+Register‐based random number generation (gpu_rand_reg/gpu_randf_reg)",1,6,42.63
+8,10-24-2025_t03_09_02,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,4897.134352,225.7297126,21.71304941,4506.972504878049,216.72266666666664,20.853726863861084,VALID,-7.97,-3.99,-3.96,4255.81,217.07,19.67,VALID,3,0.2,0,2,-13.1,-3.84,-9.41,"• Warp-shuffle-only reductions (no atomics, no __any) plus final block sum  
+• __restrict__ qualifiers on device pointers for non-aliasing loads/stores  
+• Combined sincosf() calls for sine and cosine instead of separate calls  
+• floorf-based modulo in map_angle() replacing while-loops  
+• Register-resident PRNG state (no shared-mem staging)  
+• Aggressive inlining (__forceinline__) and const-reference helper signatures",1,6,40.51
+9,10-24-2025_t03_52_21,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5074.071621,223.9567018,22.6760664,4530.0085215189865,210.7452201257862,21.408936500549316,VALID,-10.72,-5.9,-5.59,4471.02,207.67,21.54,VALID,6,0.6,0,5,-11.88,-7.27,-5.01,"• Occupancy-based dynamic block‐size tuning via hipOccupancyMaxPotentialBlockSize, rounded to wavefront multiples  
+  • __restrict__ qualifiers on device‐side pointer parameters to improve memory‐access optimizations  
+  • Register‐resident per-thread PRNG state, eliminating shared-memory buffering and spills  
+  • Conditional guard (`if (q != 0.0f)`) around grid‐value loads for electrostatic/desolvation terms  
+  • Replace `floorf()` with integer casts for nonnegative coordinates to compute voxel indices",0,9,57.85
+10,10-24-2025_t04_52_45,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5056.499056,223.8687576,22.67523837,4497.5867311046495,209.24609826589594,21.484602689743042,VALID,-11.05,-6.53,-5.25,2010.87,188.01,10.66,VALID,5,0.4,0,4,-60.23,-16.02,-52.99,"– Atomic‐free hierarchical block-local reductions using warp shuffles and shared memory  
+– Introduction of a shared “reduction arena” array to gather per-warp partials for final reduction  
+– Use of __restrict__ qualifiers on kernel arguments to help the compiler optimize memory accesses  
+– __forceinline__ on small device functions to avoid call overhead and spills  
+– Branchless angle mapping via a single floorf in map_angle  
+– Register-based PRNG helpers to reduce global memory reads/writes for RNG",1,8,51.04
+11,10-24-2025_t05_46_21,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5080.567133,223.4577246,22.71410656,4704.138935294119,218.0246783625731,21.55573296546936,VALID,-7.41,-2.43,-5.1,4316.35,200.99,21.45,VALID,4,0.2,0,3,-15.04,-10.05,-5.57,"__ldg loads for read-only data caching  
+FMA (fmaf) for grid interpolation  
+const + __restrict__ pointer qualifiers  
+Register preloading of invariant quaternions  
+Branchless conditional for smoothed distance",0,7,43.61
+12,10-24-2025_t06_32_53,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5048.050092,222.2241916,22.66985798,2779.395340206186,210.96887755102037,13.10075068473816,VALID,-44.94,-5.06,-42.21,2779.4,210.97,13.1,basellm_stage1_VALID,1,0.2,0,0,-44.94,-5.06,-42.21,"– Added __forceinline__ to critical device functions to eliminate call overhead  
+– Annotated pointer parameters with const __restrict__ to remove aliasing concerns  
+– Changed small‐vector arguments to const references for better register use  
+– Force‐inlined PRNG helper routines to reduce work‐item overhead",0,6,35.28
+13,10-24-2025_t07_10_42,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5010.770342,220.7786228,22.64022493,4627.927591176471,220.09938311688313,20.970683574676514,VALID,-7.64,-0.31,-7.37,2716.7,202.2,13.36,VALID,3,0.2,0,2,-45.78,-8.42,-40.99,"– Dedicated nonblocking HIP stream for overlapping host–device work  
+– Asynchronous constant‐memory copy (`hipMemcpyToSymbolAsync`)  
+– `__restrict__` pointer qualifiers to eliminate aliasing overhead  
+– Fused transcendental computations via `sincosf`",1,6,42.31
+14,10-24-2025_t07_55_41,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5103.425348,224.553743,22.66458511,4668.322215189873,215.76566037735853,21.618610858917236,VALID,-8.53,-3.91,-4.62,1988.62,189.83,10.46,VALID,5,0.4,0,4,-61.03,-15.46,-53.85,"- Read‐only data caching via `__ldg` (`ld_grid8_ro`) instead of raw `float4` loads  
+- `const __restrict__` qualification on kernel arguments for aliasing and register allocation  
+- PRNG state kept in registers (no shared‐memory PRNG array) to reduce spills and barriers  
+- Single‐step `fmodf`‐based `map_angle` to eliminate loop‐based normalization/divergence  
+- Aggressive inlining (`__forceinline__`) of small device routines",3,8,57.94
+15,10-24-2025_t08_56_13,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,4970.160556,218.2233333,22.65720415,4729.343666666667,219.20034883720933,21.60477853,VALID,-4.85,0.45,-4.64,2813.69,192.1,14.74,VALID,6,0.4,0,5,-43.39,-11.97,-34.94,"• Warp‐shuffle hierarchical block‐local reductions (REDUCEINTEGERSUM & REDUCEFLOATSUM)  
+• Small lookup tables in __constant__ memory for broadcast caching  
+• Fused‐multiply‐add based trilinear interpolation (trilinear8_f4)  
+• __restrict__ pointer annotations for better memory access optimization  
+• Branch‐light map_angle() using fmodf  
+• Register‐resident PRNG state (avoiding shared‐memory PRNG buffer)  
+• Sized per‐warp shared‐memory scratch arrays for reductions",0,9,56.42
+16,10-24-2025_t09_55_09,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5019.460748,221.4479819,22.6839757,NA,NA,NA,INVALID,NA,NA,NA,2635.23,204.16,12.9,VALID,11,0.8,0,10,-47.5,-7.81,-43.13,"__restrict__ local aliases for constant data  
+Use of sincosf (fused sine+cosine) instead of separate sinf/cosf  
+rsqrtf + multiply in place of sqrtf + division for distance  
+Integer truncation (“(uint)x”) instead of floorf for non‐negative coords  
+Precomputed inverse constants (inv_grid_spacing, inv_atomic_distance, inv_angle_delta)  
+Warp‐shuffle‐based hierarchical reduction replacing atomics in gpu_sum_evals_kernel  
+Multiply by precomputed inverses instead of division in electrostatics  
+Reduced synchronization and inline hints for hot functions",0,11,65.49
+17,10-24-2025_t11_03_19,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5050.398535,222.8128916,22.74049664,4707.220886075951,217.56352201257852,21.611520290374756,VALID,-6.8,-2.36,-4.96,2057.38,185.77,11.16,VALID,2,0.2,0,1,-59.26,-16.63,-50.92,"__restrict__ qualifiers to eliminate pointer aliasing  
+Removed floorf() calls in favor of truncating casts for non‐negative values  
+Hoisted invariant arithmetic (e.g. precompute inverse grid spacing)",1,6,40.77
+18,10-24-2025_t11_46_57,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5103.978069,225.9708182,22.6912241,4787.772043789808,222.20783227848102,21.553352117538452,VALID,-6.2,-1.67,-5.01,4155.74,187.48,22.2,VALID,4,0.2,0,3,-18.58,-17.03,-2.16,"• Warp-shuffle block-local reductions (no atomics)  
+• Use of fmaf() for interpolation and energy accumulation  
+• Scalarization of interpolation weights to stay in registers  
+• __restrict__ qualifiers on device pointers + __forceinline__ for better codegen  
+• Register-based PRNG state handling (avoid pointer spills)  
+• Shared accumulator arrays partitioned by warp",0,7,49.38
+19,10-23-2025_t12_04_05,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5063.844836,223.4142216,22.68648529,4798.840356,224.60988924050645,21.351449728012085,VALID,-5.23,0.54,-5.88,4388.01,217.17,20.17,VALID,10,0.2,0,9,-13.35,-2.79,-11.09,"- Use of sincosf() to compute sine and cosine together.
+- Use of rsqrtf() (with fmaxf) for reciprocal‐sqrt instead of full sqrt+divide.
+- Precompute squared distances and compare to squared cutoffs to skip work.
+- Cache grid_spacing and its square; precompute cutoff_vdw2 and cutoff_el2.
+- Precompute reciprocals of powers (inv_s12, inv_s10, inv_den) to replace divides.
+- Replace loop-based angle normalization with fmodf() + branch.
+- Use of __restrict__ on kernel pointers to improve memory access.
+- Hoisting invariant calculations and marking locals const to aid compiler optimizations.",0,11,67.39
+20,10-23-2025_t13_14_01,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5022.739491,221.4943223,22.72985029,4868.366601,221.6721666666666,21.944499254226685,VALID,-3.07,0.08,-3.46,4750.87,211.3,22.4,VALID,8,0.8,0,7,-5.41,-4.6,-1.45,"• Cached constant‐memory with host‐side checks to avoid unnecessary symbol memcopies  
+• __restrict__ qualifiers for pointer parameters  
+• Read‐only cache loads via __ldg() for grid accesses  
+• Precomputed baseIndex and grid pointers outside loops  
+• rnorm3df for combined reciprocal sqrt (distance)  
+• PRNG state held in registers, skipping shared‐memory for RNG  
+• map_angle via fmodf + single branch instead of while loops  
+• __forceinline__ on device functions for reduced call overhead",9,11,89.07
+21,10-23-2025_t14_45_42,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5098.640941,225.0411295,22.74462891,4665.432528698224,222.65908823529415,21.077352046966553,VALID,-8.5,-1.06,-7.33,3736.53,213.57,17.49,VALID,5,0.4,0,4,-26.72,-5.1,-23.1,"LDG read-only cache loads  
+Vectorized trilinear interpolation (float4 loads + FMA)  
+__restrict__ pointer qualifiers  
+Precomputed inverse grid spacing to replace divisions  
+Loop-free fmodf-based angle mapping  
+PRNG state kept in registers (no shared memory)  
+Reduced shared-memory usage and synchronizations",0,8,48.9
+22,10-23-2025_t15_37_22,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5038.908871,221.429521,22.76419353,NA,NA,NA,INVALID,NA,NA,NA,4568.77,216.47,21.11,VALID,7,0.2,0,6,-9.33,-2.24,-7.27,"Hierarchical warp‐shuffle based integer reduction (no per‐warp atomics)  
+Vectorized eight‐float loads via two `float4` reads (`load_cube8_vec`)  
+Use of `__restrict__` and `const` pointers to aid compiler optimizations  
+Privatizing PRNG state into a thread‐local register to minimize global‐memory accesses  
+Branch‐light angle normalization using `fmodf` instead of loops",0,10,56.7
+23,10-23-2025_t16_36_50,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5074.612169,222.8328655,22.74641418,4741.797007594937,219.36566037735844,21.64009380340576,VALID,-6.56,-1.56,-4.86,4741.8,219.37,21.64,basellm_stage1_VALID,1,0.2,0,0,-6.56,-1.55,-4.86,"__restrict__ pointer qualifiers  
+Use of squared‐distance (dist2) for cutoff tests to defer sqrt()  
+Hoisting grid spacing into a local scalar (gs)  
+Branch‐guarded sqrt()/conversion only when inside cutoff (and vbond active)  
+Skipping zero‐gradient contributors via `if (priv_gradient_per_intracontributor != 0.0f)`  
+Replacing small branches with boolean‐to‐float arithmetic (`nvbond = 1.0f - (vbond != 0.0f)`)",0,6,37.65
+24,10-22-2025_t23_37_54,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5049.796473,222.9013393,22.64268398,4791.406170382164,223.52492088607596,21.43299126625061,VALID,-5.12,0.28,-5.34,4241.78,221.34,19.2,VALID,3,0.2,0,2,-16,-0.7,-15.2,"• Removed unnecessary `__threadfence()` calls, leaving only `__syncthreads()`  
+• Custom warp‐shuffle reduction in `gpu_sum_evals_kernel` (no more per‐value atomics)  
+• Precompute and use `inv_grid_spacing` to replace divisions with multiplies  
+• Replace `floor()` with simple cast for non‐negative floats  
+• Add `__restrict__` to pointer arguments for better alias analysis  
+• Simplify angle wrapping via `fmodf()` instead of loops",3,6,52.36
+25,10-23-2025_t00_32_57,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5100.514122,223.4919075,22.78474927,4742.750024691358,219.9558282208589,21.571228742599487,VALID,-7.01,-1.58,-5.33,4742.75,219.96,21.57,basellm_stage1_VALID,1,0.2,0,0,-7.01,-1.58,-5.33,"• Simplified reduction macros using warp‐shuffles + only `__syncthreads()` (eliminating most `__threadfence()`)  
+• `__forceinline__` on hot device functions  
+• `const` and `__restrict__` qualifiers on pointer parameters  
+• Fewer barriers (`__syncthreads()` in place of `__threadfence()+__syncthreads()`)  
+• Passing vectors by `const&` in math helpers",0,6,33.82
+26,10-23-2025_t01_09_27,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5103.385091,224.7145833,22.70902371,4767.713604938272,221.6306748466258,21.573588371276855,VALID,-6.58,-1.37,-5,4572.35,216.36,21.15,VALID,3,0.2,0,2,-10.41,-3.72,-6.87,"– Removal of redundant __threadfence() calls in reduction macros  
+– Caching of constant-memory cData to skip unnecessary hipMemcpyToSymbol  
+– Use of const __restrict__ on device‐side genotype pointers  
+– Shared‐memory buffering of PRNG states to curb global memory traffic",0,6,36.81
+27,10-23-2025_t01_49_08,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5143.644026,225.5729651,22.84748459,3563.0832737903215,214.60708000000002,16.59072780609131,VALID,-30.73,-4.86,-27.38,3563.08,214.61,16.59,basellm_stage1_VALID,1,0.2,0,0,-30.73,-4.86,-27.39,"• Eliminated `__threadfence()` calls in favor of block‐local `__syncthreads()` only  
+• Rewritten reduction macros (`REDUCEINTEGERSUM`, `REDUCEFLOATSUM`) to remove memory fences  
+• Annotated hot device routines with `__forceinline__` to enable inlining and cross‐function optimizations  
+• Added `__restrict__` qualifiers to pointer parameters for stronger no‐alias guarantees  
+• Simplified synchronization logic to minimize barrier overhead without changing correctness",0,6,38.38
+28,10-23-2025_t02_30_15,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5099.886508,224.4383626,22.81429267,4676.58828,217.05134502923977,21.52103877067566,VALID,-8.3,-3.29,-5.67,4158.8,214.57,19.36,VALID,9,0.6,0,8,-18.45,-4.4,-15.14,"__restrict__/const pointers  
+constant‐memory prefetch into registers  
+sincosf() for paired sine/cosine  
+rsqrtf() for distance computation  
+precompute reciprocal grid spacing (invGridSpacing)  
+remove __threadfence(), rely on __syncthreads() only  
+in‐register PRNG state (gpu_rand_local/gpu_randf_local)  
+leaner reduction macros without global fences",1,11,70.6
+29,10-23-2025_t03_43_40,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5102.630851,224.5668169,22.77199864,4514.689628571428,218.23060185185193,20.70144224,VALID,-11.52,-2.82,-9.09,4514.69,218.23,20.7,basellm_stage1_VALID,1,0.2,0,0,-11.52,-2.82,-9.1,"__restrict__ qualifiers on device and kernel pointer arguments  
+Removal of unnecessary __threadfence() memory fences  
+Simplification of reduction macros by eliminating threadfences  
+Replacement of __threadfence()+__syncthreads() with a single __syncthreads()",0,6,37.24
+30,10-22-2025_t22_24_01,exp0925_gpt5_miniMDock_ee_AMD,AMD,kernels,2394,gpto4mini,gpt5,gpt41,5013.691344,220.4267113,22.6820004,4754.681213449367,222.55193396226412,21.439054489135742,VALID,-5.17,0.96,-5.48,4446.58,219.02,20.31,VALID,11,0.6,0,10,-11.31,-0.64,-10.46,"• Read‐only cached loads via `ro_load*` (using `__ldg` when available)  
+• Combined sine+cosine (`sincosf`) instead of separate calls  
+• Single‐precision math intrinsics (`sqrtf`, `fabsf`, `copysignf`, `atan2f`, etc.)  
+• Using integer casts instead of `floor` on non‐negative values  
+• Register‐resident RNG with `rng_next_local` / `rng_nextf_local`  
+• Deferring PRNG state write‐back to once per thread per kernel",2,10,64.04

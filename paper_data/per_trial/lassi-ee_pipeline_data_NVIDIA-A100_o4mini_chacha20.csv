@@ -1,0 +1,122 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-22-2025_t21_43_42,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,285.45579297990423,27.082895602294457,10.543525218963623,255.9306569923078,27.111083628601925,9.442976236343384,VALID,-10.34,0.1,-10.44,255.12,27.08,9.43,VALID,2,0.2,11,1,-10.63,-0.01,-10.56,"• Host‐side preprocessing of hex→raw conversion  
+• Elimination of device lookup table and hex parsing kernel  
+• Single‐threaded, single‐block encryption kernel (<<<1,1>>>)  
+• One‐time transfer of raw key/nonce to GPU  
+• Use of CUDA events instead of repeated cudaDeviceSynchronize()  
+• Removal of unnecessary device buffers and memory copies",11,1,17.07
+2,09-22-2025_t22_01_55,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,287.4092891390476,27.139492102759277,10.592545747756958,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,10.4
+3,09-22-2025_t22_13_17,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,289.0806391554703,27.505093000958777,10.516651391983032,NA,NA,NA,INVALID,NA,NA,NA,290.78,27.23,10.69,VALID,4,0.2,0,3,0.59,-1,1.65,None,0,6,11.59
+4,09-22-2025_t22_25_50,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,288.06685445496186,27.25305336510963,10.574719429016113,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,13.22
+5,09-22-2025_t22_40_01,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,288.17700242619503,27.315157659980894,10.552894592285156,NA,NA,NA,INVALID,NA,NA,NA,267.48,27.35,9.79,VALID,3,0.2,0,2,-7.18,0.13,-7.23,"Host‐side predecoding of hex strings (removing the in-kernel hex_to_raw)  
+Precomputing and caching raw byte buffers on the CPU, then transferring to the GPU once  
+Simplified GPU kernel that only performs the core ChaCha20 computation  
+Minimized global memory operations and kernel launch overhead inside the timed loop",0,6,10.53
+6,09-22-2025_t22_51_43,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,289.07264090669855,27.426047562141495,10.545361280441284,NA,NA,NA,INVALID,NA,NA,NA,268.26,27.21,9.86,VALID,10,0.4,0,9,-7.2,-0.79,-6.5,#NAME?,0,11,19.44
+7,09-22-2025_t23_12_27,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,289.4503443856664,27.51409068,10.52795934677124,NA,NA,NA,INVALID,NA,NA,NA,267.34,27.11,9.87,VALID,5,0.4,0,4,-7.64,-1.47,-6.25,"Host-side preprocessing of hex decoding  
+Precomputed raw data transfer (once)  
+Reduced kernel to single-thread launch  
+Eliminated redundant GPU work inside repeat loop",0,8,17.67
+8,09-22-2025_t23_31_14,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,287.90147086556834,27.26319959446565,10.56107473373413,NA,NA,NA,INVALID,NA,NA,NA,217.42,26.94,8.07,VALID,8,0.4,0,7,-24.48,-1.19,-23.59,"– Use of constant memory for lookup tables and loop count  
+– Persistent kernel with in-kernel loop instead of repeated kernel launches  
+– Host-side pre-decoding of hex strings to raw bytes (offloading GPU work)  
+– Pinned (page-locked) host buffers for faster, lower-power data transfer  
+– Elimination of per-iteration cudaMemset on the device",0,11,21.01
+9,09-22-2025_t23_53_20,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,288.3777040532027,27.334181372970388,10.55311369895935,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,10.24
+10,09-23-2025_t00_04_32,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,287.7573610364684,27.379187344199426,10.519544839859009,NA,NA,NA,INVALID,NA,NA,NA,279.96,26.49,10.58,VALID,3,0.2,0,2,-2.71,-3.25,0.57,"__constant__ memory for the lookup table  
+Direct constant‐memory loads in the kernel (vs. global‐memory pointer dereference)  
+One‐time cudaMemcpyToSymbol instead of cudaMalloc+cudaMemcpy per run  
+Removal of unused kernel parameters to lower register use and memory traffic",0,6,13.6
+11,09-23-2025_t00_19_26,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,275.93504727884067,26.4303644,10.447908639907837,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,13.03
+12,09-23-2025_t00_33_25,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,277.79985552509646,26.583521793635484,10.45515251159668,248.40037700215288,26.50996579301075,9.374377965927124,VALID,-10.58,-0.28,-10.34,221.82,26.13,8.5,VALID,2,0.2,0,1,-20.15,-1.71,-18.7,"Host‐side pre‐conversion of hex data  
+Single‐thread, single‐block kernel for ChaCha20 only  
+One‐time H2D copy of raw key/nonce  
+Elimination of per‐iteration cudaMemset  
+Use of pinned host memory (cudaMallocHost)  
+CUDA event–based timing instead of CPU busy‐wait",11,4,26.34
+13,09-23-2025_t01_00_49,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,274.24485043278537,26.293654468599033,10.432198286056519,266.3402126830198,26.137207302176062,10.197299242019653,VALID,-2.88,-0.59,-2.25,36.04,19.69,1.83,VALID,10,0.4,0,9,-86.86,-25.12,-82.46,"– Host‐side hex‐to‐raw conversion instead of in‐kernel  
+– Storing key and nonce in `__constant__` memory  
+– Fully parallel kernel dividing the work among all threads  
+– Single‐launch pattern (remove per‐iteration kernel launches and `cudaMemset`)  
+– Inlining and `#pragma unroll` for core cipher loops  
+– Using `cudaMemcpyToSymbol` for constant‐memory initialization",7,11,30.49
+14,09-23-2025_t01_32_28,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,274.0856604098455,26.228099050144653,10.459098100662231,NA,NA,NA,INVALID,NA,NA,NA,246.68,26.27,9.39,VALID,9,0.4,3,8,-10,0.16,-10.22,#NAME?,11,8,34.81
+15,09-23-2025_t02_08_24,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,273.58117847632855,26.204899710424712,10.447936534881592,244.80944723262024,25.96049879807692,9.436724662780762,VALID,-10.52,-0.93,-9.68,8.12,9.91,0.83,VALID,11,0.2,0,10,-97.03,-62.18,-92.06,"Use of constant memory for key/nonce/repeat  
+Host‐side hex decoding (removing GPU conversion)  
+Merged repeat loop into a single kernel launch  
+Fine‐grained data parallelism (one block per thread)  
+Loop unrolling with `#pragma unroll`  
+Inlined device functions to eliminate call overhead  
+Minimized host–device synchronization and transfers",2,11,22.67
+16,09-23-2025_t02_32_10,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,274.4993902443696,26.192497471153846,10.489450454711914,NA,NA,NA,INVALID,NA,NA,NA,256.61,26.13,9.82,VALID,5,0.4,0,4,-6.52,-0.24,-6.38,"Host‐side pre‐decoding of hex input to raw binary  
+Elimination of device lookup tables and ASCII buffers (reduced global‐memory traffic)  
+One‐time transfers of raw binary data to GPU  
+Simplified, minimal‐work kernel focused solely on encryption  
+Use of CUDA events for lightweight timing and synchronization",0,8,14.46
+17,09-23-2025_t02_47_50,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,276.6084709117083,26.318406308724835,10.515666961669922,NA,NA,NA,INVALID,NA,NA,NA,276.54,26.29,10.53,VALID,4,0.2,0,3,-0.02,-0.11,0.14,– Usage of __constant__ memory for the lookup table instead of global memory,0,7,13.08
+18,09-23-2025_t03_02_16,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,273.54934209281583,26.151751873795764,10.465832948684692,NA,NA,NA,INVALID,NA,NA,NA,254.09,26.01,9.77,VALID,7,0.8,0,6,-7.11,-0.54,-6.65,"Offload hex decoding to host (remove per‐byte device loops)  
+Precompute and transfer raw buffers once (reduce repeated cudaMemcpy)  
+Slim down kernel to only the essential ChaCha20 call (lower register pressure and instruction count)  
+Minimize work inside timed loop (only memset + single-thread encryption)  
+Aggregate initialization for lookup table (faster host setup)",1,10,19.42
+19,09-23-2025_t03_22_56,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,275.01513596053894,26.26679716346154,10.479413509368896,NA,NA,NA,INVALID,NA,NA,NA,254.21,25.94,9.81,VALID,4,0.2,0,3,-7.57,-1.24,-6.39,"Host-side hex decoding (preprocessing)  
+Slimmed-down kernel (no hex conversion, only crypt on thread 0)  
+Reduced global-memory traffic (decode once, fewer memcpy’s)  
+Use of CUDA events for timing instead of std::chrono + cudaDeviceSynchronize  
+Removal of unnecessary synchronization and unused device lookup table",0,7,13.77
+20,09-23-2025_t03_38_02,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,273.6571268217054,26.28771268151016,10.414261102676392,NA,NA,NA,INVALID,NA,NA,NA,276.95,26.13,10.6,VALID,7,0.8,0,6,1.2,-0.6,1.78,None,0,6,11.03
+21,09-23-2025_t03_50_02,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,275.78600263953496,26.492214119070674,10.415216207504272,NA,NA,NA,INVALID,NA,NA,NA,245.45,26.03,9.44,VALID,12,0.2,0,11,-11,-1.74,-9.36,"Host‐side hex decoding to offload work from GPU  
+Pinned (page‐locked) host memory for faster DMA transfers  
+Removal of device lookup table and associated transfers  
+Minimized device allocations and memcpys to just raw key/nonce/result  
+Single‐thread kernel launch to eliminate idle threads  
+Host precomputation of expected output to avoid extra device buffers",0,11,19.58
+22,09-23-2025_t04_10_53,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,274.93989305004845,26.385614855072465,10.433538675308228,NA,NA,NA,INVALID,NA,NA,NA,254.61,26.11,9.76,VALID,2,0.2,0,1,-7.39,-1.04,-6.46,"• Moved ASCII‐hex decoding out of the loop into a one‐time `decode_inputs` kernel  
+• Streamlined the repeated kernel (`test_keystreams`) to only perform ChaCha20 encryption  
+• Removed unused kernel parameters to lower register usage and argument passing  
+• Limited the timed region to just the cryptographic workload by relocating synchronization  
+• Eliminated redundant memory operations in the hot path",4,6,12.72
+23,09-23-2025_t08_51_41,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,283.9752446966635,26.84056689523809,10.579687356948853,NA,NA,NA,INVALID,NA,NA,NA,256.51,27.12,9.47,VALID,3,0.2,6,2,-9.67,1.04,-10.49,"Host‐side hex decoding (offloading work from GPU)  
+Single‐threaded kernel launch (<<<1,1>>>)  
+Minimal device allocations and one‐time memcpy of key/nonce  
+64‐byte aligned result buffer for efficient cudaMemset  
+Removal of unused kernel parameters",11,2,27.27
+24,09-23-2025_t09_20_06,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,286.6805974892721,27.224929846889953,10.536518335342407,252.29761365444324,26.782973074866305,9.426813602,VALID,-11.99,-1.62,-10.53,252.3,26.78,9.43,basellm_stage1_VALID,1,0.2,0,0,-11.99,-1.63,-10.5,"Host‐side pre-conversion of hex data  
+Single‐thread CUDA kernel (<<<1,1>>>)  
+Elimination of device‐side lookup table and hex string transfers  
+Minimized device memory footprint (only raw key, nonce, and result)  
+Warm-up synchronization before timing loop  
+Reused device buffers across iterations",0,6,13.65
+25,09-23-2025_t09_34_50,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,285.49894573776396,27.16430639261745,10.517063856124878,226.75592320894546,26.614285899408287,8.529216289520264,INVALID,-20.58,-2.02,-18.9,262.64,26.72,9.83,VALID,7,0.2,0,6,-8.01,-1.64,-6.53,"Host‐side hex→raw conversion  
+Use of pinned host memory (cudaHostAlloc) for faster transfers  
+Elimination of unnecessary device buffers and memcopies (char_to_uint, raw_keystream, text arrays)  
+Reduced kernel memory traffic by passing only decoded raw data  
+Use of __restrict__ qualifiers on kernel pointers  
+Use of CUDA event timing to minimize GPU‐CPU synchronization overhead",0,10,22.3
+26,09-23-2025_t09_58_23,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,283.8200932881466,26.92768234688996,10.54821515083313,NA,NA,NA,INVALID,NA,NA,NA,253.23,26.85,9.44,VALID,10,0.2,0,9,-10.78,-0.29,-10.51,"– Host‐side hex decoding (offload decode from GPU)  
+– Use of constant memory for key/nonce  
+– Single‐thread kernel launch (<<<1,1>>>)  
+– Removal of unnecessary device allocations and data transfers  
+– Eliminate per‐iteration cudaMemset  
+– Pinned host allocations (cudaHostAlloc)  
+– CUDA events for timing instead of host sync  
+– Warm‐up kernel invocation",0,9,19.61
+27,09-23-2025_t10_19_10,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,283.61000817344495,26.907774976099425,10.547214269638062,NA,NA,NA,INVALID,NA,NA,NA,265.41,26.81,9.9,VALID,3,0.2,0,2,-6.42,-0.36,-6.14,"Host‐side hex‐to‐raw conversion  
+Pinned host memory for raw buffers (cudaMallocHost)  
+One‐time pre‐upload of raw data to GPU  
+Elimination of redundant device allocations & memcpys  
+Slimmer kernel devoted solely to encryption  
+Reduced per‐iteration GPU activity (only memset + kernel launch)",0,6,15.88
+28,09-23-2025_t10_36_13,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,285.37277382211624,26.972657542857142,10.582214117050171,NA,NA,NA,INVALID,NA,NA,NA,284.16,26.76,10.63,VALID,2,0.2,0,1,-0.42,-0.79,0.45,#NAME?,1,6,20.9
+29,09-23-2025_t10_58_12,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,285.6387723431208,27.15177659243295,10.526789426803589,NA,NA,NA,INVALID,NA,NA,NA,264.25,26.72,9.89,VALID,2,0.2,0,1,-7.49,-1.59,-6.05,"Host‐side precomputation of hex‐to‐byte conversion (“hex_to_raw_host”), eliminating all in‐kernel decoding  
+One‐time transfer of half‐size raw buffers instead of repeated transfers of larger hex strings  
+Removal of per‐thread conversion loops in the kernel—only thread 0 performs work  
+Simplified kernel body (only Chacha20.crypt), reducing instruction count and avoiding divergence  
+Reduced GPU memory accesses and arithmetic by offloading work to the CPU",0,6,13.06
+30,09-23-2025_t11_12_23,exp0925_gpto4mini_chacha20_ee_NVIDIA,NVIDIA,chacha20-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_chacha20_ee_NVIDIA,130,gpto4mini,gpto4mini,gpt41,285.50888660268714,27.165252233940553,10.522827863693237,228.12132324946938,26.680635727326273,8.555213928222656,INVALID,-20.1,-1.78,-18.7,262.13,26.88,9.75,VALID,7,0.4,0,6,-8.19,-1.05,-7.34,"• Host‐side pre‐decoding of hex to raw bytes  
+• Pinned host memory (`cudaHostAlloc`) for raw buffers  
+• Single‐threaded kernel compute (minimal active threads)  
+• In‐kernel result zeroing instead of repeated `cudaMemset` calls  
+• Asynchronous compute stream with CUDA events in place of `cudaDeviceSynchronize` and `std::chrono`  
+• One‐time host↔device memcopies (no per‐iteration data transfer)  
+• Warm‐up launch to amortize driver/GPU start‐up overhead",3,10,27.59

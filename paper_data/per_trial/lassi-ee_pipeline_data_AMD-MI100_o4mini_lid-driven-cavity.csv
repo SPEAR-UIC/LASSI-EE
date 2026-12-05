@@ -1,0 +1,103 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-19-2025_t14_18_33,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2235.2876009398497,123.73710820895528,18.15471101,NA,NA,NA,INVALID,NA,NA,NA,2187.21,130.01,16.78,VALID,2,0.2,0,1,-2.15,5.07,-7.57,"Pinned (page-locked) host memory allocations via hipHostMalloc/hipHostFree  
+Bulk initialization with memset instead of element‐wise loops  
+Reduced explicit host↔device synchronizations by leaning on implicit sync at hipMemcpy",2,6,21.71
+2,10-19-2025_t14_42_27,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2277.169193233083,125.28688432835824,18.115675449371338,NA,NA,NA,INVALID,NA,NA,NA,5921.41,80.57,73.43,VALID,7,0.8,0,6,160.03,-35.69,305.34,None,5,6,27.39
+3,10-19-2025_t15_11_52,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2287.302833333333,125.16452205882354,18.29215979576111,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,22.92
+4,10-19-2025_t15_36_48,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2274.1676893939393,125.4624060150376,18.064077854156494,2598.0541102941174,142.7277372262774,18.194485187530518,VALID,14.24,13.76,0.72,2180.88,130.49,16.6,VALID,3,0.2,1,2,-4.1,4.01,-8.1,"– Use of pinned (page-locked) host memory via hipHostMalloc/hipHostFree for faster device transfers  
+– Fusion of the two pressure‐boundary-condition kernels into one set_pres_BCs launch to reduce kernel-launch overhead",4,6,43.27
+5,10-19-2025_t16_22_21,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2306.7418264925373,125.94361111111114,18.319560766220093,NA,NA,NA,INVALID,NA,NA,NA,1624.1,107.11,15.12,VALID,10,0.4,3,9,-29.59,-14.95,-17.47,"• GPU constant memory for frequently used constants and grid spacings  
+• Early‐exit thread boundary checks in each kernel  
+• Pinned host memory allocations (hipHostMalloc) for faster, lower‐overhead transfers  
+• Removal of redundant hipDeviceSynchronize calls to reduce idle waiting",11,11,49.59
+6,10-19-2025_t17_14_09,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2482.082401143791,117.70715909090909,20.99657917022705,NA,NA,NA,INVALID,NA,NA,NA,14859.69,97.78,151.91,VALID,2,0.2,1,1,498.68,-16.93,623.5,None,6,6,26.28
+7,10-19-2025_t17_42_37,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2324.7152270072993,124.61498188405794,18.660541534423828,NA,NA,NA,INVALID,NA,NA,NA,2281.49,126.08,18.13,VALID,2,0.2,2,1,-1.86,1.18,-2.84,Use of 2D (16×16) thread blocks and corresponding 2D grid tiling for calculate_F and calculate_G to improve memory coalescing and GPU occupancy,8,6,24.71
+8,10-19-2025_t18_09_30,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2327.7042755102048,124.29981418918919,18.746033191680908,NA,NA,NA,INVALID,NA,NA,NA,2205.32,131.07,16.9,VALID,2,0.2,0,1,-5.26,5.45,-9.85,Pinned host memory allocation for all host arrays (hipHostMalloc/hipHostFree) to speed up host⇄device transfers and lower CPU/GPU idle overhead,4,6,41.15
+9,10-19-2025_t18_52_51,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2264.0988549618323,126.23295454545455,17.87709927558899,NA,NA,NA,INVALID,NA,NA,NA,2188.47,131.33,16.76,VALID,3,0.2,0,2,-3.34,4.04,-6.25,"• HIP_CHECK macro for immediate error detection  
+• Host allocations with hipHostMalloc (pinned memory)  
+• Zero‐initialization via memset instead of manual loops  
+• Consistent numeric macros (e.g., ONE) for arithmetic simplification  
+• Reduced/unified device synchronization points",2,6,28.31
+10,10-19-2025_t21_59_28,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2300.3729343283576,124.90881481481478,18.404370307922363,NA,NA,NA,INVALID,NA,NA,NA,2215.34,130.84,16.9,VALID,3,0.2,0,2,-3.7,4.75,-8.17,"- Allocation of all host arrays with `hipHostMalloc` (pinned/page‐locked memory) instead of `malloc`/`calloc`
+- Bulk initialization of host buffers with `memset` instead of element‐wise loops
+- Corresponding use of `hipHostFree` to release pinned memory",2,6,23.62
+11,10-19-2025_t22_25_18,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2280.6952578947366,124.92688432835818,18.21398663520813,NA,NA,NA,INVALID,NA,NA,NA,47106.94,103.88,453.51,VALID,3,0.2,2,2,1965.46,-16.85,2389.9,None,7,6,32.32
+12,10-19-2025_t22_59_39,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2307.3162293795613,124.42132246376813,18.561535835266113,2538.679253834356,112.89483231707317,22.513587713241577,VALID,10.03,-9.26,21.29,2188.08,130.83,16.72,VALID,2,0.2,0,1,-5.17,5.15,-9.92,"1) Pinned (page-locked) host memory via hipHostMalloc/hipHostFree for faster, lower-overhead H2D/D2H transfers  
+2) Bulk zero-initialization with memset instead of per-element loops or calloc  
+3) Reduced unnecessary host–device synchronizations (fewer hipDeviceSynchronize calls)",6,6,39.43
+13,10-19-2025_t23_41_19,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2271.3617637795264,128.04640625000002,17.711494207382202,NA,NA,NA,INVALID,NA,NA,NA,2159.92,128.34,16.8,VALID,7,0.4,0,6,-4.91,0.23,-5.15,"Pinned (page‐locked) host memory for all major arrays  
+2D thread blocks/grids for calculate_F and calculate_G  
+In‐kernel bounds checks to skip OOB threads  
+Device‐side, atomic‐based collapse of the pressure‐norm reduction to one scalar  
+Increased shared‐memory reduction block size (256 threads)  
+hipMemset for device reductions instead of host memset  
+Removed redundant hipDeviceSynchronize calls",3,10,41.66
+14,10-20-2025_t00_25_19,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2306.7182519230764,126.26087786259541,18.332051753997803,NA,NA,NA,INVALID,NA,NA,NA,5173.84,79.63,65.01,VALID,3,0.2,2,2,124.29,-36.93,254.62,None,8,6,53.44
+15,10-20-2025_t01_20_52,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2466.901290644172,115.92714939024388,21.367401361465454,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,5,6,27.1
+16,10-20-2025_t01_50_07,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2487.0689024390244,116.32921212121212,21.331830263137817,2299.2159239130433,127.02697841726619,18.145859241485596,VALID,-7.55,9.2,-14.94,2279.49,126.93,18.03,VALID,2,0.2,0,1,-8.35,9.11,-15.48,"Pinned host (page-locked) memory allocation via hipHostMalloc  
+Asynchronous host-to-device and device-to-host transfers (hipMemcpyAsync)  
+Removal of unnecessary hipDeviceSynchronize calls  
+Offloading global max-velocity reduction to GPU (eliminating CPU loops)  
+Ceiling division for grid dimensions to avoid tail inefficiency  
+Overlapping dt (CFL) computation with ongoing GPU work",5,6,30.23
+17,10-20-2025_t02_22_45,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2479.3177891104297,117.6229115853659,21.119428873062134,NA,NA,NA,INVALID,NA,NA,NA,2292.75,126.16,18.12,VALID,7,0.4,0,6,-7.52,7.26,-14.2,"Pinned host memory allocation (hipHostMalloc)  
+Kernel fusion of F and G into a single calculate_FG kernel  
+Compile‐time constant NUM_2 via static constexpr  
+Bulk array initialization with memset instead of loops  
+Removal of redundant hipDeviceSynchronize calls",2,10,44.75
+18,10-20-2025_t03_09_53,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2452.065479216868,118.72296407185625,20.707695484161377,2443.1415636942675,119.41360759493675,20.443581581115723,VALID,-0.36,0.58,-1.28,2361.44,121.17,19.5,VALID,5,0.4,0,4,-3.7,2.06,-5.83,"• Device‐side warp‐shuffle reductions for sums (`reduce_sum`)  
+• Device‐side warp‐shuffle reductions for maxima (`reduce_max`)  
+• Elimination of large-array host–device transfers by copying back only a single scalar per reduction  
+• Removal of host‐side reduction loops in favor of GPU kernels  
+• Reduced synchronization points (`hipDeviceSynchronize` and redundant kernel fences)",5,8,38.55
+19,10-20-2025_t03_50_47,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2502.088169736842,115.64579941860465,21.64919424057007,NA,NA,NA,INVALID,NA,NA,NA,2348.72,121.58,19.29,VALID,4,0.2,0,3,-6.13,5.13,-10.9,"- Compile-time `NUM_2` macro to avoid per-thread division/shifting.  
+- Device-side tree reduction + `atomicAdd` to a single scalar in `sum_pressure`.  
+- `hipMemset` to clear the device reduction scalar instead of host initialization of a large array.  
+- Only one device→host copy of a single Real for pressure sum (versus copying an entire array).  
+- Fewer `hipDeviceSynchronize()` calls to reduce idle GPU periods.",2,7,58.01
+20,10-20-2025_t04_51_16,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2412.9542382352947,119.98426948051947,20.121704578399658,NA,NA,NA,INVALID,NA,NA,NA,2257.07,126.92,17.72,VALID,7,0.8,3,6,-6.46,5.78,-11.94,"Pinned (page-locked) host memory via hipHostMalloc/hipHostFree  
+Fused horizontal & vertical pressure‐BCs into a single kernel  
+Reduced unnecessary hipDeviceSynchronize calls (fewer kernel stalls)  
+Lowered kernel-launch overhead by combining small kernels",11,9,41.99
+21,10-20-2025_t05_35_35,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2375.241322448979,120.61310810810812,19.69449543952942,NA,NA,NA,INVALID,NA,NA,NA,1834.61,130.59,13.95,VALID,5,0.4,0,4,-22.76,8.27,-29.17,"Use of HIP __constant__ memory for all mesh‐ and physics parameters  
+On‐GPU reduction kernel (`reduce_sum`) for residual norms  
+hipMemcpyToSymbol to load constants once  
+Elimination of full‐array host–device memcpys in favor of single‐scalar transfers  
+Compile‐time constant `NUM_2` to avoid repeated shifts in device code",5,8,63.03
+22,10-20-2025_t06_41_00,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2380.299909437086,121.07731907894738,19.76570224761963,0,0,0.5461239814758301,INVALID,-100,-100,-97.24,2266.81,127.84,17.73,VALID,6,0.4,0,5,-4.77,5.59,-10.3,"– 2D tiling of `calculate_F` and `calculate_G` kernels (16×16 thread blocks)  
+– Dynamic, ceiling‐based grid dimension calculation  
+– Use of page‐locked (pinned) host memory via `hipHostMalloc` for reduction and max‐value arrays  
+– Elimination of unnecessary `hipDeviceSynchronize` barriers",2,9,124.16
+23,10-20-2025_t08_47_29,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2350.264787162162,123.19214765100666,19.147321462631226,2490.8610000000003,116.75910937499998,21.39805793762207,VALID,5.98,-5.22,11.75,2295.79,126.91,18.08,VALID,3,0.2,1,2,-2.32,3.02,-5.57,"– Use of page‐locked (pinned) host memory (hipHostMalloc/hipHostFree) to speed up transfers and reduce CPU stalls  
+– Bulk initialization via memset rather than per‐element loops  
+– Right‐sizing host–device data transfers to grid_pr.x * grid_pr.y elements to eliminate excess copy overhead",8,6,72.29
+24,10-20-2025_t10_02_04,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2356.700744594595,122.81657718120809,19.285370588302612,NA,NA,NA,INVALID,NA,NA,NA,2287.43,127.17,18.05,VALID,3,0.2,0,2,-2.94,3.54,-6.41,"Pinned host allocations (hipHostMalloc) for frequently transferred arrays  
+Asynchronous data transfers (hipMemcpyAsync) to overlap copy and compute  
+Fewer full‐device synchronizations (reduced hipDeviceSynchronize calls)",3,6,24.2
+25,10-20-2025_t10_28_37,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2369.9625107142856,122.02951013513518,19.44544029,NA,NA,NA,INVALID,NA,NA,NA,2243.62,126.01,17.78,VALID,4,0.2,0,3,-5.33,3.26,-8.56,"– Use of pinned (page-locked) host memory via hipHostMalloc/hipHostFree  
+– Bulk zero‐initialization with memset instead of element‐wise loops  
+– GPU timing with HIP events instead of CPU‐side timers plus explicit synchronizations  
+– Elimination of unnecessary hipDeviceSynchronize calls to reduce GPU/CPU stalls",7,7,29.99
+26,10-20-2025_t11_01_06,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2354.8383567567566,121.31919463087247,19.34680938720703,2714.5035359271524,137.51376644736843,19.755930423736572,VALID,15.27,13.35,2.11,2257.54,125.68,17.95,VALID,3,0.2,0,2,-4.13,3.59,-7.22,"Pinned (page‐locked) host memory allocation with hipHostMalloc/hipHostFree  
+Zero‐initialization with memset instead of manual loops  
+Use of <cstring> to enable fast C memory routines  
+Removal of redundant synchronization comments",4,6,31.75
+27,10-20-2025_t11_35_18,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2330.374468367347,120.36550675675676,19.31429934501648,NA,NA,NA,INVALID,NA,NA,NA,1493.9,121.11,12.43,VALID,12,0.6,0,11,-35.89,0.62,-35.64,"• Compile‐time macro for half‐grid size (NUM_2)  
+• Tuned 2D thread‐block dimensions for compute kernels (16×16 tiles)  
+• Pinned host memory allocation (hipHostMalloc) for faster transfers  
+• On‐GPU global reduction kernel (final_reduce) with shared memory and atomicAdd  
+• Single‐element device scalar + hipMemset for reduction accumulation  
+• Fewer host–device synchronizations and host‐side loops",8,11,77.16
+28,10-20-2025_t12_54_50,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2371.501883333333,122.09158620689654,19.429999828338623,68384.90529046085,102.43907897231705,667.5317921638489,VALID,2783.61,-16.1,3335.57,1761.13,164.95,10.65,VALID,9,0.8,0,8,-25.74,35.1,-45.19,"1. 2D tiling in calculate_F / calculate_G kernels for better memory coalescing and occupancy  
+2. Bounds‐check early exit in tiled kernels to eliminate out‐of‐domain threads  
+3. On‐GPU reduction (reduce_pres_sum) to collapse pres_sum to a single scalar  
+4. Asynchronous hipMemcpyAsync for reduced data instead of large synchronous copies  
+5. Overlap of compute and communication via two HIP streams (computeStream, copyStream)",1,11,63.03
+29,10-20-2025_t14_00_14,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2459.8268500000004,118.26090625000006,20.825592756271362,NA,NA,NA,INVALID,NA,NA,NA,1544.04,119.92,12.8,VALID,10,0.6,0,9,-37.23,1.4,-38.54,"__launch_bounds__ annotations  
+2D block/grid for compute‐heavy kernels (16×16)  
+Per‐thread boundary checks to disable idle lanes  
+Device‐side reduction kernels (reduce_sum, reduce_max)  
+Scalar‐only host–device transfers for norms and maxima  
+Removed unneeded hipDeviceSynchronize calls  
+HIP‐event‐based timing instead of std::chrono",4,11,53.27
+30,10-20-2025_t14_55_58,exp0925_gpto4mini_lid-driven-cavity_ee_AMD,AMD,lid-driven-cavity-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_lid-driven-cavity_ee_AMD,1079,gpto4mini,gpto4mini,gpt41,2348.090916608392,121.25765625000001,19.37888526916504,43836.174233322876,104.93124725791287,417.7532343864441,VALID,1766.89,-13.46,2055.71,6911.09,76.48,90.48,VALID,7,0.8,0,6,194.33,-36.93,366.9,None,5,6,62.65

@@ -1,0 +1,106 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-14-2025_t13_20_31,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4774.491661288089,103.52908149171273,46.07110667228699,NA,NA,NA,INVALID,NA,NA,NA,4639.09,100.83,46.02,VALID,3,0.2,0,2,-2.84,-2.61,-0.11,"- Persistent device allocation and reuse of CSR arrays (remove repeated hipMalloc/hipMemcpy)  
+- Replace kernel‐based zero initialization of weight_i with hipMemset  
+- Guard writes in jaccard_row_sum so only one thread stores result (avoids redundant writes)",4,6,21.22
+2,10-14-2025_t13_44_53,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4692.0506436464075,101.98615702479337,46.01514148712158,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,17.97
+3,10-14-2025_t14_05_45,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4861.562933333333,105.60000000000002,46.05045986175537,908.8878137931035,119.76983050847458,7.623480319976807,VALID,-81.3,13.42,-83.45,908.89,119.77,7.62,basellm_stage1_VALID,1,0.2,2,0,-81.3,13.42,-83.45,"Kernel fusion  
+Reduced kernel launches per iteration  
+Atomic‐free local accumulation  
+Buffer reuse (one array for node and edge weights)  
+Warp‐level prefix‐sum via shuffle intrinsics  
+Inlined device routines (`__forceinline__`)  
+Warp‐per‐row thread mapping  
+Strided access patterns for balanced memory throughput",9,6,23.1
+4,10-14-2025_t14_31_56,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4770.3477332872935,103.55259641873278,46.050119400024414,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,15.15
+5,10-14-2025_t14_49_59,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4759.971289,103.30486225895316,46.04191994667053,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,15.18
+6,10-14-2025_t15_08_04,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4825.839583333333,104.77839335180052,46.033252477645874,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,14.11
+7,10-14-2025_t15_25_05,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4812.609762962964,104.52769129287597,46.066142559051514,NA,NA,NA,INVALID,NA,NA,NA,4773.91,103.61,46.06,VALID,6,0.6,1,5,-0.8,-0.88,-0.01,"Use hipMemsetAsync to zero‐initialize GPU buffers instead of a custom fill kernel  
+Eliminate unused binary‐search kernel (“jaccard_is”) so only the optimized merging kernel runs  
+Standardize and reuse dim3 launch parameters to avoid redundant host‐side computations  
+Simplify hipMalloc/hipMemcpy calls for reduced overhead  
+Clean up and centralize debug code to minimize branching in hot paths",11,7,21.92
+8,10-14-2025_t15_50_05,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4746.090629177377,103.04573717948716,46.070693492889404,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,14.52
+9,10-14-2025_t16_07_30,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4819.449476114206,104.95877083333333,46.01193332672119,4549.099375641026,90.04693094629154,50.558605909347534,VALID,-5.61,-14.21,9.88,4519.01,89.49,50.43,VALID,4,0.2,0,3,-6.23,-14.74,9.6,"Combined init_weights kernel to replace two fills  
+Grid‐stride loops in init_weights & jaccard_jw  
+#pragma unroll in parallel_prefix_sum  
+Guarded global writes (threadIdx.x==0)  
+Removed atomicAdd via prezero + direct store  
+Precomputed kernel launch parameters outside the loop  
+Reduced threadDim.x to 1 in jaccard_is_opt",4,7,26.29
+10,10-14-2025_t16_36_57,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4686.240886908077,101.76880555555555,46.047898054122925,4803.181417,104.23943593314765,46.03376126289368,VALID,2.5,2.43,-0.03,4540.81,98.55,45.99,VALID,7,0.4,0,6,-3.1,-3.16,-0.13,"hipMemset for zero‐initialization instead of a dedicated init kernel  
+HIP event timing instead of host‐side chrono + `hipDeviceSynchronize()`  
+Removal of unused binary‐search kernel variant  
+Elimination of DEBUG‐only memory copies and frees  
+Scoped kernel‐launch parameter definitions",9,10,36.22
+11,10-14-2025_t17_16_24,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4772.0968,103.81495844875346,46.00454545021057,252.70034199999992,75.22634615384617,3.3583061695098877,VALID,-94.7,-27.54,-92.7,39.89,43.28,0.84,VALID,6,0.4,0,5,-99.16,-58.31,-98.17,"Merged fill kernels  
+Pinned host memory + async memcpy  
+Constant memory for scalar gamma  
+__ldg read‐only caching  
+Cache preference hint  
+Bounds‐check early exit  
+Two‐pointer merge instead of binary search + removed atomics  
+Dedicated stream + event timing (no per-iteration sync)  
+Precomputed launch parameters  
+__forceinline for device helper",3,9,24.81
+12,10-14-2025_t17_44_16,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4797.288588,104.19419312169313,46.05561590194702,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,11.01
+13,10-14-2025_t17_58_11,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4760.194883,103.3989364640884,46.04264760017395,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,5,14.7
+14,10-14-2025_t18_15_47,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4787.580177777778,104.10637119113574,46.097209215164185,4436.477911764707,89.65850666666664,49.44545841217041,VALID,-7.33,-13.88,7.26,4426.4,89.69,49.42,VALID,6,0.6,0,5,-7.54,-13.85,7.21,"• Kernel fusion (merge intersection + Jaccard weight)  
+• Eliminate intermediate arrays (`weight_i`, `weight_s`)  
+• Two-pointer merge in registers with a single global write  
+• One-time initialization of value array (`v[]`)  
+• Dynamic warp-size alignment for full occupancy  
+• Fewer kernels per iteration (reduced launch overhead)  
+• Reuse of device buffers and tighter `__restrict__` qualifiers",3,9,34.87
+15,10-14-2025_t18_53_49,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4764.055194444444,103.4819944598338,46.02010464668274,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,5,16.69
+16,10-14-2025_t19_13_24,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4779.289822222222,103.79030470914124,46.06635069847107,3323318.607097633,74.93879237650764,44347.04692482948,INVALID,69435.83,-27.8,96167.77,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,753.06
+17,10-15-2025_t07_49_22,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4784.709368421054,103.77320441988952,46.061745405197144,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,11.19
+18,10-15-2025_t08_03_28,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4786.7846645118725,103.92224342105263,46.040356397628784,37.82999999999997,41.57142857142857,0.9359261989593506,VALID,-99.21,-60,-97.97,37.83,41.57,0.94,basellm_stage1_VALID,1,0.2,7,0,-99.21,-60,-97.96,"• Persistence of allocated device buffers (no re‐alloc/memcpy inside loop)
+• hipMemset for zero‐initialization instead of small init‐kernels  
+• Specialized fill_weight_j + hipMemset for unweighted fill  
+• Hoisted kernel‐launch configuration (precomputed dims)  
+• Redesigned jaccard_is_opt: collapsed X‐dimension, one thread per (row,edge)  
+• __forceinline__, __restrict__, and #pragma unroll in prefix‐sum  
+• Single hipDeviceSynchronize() at loop boundaries",11,6,21.41
+19,10-15-2025_t08_28_03,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4767.222143941504,103.6402847222222,46.045700788497925,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,14.85
+20,10-15-2025_t08_45_49,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4784.406197783934,103.67643646408838,46.06528353691101,1958.637217105263,154.44101562500006,12.695419073104858,VALID,-59.06,48.96,-72.44,1958.64,154.44,12.7,basellm_stage1_VALID,1,0.2,0,0,-59.06,48.96,-72.43,"– Kernel fusion (merge intersection + Jaccard compute)  
+– Reduction of kernel launches (4 → 2 per iteration)  
+– Elimination of intermediate buffers (`weight_i`, `weight_s`, `work`)  
+– Removal of atomic operations in the intersection phase  
+– Simplified per-row sum (no warp‐shuffles or prefix‐sum)  
+– Host‐side precomputation of `rowIdx` to avoid nested device loops  
+– 1D grid/block launch for better occupancy and coalesced access",0,6,17.79
+21,10-15-2025_t09_06_40,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4726.616858725763,102.62486187845307,46.01896333694458,0,0,0.024379730224609375,INVALID,-100,-100,-99.95,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,18.72
+22,10-15-2025_t09_28_18,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4757.114049860336,103.32962395543177,46.067710876464844,15834.77091,87.34720781466116,181.35646176338196,INVALID,232.87,-15.47,293.67,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,6,23.64
+23,10-15-2025_t09_54_51,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4636.180222144847,100.835375,46.063313484191895,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,5,15.33
+24,10-15-2025_t10_13_05,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4722.3497868055565,102.48680055401663,46.076579093933105,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,4,13.35
+25,10-15-2025_t10_29_20,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4777.472555555556,103.68310249307481,46.05397844314575,40.65999999999998,45.857142857142854,0.8584320545196533,INVALID,-99.15,-55.77,-98.14,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,6,6,18.24
+26,10-15-2025_t10_50_29,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4624.7055,100.4770083102493,46.04726815223694,4482.3569845360835,88.97182519280207,50.37761068344116,VALID,-3.08,-11.45,9.4,1280.82,96.74,13.25,VALID,8,0.6,3,7,-72.3,-3.72,-71.23,"• Read-only caching (__ldg) for global loads  
+• Single‐thread local accumulation replacing per‐element atomicAdd  
+• Two-pointer merge algorithm in jaccard_is_opt instead of binary search  
+• One-time fill of weight_j outside loop + hipMemsetAsync for weight_i reset  
+• Use of a non-blocking hipStream and fewer host–device synchronizations  
+• Kernel thread/block re-tuning for higher SM occupancy  
+• Consistent __restrict__ qualifiers to enable alias-free optimizations",11,9,37.34
+27,10-15-2025_t11_31_01,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4720.279392592593,102.58934036939314,46.02214479446411,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,3,12.91
+28,10-15-2025_t11_46_50,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4640.903520891366,100.78423611111113,46.01463222503662,3835.759564285714,88.48629080118695,43.32936882972717,VALID,-17.35,-12.2,-5.84,3835.76,88.49,43.33,basellm_stage1_VALID,1,0.2,1,0,-17.35,-12.2,-5.83,"- On-the-fly vertex-weight computation in kernels (removes fill kernels & arrays)  
+- hipMemset to zero weight_i instead of a fill kernel  
+- Launch jaccard_is_opt with blockDim.x=1 to prevent warp divergence  
+- Precompute grid/block dimensions once per kernel, outside the loop  
+- Use inv_e (1/e) passed as a constant to reduce arithmetic and loads  
+- Eliminate the weight_j initialization kernel  
+- Add bounds check (idx<e) in jaccard_jw to avoid excess work",6,6,24.15
+29,10-15-2025_t12_14_08,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4706.9459501385045,101.95359116022098,46.096227407455444,4657.405637883008,101.49624999999999,45.99713683128357,VALID,-1.05,-0.45,-0.21,1929.75,152.04,12.69,VALID,11,0.2,0,10,-59,49.13,-72.47,"Kernel fusion (intersection + weight)  
+Precompute outside iteration loop (vertex‐weights & row sums)  
+Eliminate intermediate arrays (weight_i, weight_s)  
+Device lookup table for edge→row  
+Replace binary search with two‐pointer merge  
+Remove __shfl parallel prefix sum  
+Eliminate per‐match atomics  
+Simplified 1D grids and strided loops",1,10,37.84
+30,10-15-2025_t12_55_08,exp0925_gpto4mini_jaccard_ee_AMD,AMD,jaccard-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_jaccard_ee_AMD,417,gpto4mini,gpto4mini,gpt41,4817.704333333333,104.55623268698062,46.02933740615845,4471.942412337661,89.38591321243521,50.03898310661316,VALID,-7.18,-14.51,8.71,4406.95,88.69,49.65,VALID,12,0.6,0,11,-8.53,-15.17,7.87,"Fused init kernel to combine multiple inits into one  
+Use of page-locked (pinned) host memory and async H2D/D2H copies  
+Single persistent HIP stream and events with one-time device allocation  
+__launch_bounds__ annotations for better occupancy and register use  
+Replaced atomicAdd/binary‐search in intersection by two-pointer merge + direct store  
+Unrolled warp-scan in prefix‐sum to reduce loop overhead  
+Early global-index bounds checks in kernels to avoid wasted work",10,11,46.46

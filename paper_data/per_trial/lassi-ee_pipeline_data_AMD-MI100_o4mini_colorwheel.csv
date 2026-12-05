@@ -1,0 +1,175 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-10-2025_t13_37_35,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11820.646550819669,76.46617526617524,154.60952520370483,210.78999999999988,100.3125,2.0020008087158203,VALID,-98.22,31.19,-98.71,68.67,90.83,0.74,VALID,11,0.2,0,10,-99.42,18.78,-99.52,"• Host‐side precompute + constant‐memory color wheel  
+• Constant memory for repeat count  
+• Fused repeats inside a single kernel launch  
+• Precomputed mul/sub factors to avoid per‐thread divisions  
+• __forceinline__ computeColorFast using cw_const  
+• 8×8 block size with __launch_bounds__(64) for optimal occupancy  
+• Pinned host memory via hipHostMalloc",0,10,26.45
+2,10-10-2025_t14_10_52,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11962.74409354839,75.83013698630138,157.74920344352722,NA,NA,NA,INVALID,NA,NA,NA,247.59,101.1,2.43,VALID,8,0.6,0,7,-97.93,33.32,-98.46,"– Moved static color wheel into device constant memory  
+– Precomputed and stored scaling/bias constants in constant memory  
+– Switched host buffers to page-locked (pinned) memory with `hipHostMalloc`  
+– Used `hipMemcpyAsync` to overlap or defer copy until needed  
+– Eliminated per-thread color wheel reconstruction",2,11,29.95
+3,10-10-2025_t14_47_37,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11781.45580814723,76.70871280991737,153.68229126930237,0,0,0.3888587951660156,INVALID,-100,-100,-99.75,11530.64,77.49,148.77,VALID,3,0.2,0,2,-2.13,1.02,-3.2,"Use of GPU constant memory for the color wheel  
+Precompute and upload read‐only data once via `hipMemcpyToSymbol`  
+Eliminate full‐buffer `hipMemset` by zeroing only needed pixels in‐kernel  
+Merge and simplify branch conditions to reduce warp divergence  
+Compile‐time guard to isolate optimized device code path",0,6,31.18
+4,10-10-2025_t15_25_25,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11856.924028981939,76.08501230516814,155.91870427131653,241.03584999999993,107.51529411764706,2.1880829334259033,VALID,-97.97,41.31,-98.6,194.76,93.52,2.02,VALID,6,0.2,0,5,-98.36,22.92,-98.7,"Precomputed normalized color wheel in host array  
+Use of __constant__ device memory for color data  
+__device__ __forceinline__ computeColor (inlined on GPU)  
+Branchless wrap instead of integer modulo (%)  
+Precomputed reciprocals to replace divisions with multiplications  
+__restrict__ qualifier on device pointer  
+Separated host/device computeColor to eliminate unneeded host/device qualifiers",0,9,23.73
+5,10-10-2025_t15_55_50,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11744.009599999998,76.95587010824313,152.57487893104553,NA,NA,NA,INVALID,NA,NA,NA,280.31,103.07,2.7,VALID,7,0.8,0,6,-97.61,33.93,-98.23,"Precompute color wheel once on host  
+Store color wheel in GPU constant memory (d_cw)  
+hipMemcpyToSymbol to load constant data  
+Conditional compile‐time branching for host/device lookups  
+Shared computeColor reusing constant memory",1,10,141.23
+6,10-10-2025_t18_23_36,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11730.357012325392,75.56883415435139,155.22512435913086,NA,NA,NA,INVALID,NA,NA,NA,0.78,2,0.39,VALID,8,0.2,1,7,-99.99,-97.35,-99.75,"- Precompute and store the color wheel in __constant__ memory to avoid per-thread setup  
+- Move repeat loop inside one kernel launch using a __constant__ repeat count  
+- Precompute scale/bias and use `fmaf` for fused multiply-add instead of separate div/mul/sub  
+- Use Unified Memory with `hipMallocManaged` and `hipMemPrefetchAsync` to cut explicit copies",3,11,27.82
+7,10-10-2025_t18_58_10,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11955.537936507293,75.92866801619434,157.5060133934021,192.25718571428553,98.05466666666665,1.9575846195220947,VALID,-98.39,29.14,-98.76,43.86,68.8,0.65,VALID,7,0.2,0,6,-99.63,-9.39,-99.59,"• Precompute and store color wheel in GPU constant memory  
+• Host‐side normalization of color wheel values to avoid per‐thread divisions  
+• Single kernel launch with internal repeat loop (batching)  
+• Precompute and pass range multipliers/branges to avoid per‐thread divisions  
+• __device__ __forceinline__ for computeColor to eliminate call overhead  
+• __restrict__ pointer for pix to aid memory optimization  
+• Unsigned comparisons for faster, branch‐efficient bounds checks",0,10,23.51
+8,10-10-2025_t19_28_25,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11957.392348067631,75.67149637972648,158.0594425201416,196.5142857142857,101.33333333333333,1.937612771987915,INVALID,-98.36,33.91,-98.77,288.9,108.75,2.7,VALID,3,0.2,1,2,-97.58,43.71,-98.29,"Precompute constant data on the host and reuse it rather than rebuilding per thread  
+Store read-only lookup tables in __constant__ device memory for low-power, high-bandwidth access  
+Eliminate per-thread loops and local arrays by replacing them with table lookups  
+Unify host/device computeColor through a single implementation that selects between host and constant data",3,6,19.43
+9,10-10-2025_t19_54_36,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12360.323803003532,74.81280896892656,165.30163264274597,44.92800000000004,58.5,0.6523091793060303,VALID,-99.64,-21.8,-99.61,41.96,55.5,0.65,VALID,4,0.2,0,3,-99.66,-25.81,-99.61,"Precomputed color wheel in device constant memory  
+Host-side normalization of RGB to eliminate in-kernel divisions  
+__forceinline__ and #pragma unroll on computeColorDev  
+Merged repeat iterations into a single kernel launch  
+Use of __restrict__ on kernel pointer argument  
+hipMemcpyToSymbol to load constant memory",1,7,17.18
+10,10-10-2025_t20_18_47,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11822.593213003289,76.11886494252873,155.31200075149536,NA,NA,NA,INVALID,NA,NA,NA,198.31,91.94,2.15,VALID,8,0.2,0,7,-98.32,20.78,-98.62,"• Constant-memory for static lookup tables (color wheel, normalization constants)  
+• Precomputed normalization factors in __constant__ memory (c_A, c_B)  
+• inv255 compile-time constant to replace division by 255  
+• Use of rsqrtf() for reciprocal square root  
+• Manual unrolling of 3-channel interpolation to keep data in registers  
+• Removal of per-thread color-wheel construction loops  
+• Predicate writes (is_axis) to avoid divergent early returns  
+• HIP events for more efficient timing and reduced synchronization overhead",2,11,31.05
+11,10-10-2025_t20_56_33,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11679.59178287154,77.19138422818794,151.2253713607788,NA,NA,NA,INVALID,NA,NA,NA,293.62,108.81,2.76,VALID,4,0.2,0,3,-97.49,40.96,-98.17,"Precompute color wheel once on host  
+Use of __constant__ memory for the color wheel on the device  
+Eliminate per-thread wheel construction in computeColor  
+Conditional host/device code paths to leverage constant memory  
+Copy-to-symbol (hipMemcpyToSymbol) to initialize constant memory",0,7,17.71
+12,10-10-2025_t21_20_53,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12218.18677380952,75.23649062725305,162.30011701583862,201.09142666666656,96.18531250000001,2.1721222400665283,VALID,-98.35,27.84,-98.66,61.88,79.33,0.76,VALID,11,0.4,0,10,-99.49,5.44,-99.53,"Use of __constant__ memory for the color wheel and constants  
+Hoisting/precomputing reciprocals (1/255, 1/π) and (MAXCOLS−1)  
+Replacing divisions with multiplies via reciprocals  
+Inlining (`__forceinline__`) computeColor and loop unrolling  
+Grid-stride loop with in-kernel repeat to eliminate multiple kernel launches  
+Precomputed per-pixel coordinate scale factor  
+Pinned host memory (hipHostMalloc) for faster transfers  
+Asynchronous launch and memcpy via hipStream",1,11,30.57
+13,10-10-2025_t21_58_40,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11596.939351571791,77.38142614601017,149.84051752090454,242.66874999999987,111.41176470588235,2.248699426651001,VALID,-97.91,43.98,-98.5,242.67,111.41,2.25,basellm_stage1_VALID,1,0.2,0,0,-97.91,43.98,-98.5,"• Precompute color wheel once on host  
+• Store and access color wheel from GPU __constant__ memory  
+• Inline device color‐compute function to remove function‐call overhead  
+• Cache divide‐by‐255 as a single multiplier constant (inv255)  
+• Use __restrict__ pointer qualifier for better memory optimization",0,6,15.89
+14,10-10-2025_t22_21_14,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11869.478763494666,76.28811066,155.49333691596985,219.86250000000007,100.94117647058823,2.1377861499786377,VALID,-98.15,32.32,-98.63,208.74,100.88,2.13,VALID,3,0.2,0,2,-98.24,32.24,-98.63,"Lifting and caching a single normalized color wheel in __constant__ memory  
+Precomputing and normalizing wheel entries on the host (no divide-by-255 in-kernel)  
+Replacing costly per‐thread divisions with precomputed scale/bias multiplies  
+Inlining computeColorDevice via __device__ __forceinline__  
+Using pinned host memory (hipHostMalloc) for faster H2D/D2H transfers  
+Copying to constant memory via hipMemcpyToSymbol instead of per-kernel setup",0,6,18.82
+15,10-10-2025_t22_47_00,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12097.334544585985,76.28722355,158.5793685913086,NA,NA,NA,INVALID,NA,NA,NA,36.27,69.75,0.58,VALID,12,0.2,0,11,-99.7,-8.57,-99.63,"Use of __constant__ memory for the color wheel  
+Host‐side normalization and packing of the wheel into float4  
+Single 4‐byte aligned write for each pixel (pack BGR into uint32_t)  
+Moving the repeat loop inside one kernel launch  
+Precomputing scale and bias to eliminate device‐side divisions  
+Inlining computeColor and unrolling LERP into registers  
+__launch_bounds__ and 64‐thread blocks to limit occupancy and register usage  
+hipMemcpyToSymbol for efficient constant‐memory upload",2,11,35.28
+16,10-10-2025_t23_29_24,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11672.775714467003,77.37102704987319,150.7878224849701,205.79294666666658,102.62281250000001,2.024888038635254,VALID,-98.24,32.64,-98.66,198.74,98.06,2.04,VALID,3,0.2,0,2,-98.3,26.74,-98.65,"Precompute and store normalized color wheel in __constant__ memory  
+Precompute kernel coefficients (mul and offset) on host to replace runtime divisions  
+Use fused multiply–add intrinsics (fmaf/fma) to merge operations and reduce instruction count  
+Force‐inline the device color function to cut call overhead  
+Eliminate per‐thread wheel construction and normalization",0,6,19.99
+17,10-10-2025_t23_55_56,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11699.000835070894,76.52537916666667,152.91632413864136,NA,NA,NA,INVALID,NA,NA,NA,198.72,92.59,2.06,VALID,5,0.2,0,4,-98.3,20.99,-98.65,"• Use of __constant__ memory for the color wheel to reduce memory traffic and computation  
+• One-time host‐side normalization and hipMemcpyToSymbol upload of color data  
+• Splitting computeColor into a lean device path (no wheel rebuild) and a host path  
+• Precomputation of scale and offset to eliminate divisions and fusions inside the kernel",0,8,29.38
+18,10-11-2025_t00_32_03,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11687.107865448503,76.36286307053942,153.05489873886108,NA,NA,NA,INVALID,NA,NA,NA,201.62,93.94,2.09,VALID,12,0.4,0,11,-98.27,23.02,-98.63,"– Moved static color wheel to __constant__ memory to avoid per-thread initialization  
+– Precomputed reciprocals (1/half_size, 1/truerange) in constant memory, replacing divisions with multiplies  
+– Packed three uchar channels into a single 32-bit global store instead of three byte stores  
+– Tuned block dimensions at runtime based on warpSize and maxThreadsPerBlock for better occupancy  
+– Device-side, grid-stride verification kernel replacing host memcpy/memcmp",0,11,28.46
+19,10-11-2025_t01_07_14,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11966.700231111567,77.03686270491802,155.3629789352417,219.4736406250001,100.76264705882353,2.101959705352783,VALID,-98.17,30.8,-98.65,206.31,99.19,2.12,VALID,3,0.2,0,2,-98.28,28.76,-98.64,"- Use of __constant__ memory for the precomputed color wheel  
+- Host‐side wheel construction to eliminate per‐thread wheel setup  
+- Precomputation of `scale` and `offset` to replace divisions with mul/add  
+- __forceinline__ and manual unrolling of the color‐compute loop  
+- __launch_bounds__ annotation for tuned occupancy  
+- Reconfigured block size (64×4) for coalesced accesses and full throughput  
+- Allocation of host buffers with hipHostMalloc (pinned memory)",0,6,19.16
+20,10-11-2025_t01_33_12,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12065.52241404056,76.63436477007015,157.3987591266632,213.33937500000002,97,2.1323111057281494,INVALID,-98.23,26.58,-98.65,178.43,89.53,1.94,VALID,7,0.2,0,6,-98.52,16.83,-98.77,"Use of constant memory for the color wheel  
+Packing and constant‐memory upload of all scalar kernel parameters  
+Offloading host-side reference image build to the GPU  
+Hoisting and precomputing divisions (inv_half_size, inv_truerange, inv255)  
+Branch hoisting (compute “inside” once per pixel)  
+Pre‐normalizing color wheel values to avoid runtime division",1,10,36.55
+21,10-11-2025_t02_16_39,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11817.507500000002,77.14404662781016,153.2688546180725,199.93999999999994,96.125,2.0697803497314453,VALID,-98.31,24.6,-98.65,187.09,92.31,2.12,VALID,2,0.2,0,1,-98.42,19.66,-98.62,"• Use of __constant__ memory for the color wheel and scalar constants  
+• Precompute and store reciprocals to replace in‐kernel divisions  
+• Replace modulo with simple branch-based wrap-around  
+• Inline hot device functions (__forceinline__)  
+• Fuse multiply-add patterns to reduce instruction count  
+• Single multiply/subtract for fx,fy instead of division  
+• Zero device buffer once and rely on selective writes",0,6,19.12
+22,10-11-2025_t02_42_37,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12178.128543320612,76.00299389778795,160.18814969062805,295.89333333333354,106.18181818181819,2.709130287,VALID,-97.57,39.71,-98.31,205.6,92.59,2.14,VALID,3,0.2,0,2,-98.31,21.82,-98.66,"• Host‐side color‐wheel precomputation  
+• Pre‐normalized float color wheel in device constant memory  
+• Elimination of per‐thread divisions via precomputed `scale` and `invTrue`  
+• Use of rsqrtf + reciprocal instead of sqrtf  
+• Forced inlining of the per‐pixel color routine  
+• Bit‐shift for half‐size instead of division",0,6,20.6
+23,10-11-2025_t03_10_18,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11894.358727691042,76.49712438423647,155.42639327049255,NA,NA,NA,INVALID,NA,NA,NA,287.58,106.57,2.68,VALID,5,0.4,0,4,-97.58,39.31,-98.28,"• Use of __constant__ memory for the color wheel  
+• hipMemcpyToSymbol to load constant data once  
+• Conditional compilation in computeColor to avoid rebuilding the wheel on device  
+• Block-size tuning (64×4) for full wavefronts and higher occupancy  
+• Asynchronous kernel launches with hipStream and timing via hipEvent rather than host-side timers",8,8,29.28
+24,10-11-2025_t03_46_17,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11696.383429055692,77.27420565,151.30746841430664,NA,NA,NA,INVALID,NA,NA,NA,113.44,102.89,1.11,VALID,11,0.2,0,10,-99.03,33.15,-99.27,"Precompute color wheel once and store in device constant memory  
+Inline device color function (`__forceinline__`) reading from constant memory  
+Pinned host memory allocations (`hipHostMalloc`) for faster transfers  
+Asynchronous memcpy back (`hipMemcpyAsync`) and dedicated stream  
+Pass precomputed reciprocals (`inv_half`, `inv_true`) to avoid divisions  
+Use fused multiply–add (`fmaf`) for coordinate transforms  
+Move repeat loop into single kernel launch to cut dispatch overhead  
+Use GPU events (`hipEvent*`) for timing rather than host synchronizations",0,11,30.22
+25,10-11-2025_t04_23_18,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11570.177164795918,78.21085811384879,147.9789593219757,292.75842000000006,112.42642857142857,2.5984175205230713,VALID,-97.47,43.75,-98.24,190.44,93.35,2.02,VALID,8,0.8,0,7,-98.35,19.36,-98.63,"• Color wheel precomputed on host and stored in GPU constant memory  
+• Pre‐normalized float color table (no per‐thread divisions)  
+• Precomputed reciprocals and combined scale/offset to replace runtime divisions  
+• Unrolled per‐channel compute loop  
+• __forceinline__ device function for computeColorDev  
+• __restrict__ pointer qualifier on kernel pixel buffer  
+• HIP events for lower‐overhead timing vs std::chrono",0,11,28.99
+26,10-11-2025_t04_58_45,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11570.148425688818,77.62559514,148.9888313,208.54090624999995,101.17205882352943,2.0984017848968506,VALID,-98.2,30.33,-98.59,205.56,100.76,2.09,VALID,4,0.2,0,3,-98.22,29.8,-98.6,"Precompute and store color wheel in __constant__ memory  
+Inline the color‐compute function (__forceinline__)  
+Precompute division factors on host to replace kernel divides with multiplies  
+Use __restrict__ qualifier on device pointer to improve memory throughput",0,7,154.81
+27,10-11-2025_t07_39_59,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11935.578142611823,77.10643655227456,154.73665308952332,NA,NA,NA,INVALID,NA,NA,NA,218.93,99.89,2.24,VALID,3,0.2,1,2,-98.17,29.55,-98.55,"- Precompute and normalize the color wheel on the CPU and upload it once to device constant memory (`__constant__`), eliminating per‐thread table construction.  
+- Use `hipMemcpyToSymbol` to populate the constant‐memory lookup, avoiding repeated global‐memory writes/reads.  
+- Split `computeColor` into host and device paths via `#if defined(__HIP_DEVICE_COMPILE__)` so the device only executes the streamlined lookup version.  
+- Remove all integer‐to‐float normalization and loop overhead from the GPU kernel, reducing instruction execution and memory traffic.",1,6,14.27
+28,10-11-2025_t08_00_53,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11992.292542529878,77.26316679936306,155.24778699874878,NA,NA,NA,INVALID,NA,NA,NA,253.7,103,2.45,VALID,5,0.4,0,4,-97.88,33.31,-98.42,"Use of GPU __constant__ memory for the color‐wheel table  
+Precomputation and constant‐memory storage of reciprocals (avoiding per‐thread divisions)  
+One‐time, host‐side construction of the color wheel instead of per‐Invocation rebuild  
+Unified host/device computeColor to leverage the same prebuilt table on both sides",1,8,21.21
+29,10-11-2025_t08_28_49,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,11995.229083636365,76.68919431279622,156.33597111701965,196.99837333333335,100.37281250000001,2.028357744216919,VALID,-98.36,30.88,-98.7,197,100.37,2.03,basellm_stage1_VALID,1,0.2,0,0,-98.36,30.88,-98.7,"Precompute normalized color wheel once on host and store in GPU constant memory  
+Inline and force‐inline the color computation to remove function‐call and loop overhead  
+Precompute and pass “scale” and “offset” factors to replace per‐thread divisions with multiplications  
+Use `__restrict__` on the pixel pointer to enable stronger memory‐access optimizations  
+Replace divisions by constants (e.g. `/M_PI`) with multiplications by pre‐reciprocals  
+Host‐side verification uses the same fast‐path logic to avoid redundant work",0,6,15.22
+30,10-11-2025_t08_50_47,exp0925_gpto4mini_colorwheel_ee_AMD,AMD,colorwheel-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_colorwheel_ee_AMD,154,gpto4mini,gpto4mini,gpt41,12007.558377521844,77.04873214285713,155.87502598762512,212.22691874999984,100.88029411764707,2.1720519065856934,INVALID,-98.23,30.93,-98.61,3.88,10.33,0.39,VALID,7,0.6,0,6,-99.97,-86.59,-99.75,"• Use of __constant__ memory for the color‐wheel lookup table  
+• Precompute and store coordinate‐mapping factors in constant memory to replace divisions with multiplies/subtracts  
+• Single‐kernel fusion of the “repeat” loop, removing repeated launches and repeated global writes  
+• Local register buffering (`tmp[3]`) to defer and minimize global‐memory stores  
+• Removal of unnecessary device‐buffer initialization (`hipMemset`)  
+• Inlining of small helper functions to cut call overhead",1,10,24.81

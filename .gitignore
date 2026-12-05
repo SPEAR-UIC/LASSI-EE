@@ -184,6 +184,8 @@ generated_codes/*
 
 # Power-measurement and experiment CSVs are runtime-generated
 *.csv
+# ...except the curated paper data, which is part of the release
+!paper_data/**/*.csv
 
 # Compiled binaries produced by the pipeline
 source_codes/**/*-cuda_main
@@ -198,7 +200,12 @@ test_codes/lid/OriginalCode
 test_codes/stu/Stu
 test_codes/stu/Stu-o3-Mini-High
 test_codes/stu/stu2-outofplacekernel
+source_codes/Miniapps/XSBench/*/XSBench
+source_codes/Miniapps/XSBench/*/*.o
 
 # Runtime-generated benchmark output data files
 source_codes/**/*.dat
 test_codes/**/*.dat
+
+# Local experiment data (not for release; curated copies go in paper_data/)
+/Experiment/

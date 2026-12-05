@@ -1,0 +1,194 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-22-2025_t08_20_53,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,352.76574295843835,48.99476554895105,7.209367036819458,10.596316992391298,11.271374301075264,0.9414584636688232,VALID,-97,-76.99,-86.94,5.45,13.29,0.43,VALID,6,0.6,1,5,-98.46,-72.87,-94.04,"Offloading initialization to GPU (initKernel) to eliminate host→device memcpy  
+Pairwise (2 elements/thread) loading to boost arithmetic intensity and halve grid size  
+Shared‐memory tree‐based block reduction in place of global atomics  
+Warp‐shuffle intrinsics (__shfl_down_sync) for final intra‐warp reduction without barriers  
+Shifting final partial‐sum accumulation to CPU to reduce GPU work and synchronization",11,7,36.04
+2,09-22-2025_t08_58_00,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,345.8278592707044,48.23204788326301,7.179174423217773,12.640363456310695,12.037328365384619,1.0506789684295654,VALID,-96.34,-75.04,-85.36,6.17,14.69,0.43,VALID,4,0.2,0,3,-98.22,-69.54,-94.01,"– GPU‐side tree‐based shared‐memory reduction (no atomics)  
+– Dual‐element loading per thread  
+– CPU‐side final reduction of a small partial array  
+– Initialization via a lightweight GPU kernel (no host memset+memcpy)  
+– CUDA Graph to amortize kernel‐launch overhead across repeats  
+– Bulk timing with CUDA events instead of per‐kernel device synchronization",0,7,18.55
+3,09-22-2025_t09_17_40,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,352.23290202510464,48.71777382,7.2340734004974365,NA,NA,NA,INVALID,NA,NA,NA,28.25,21.24,1.34,VALID,11,0.6,0,10,-91.98,-56.4,-81.48,"– Two‐stage reduction (block partial + finalize) instead of global atomics  
+– Intra‐warp reduction via __shfl_down_sync  
+– Shared‐memory warp‐sum and tree‐based block‐sum (no atomics)  
+– Removal of volatile, atomic counters, and threadfence  
+– Asynchronous H2D/D2H with pinned host memory and streams  
+– cudaEvent timing (no cudaDeviceSynchronize in loop)  
+– __restrict__ qualifiers for pointer args",2,11,18.69
+4,09-22-2025_t09_37_25,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,351.45904232710967,48.94915203300561,7.181133270263672,16.324785760416674,16.656174226804122,0.9823601245880127,VALID,-95.36,-65.97,-86.32,9.86,9.76,1.01,VALID,2,0.2,0,1,-97.19,-80.06,-85.94,"Two‐phase reduction (block‐wise partial sums + final reduction)
+Pairwise loading (two elements/thread) to halve loads
+Shared‐memory tree‐based reduction
+Warp‐shuffle intrinsics for last‐warp reduction
+Elimination of global atomicAdd and volatile counters
+Precomputed launch sizes (nextPow2)
+Use of cudaEvent timing (avoiding cudaDeviceSynchronize per iteration)
+Compile‐time TPB constant for better occupancy",1,6,15.93
+5,09-22-2025_t09_54_37,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,364.28004271888125,50.523787737430176,7.217778683,NA,NA,NA,INVALID,NA,NA,NA,20.63,18.92,1.1,VALID,7,0.4,0,6,-94.34,-62.55,-84.76,"- Warp-shuffle (`__shfl_down_sync`) based intra-warp reduction  
+- Shared-memory aggregation of warp partial sums  
+- Single‐phase block reduction with one `atomicAdd` per block  
+- Removal of volatile/fence‐based inter-block synchronization  
+- Single‐float global result (instead of partial‐array)  
+- Per-iteration `cudaMemset` of one float  
+- Use of `__restrict__` qualifiers and inlining for better compiler optimizations",1,10,18.88
+6,09-22-2025_t10_14_33,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,374.42227756573425,51.858438477653635,7.227136611938477,10.883204483168333,10.565202352941178,1.0329689979553223,VALID,-97.09,-79.63,-85.71,10.88,10.57,1.03,basellm_stage1_VALID,1,0.2,0,0,-97.09,-79.62,-85.75,"Two‐phase (block + final) reduction  
+Shared‐memory tree‐based reduction with warp-unrolling  
+Dual‐element loading per thread to halve global loads  
+Elimination of atomicAdds in favor of local and shared reductions  
+Removal of in‐kernel inter-block synchronization (use of separate kernels)  
+Use of cudaEvent timing to reduce CPU–GPU sync overhead",0,6,9.62
+7,09-22-2025_t10_25_15,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,370.76168330476196,51.4941774,7.209538698196411,NA,NA,NA,INVALID,NA,NA,NA,162.76,28.3,5.75,VALID,3,0.2,0,2,-56.1,-45.04,-20.24,"shared‐memory tree reduction  
+elimination of intra‐block atomicAdds  
+use of per‐thread register caching for input values",0,6,10.52
+8,09-22-2025_t10_36_42,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,367.99304294474786,51.10964775524475,7.204920530319214,NA,NA,NA,INVALID,NA,NA,NA,15.08,13.71,1.11,VALID,10,0.4,3,9,-95.9,-73.18,-84.59,None,6,11,24.21
+9,09-22-2025_t11_02_26,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,352.1104795849156,49.039880389747196,7.187483787536621,9.531414819417488,9.076698653846156,1.0509929656982422,VALID,-97.29,-81.49,-85.38,9.53,9.08,1.05,basellm_stage1_VALID,1,0.2,0,0,-97.29,-81.48,-85.39,"shared-memory tree reduction with 2× load unrolling  
+warp-synchronous unrolled reduction (volatile pointer)  
+elimination of global atomicAdd/volatile and threadfence  
+ping-pong buffers for multi-pass reduction  
+pinned (page-locked) host memory via cudaMallocHost  
+template specialization for block size (compile-time unrolling)  
+cudaEvent timing to reduce host–device synchronization overhead",5,6,18.02
+10,09-22-2025_t11_21_30,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,368.9649512945301,51.24453319327731,7.203887939453125,NA,NA,NA,INVALID,NA,NA,NA,13.13,11.62,1.13,VALID,10,0.2,0,9,-96.44,-77.32,-84.31,"Warp‐shuffle reduction rather than per‐element atomics  
+Grid‐stride loop workload distribution  
+Two‐stage (block + final) reduction kernels  
+Device property query for tuned blockSize and gridSize  
+Pinned host memory with cudaMallocHost and cudaMemcpyAsync on streams  
+CUDA events for precise in‐stream timing  
+Elimination of global atomic/count/threadfence synchronization  
+Limiting blocks per SM to reduce resource contention",3,11,22.45
+11,09-22-2025_t11_45_05,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,369.77539650704233,51.57197187060479,7.173707962036133,22.35874850695656,19.108621271551716,1.174771785736084,VALID,-93.95,-62.95,-83.62,15.27,21.5,0.72,VALID,3,0.2,0,2,-95.87,-58.31,-89.96,"– Device‐side grid‐stride initialization kernel (removes host→device memcpy)  
+– Two‐stage reduction (block‐level + final) instead of global atomics  
+– Shared‐memory reduction with warp‐unrolling  
+– Grid‐stride loops in all kernels for full occupancy  
+– Elimination of atomicAdd on every element and threadfence/count sync overhead",0,6,10.75
+12,09-22-2025_t11_56_50,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,366.5850615279661,51.05551133991538,7.1868133544921875,30.665655499999982,25.34351694214877,1.226170301437378,VALID,-91.63,-50.36,-82.94,11.88,12.12,0.98,VALID,7,0.2,0,6,-96.76,-76.26,-86.36,"Grid‐stride loop for full‐occupancy processing  
+Vectorized float4 loads  
+Shared‐memory tree‐based reduction  
+Warp‐shuffle intrinsics (__shfl_down_sync)  
+Two-kernel reduction (block_sum + final_sum)  
+Elimination of atomic operations and volatile fences in the main reduction  
+Use of extern __shared__ to size shared memory exactly  
+Use of CUDA events to batch synchronizations outside the timing loop",2,10,20.75
+13,09-22-2025_t12_18_35,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,378.05844699464797,52.72719542194092,7.178682565689087,29.87560915000002,26.20667469298245,1.1492507457733154,VALID,-92.1,-50.3,-83.99,22.35,19.44,1.16,VALID,3,0.2,0,2,-94.09,-63.13,-83.84,"– Two‐stage shared‐memory reduction replacing global atomics  
+– Strided bulk loads into register accumulator  
+– Warp‐level unrolled tail to avoid extra synchronizations  
+– Removal of inter‐block atomics/fences and volatile globals  
+– Use of CUDA Graphs to batch repeated launches  
+– Single upfront HtoD copy on a nonblocking stream  
+– Tuned block size and __restrict__ pointers for coalescing",0,6,10.98
+14,09-22-2025_t12_30_35,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,372.77449968443193,51.77363095238095,7.203031539916992,10.986030350000007,12.206700388888887,0.9092111587524414,VALID,-97.05,-76.42,-87.38,7.46,8.29,0.91,VALID,6,0.6,0,5,-98,-83.99,-87.37,"Two‐stage (hierarchical) reduction in shared memory  
+Loading two elements per thread (pairwise summation)  
+Tree‐style shared‐memory reduction with warp‐unrolling  
+Grid‐stride loop for final accumulation  
+Elimination of global atomics and threadfence calls  
+Minimized CPU–GPU synchronization using cudaEvents  
+Reduced global memory traffic (only partial sums + final result)",2,9,15.09
+15,09-22-2025_t12_46_43,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,372.43129182078104,51.511438405292466,7.232380390167236,30.43457582803738,27.91923537037037,1.093428611755371,VALID,-91.83,-45.8,-84.88,14.23,13.81,1.03,VALID,5,0.4,0,4,-96.18,-73.19,-85.76,"Grid‐stride loop accumulation in registers  
+Warp‐shuffle (__shfl_down_sync) for intra‐warp reduction  
+Single‐warp finish for block‐level reduction  
+Removal of atomics, volatile, __threadfence, and cross‐block sync  
+Two‐kernel reduction (one for partials, one final)  
+Grid‐size tuning based on SM count for optimal occupancy  
+Use of CUDA events instead of host sync for timing",0,8,14.94
+16,09-22-2025_t14_17_49,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,364.4329831622191,50.756186465638145,7.186387777328491,19.800043603603584,17.52076563,1.1326408386230469,VALID,-94.57,-65.48,-84.24,13.15,11.33,1.16,VALID,3,0.2,0,2,-96.39,-77.68,-83.86,"1. Two‐stage shared‐memory tree reduction (eliminates global atomics)  
+2. Dual‐element loading per thread for better memory coalescing  
+3. Warp‐unrolled tail reduction to avoid extra __syncthreads()  
+4. Pinned host memory (cudaMallocHost) to speed H2D transfer  
+5. Single memcpy outside the repeat loop  
+6. CUDA‐event timing instead of per‐kernel cudaDeviceSynchronize",1,6,11.75
+17,09-22-2025_t14_30_47,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,350.6646183969888,48.70294553146854,7.201439142227173,16.315762764843758,16.646968067010306,0.9809539318084717,VALID,-95.35,-65.82,-86.38,12.5,12.25,1.03,VALID,6,0.6,3,5,-96.44,-74.85,-85.7,"Grid‐stride loop for each thread’s chunked loads  
+Two‐kernel reduction (per‐block + final) in place of atomics/volatile/count  
+Shared‐memory tree‐based reduction  
+Warp‐level unrolled reduction (no __syncthreads() for the last 32)  
+Removal of atomicAdd and __threadfence(), volatile globals  
+Use of __restrict__ for pointer dereferences  
+Single host–device copy for input, one device–host copy for final output  
+CUDA events for timing instead of host‐side sync",11,6,30.94
+18,09-22-2025_t15_02_46,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,366.83416833778097,51.01945326086956,7.199014186859131,NA,NA,NA,INVALID,NA,NA,NA,19.22,15.75,1.22,VALID,4,0.2,0,3,-94.76,-69.13,-83.05,"• Warp‐shuffle reduction using __shfl_down_sync  
+• One‐phase block reduction with a single atomicAdd per block  
+• Elimination of multi‐phase synchronization (atomic counter, volatile flags, threadfence)  
+• Reduced global memory writes/reads by collapsing partial‐sum array to a single result location  
+• Use of pinned host memory (cudaHostAlloc) for faster host→device transfers  
+• Reset device result with cudaMemset instead of extra atomic‐sync logic",0,7,12.95
+19,09-22-2025_t15_16_43,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,360.6670400330544,49.88431000696378,7.237515449523926,13.725904750000002,13.725904749999998,1.0062732696533203,VALID,-96.19,-72.48,-86.1,12.08,10.51,1.15,VALID,3,0.2,3,2,-96.65,-78.93,-84.11,"Hierarchical two‐stage reduction (block + final kernel)  
+Shared‐memory tree‐based reduction instead of global atomics  
+Warp‐level unrolling (shuffle‐style reduction)  
+Processing two elements per thread for coalesced loads  
+Pinned (page‐locked) host memory allocation  
+Asynchronous memcpy and kernel launches on a non‐blocking stream  
+Use of CUDA events for timing to avoid extra syncs  
+Elimination of global atomics, volatile qualifiers, and __threadfence",7,6,23.34
+20,09-22-2025_t15_41_02,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,374.8654253802818,52.28186990154713,7.174272537231445,NA,NA,NA,INVALID,NA,NA,NA,15.57,14.69,1.07,VALID,12,0.8,0,11,-95.85,-71.9,-85.09,"• Warp-shuffle (shuffle-down) reduction instead of atomics  
+• Two-phase (block + final) reduction  
+• Grid-stride loops for full data coverage per thread  
+• Dynamic shared memory for per-warp results  
+• Occupancy-based block size selection (cudaOccupancyMaxPotentialBlockSize)  
+• cudaEvent-based timing to batch sync points",3,11,20.71
+21,09-22-2025_t16_02_47,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,377.6681806732843,52.453403814685316,7.209144115447998,12.680125455445562,12.309618137254905,1.0355141162872314,VALID,-96.64,-76.53,-85.64,12.68,12.31,1.04,basellm_stage1_VALID,1,0.2,0,0,-96.64,-76.53,-85.57,"Hierarchical multi‐kernel reduction (no atomics)  
+Shared-memory tree reduction with warp unrolling  
+2-elements-per-thread loading  
+nextPow2 selection and thread cap  
+Pinned host memory (cudaMallocHost)  
+Blocking sync scheduling (cudaDeviceScheduleBlockingSync)  
+CUDA event timing instead of CPU spin-sync",0,6,11.19
+22,09-22-2025_t16_14_57,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,374.3993012486601,51.99888432394367,7.2040956020355225,NA,NA,NA,INVALID,NA,NA,NA,27.9,23.64,1.18,VALID,11,0.4,0,10,-92.55,-54.54,-83.62,"Warp‐shuffle intrinsics for reduction  
+Autotuning block/grid sizes via cudaOccupancyMaxPotentialBlockSize  
+Dynamic shared‐memory sizing based on warp count  
+Pinned host memory (cudaMallocHost) for faster transfers  
+Excluding H2D copies from timing region  
+CUDA event–based timing (no cudaDeviceSynchronize per iteration)  
+Splitting reduction into two specialized kernels",2,11,20.54
+23,09-22-2025_t16_36_28,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,363.89624142857144,50.47045772727272,7.218857288360596,NA,NA,NA,INVALID,NA,NA,NA,10.28,10.48,0.99,VALID,8,0.2,0,7,-97.18,-79.24,-86.29,"Warp–shuffle (in-warp) reduction via __shfl_down_sync  
+Dynamic shared memory (extern __shared__) for per-warp accumulators  
+Elimination of all atomicAdd and in-kernel inter-block barriers  
+Host-side final reduction instead of a complex in-kernel global aggregation  
+Hard-coded warp-multiple block size for full warp utilization  
+Reduced CPU/GPU synchronization by batching kernel launches and using cudaEvent timing",0,11,18.61
+24,09-22-2025_t16_56_19,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,373.8888117645718,52.07314135694251,7.195036172866821,NA,NA,NA,INVALID,NA,NA,NA,18.22,16.56,1.11,VALID,5,0.2,0,4,-95.13,-68.2,-84.57,"Grid-stride loop for balanced workload  
+Per-thread local accumulation in registers  
+Warp-level reduction with __shfl_down_sync  
+Minimal shared memory for warp sums only  
+One atomicAdd per block instead of per element + counter  
+Removal of cross-block volatile synchronization  
+Host timing with cudaEvent instead of std::chrono  
+Reduced PCIe transfers and repeated allocations",1,8,20.44
+25,09-22-2025_t17_17_44,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,360.3425939852942,50.04709573426574,7.217426061630249,NA,NA,NA,INVALID,NA,NA,NA,162.55,28.27,5.75,VALID,3,0.2,0,2,-54.89,-43.51,-20.33,"Shared‐memory tree‐based reduction replacing per-thread atomicAdd  
+Elimination of intra-block atomics and serialization  
+Branch minimization by loading 0.0f for out‐of‐bounds threads  
+Compile‐time fixed shared‐memory buffer (`MAX_THREADS`)",2,6,10.16
+26,09-22-2025_t17_29_09,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,365.4900184932203,51.116879238363886,7.158955097198486,24.544826495575194,21.341685087719302,1.1542716026306152,VALID,-93.28,-58.25,-83.88,0.79,1.94,0.42,VALID,8,0.2,0,7,-99.78,-96.2,-94.13,"– Replaced custom atomic‐based reduction with CUB DeviceReduce::Sum (warp‐shuffle/block‐level optimizations)  
+– Grid-stride kernel (init_array) for on-device initialization (avoids host↔device memcpy)  
+– Single persistent workspace (d_temp_storage) reused across all reductions  
+– Asynchronous memcpy and dedicated CUDA stream to overlap/exclude CPU waits  
+– Tuned block size (256) for optimal occupancy  
+– GPU‐side event timing (cudaEvent) instead of host blocking calls",5,11,22.92
+27,09-22-2025_t17_53_12,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,369.26418284865815,51.71716113540197,7.153337717056274,10.348041750000004,10.452567424242424,0.9895532131195068,VALID,-97.2,-79.79,-86.17,7.27,14.52,0.5,VALID,5,0.4,0,4,-98.03,-71.92,-93.01,"• GPU‐side array initialization kernel (avoids host→device copies)  
+• Two‐element per thread loads to improve memory coalescing  
+• Warp‐shuffle (`__shfl_down_sync`) reductions to remove atomics and barriers  
+• Hierarchical two‐kernel reduction (per‐block then final) to cut global memory contention  
+• Grid‐stride loop in final reduction to maximize per‐thread work  
+• CUDA Graph capture/replay to reduce kernel launch and sync overhead  
+• Single‐stream, event‐based timing instead of per‐kernel `cudaDeviceSynchronize`  
+• Compile‐time `BLOCK_SIZE`/`WARP_SIZE` constants and unroll pragmas for performance",2,8,18.62
+28,09-22-2025_t18_13_02,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,366.2236939303371,50.93454821879383,7.199405908584595,NA,NA,NA,INVALID,NA,NA,NA,17.53,15.38,1.15,VALID,2,0.2,0,1,-95.21,-69.8,-84.03,"- Two-phase hierarchical reduction (block-level + final reduction)  
+- Intra-warp shuffle-based reduction with __shfl_down_sync  
+- Shared-memory tree reduction in the final kernel (no atomics)  
+- Elimination of global atomicAdd, volatile qualifiers, and __threadfence  
+- Loop unrolling (#pragma unroll) and use of compile-time constants (WARPSIZE)",1,6,13.14
+29,09-22-2025_t18_27_11,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,373.77858070588246,51.84108520279721,7.2100770473480225,9.365473698924731,9.857277659574471,0.9587414264678955,VALID,-97.49,-80.99,-86.7,5.11,5.68,0.9,VALID,6,0.6,0,5,-98.63,-89.04,-87.52,"• Warp-shuffle based reduction (__shfl_down_sync)  
+• Two-element per-thread loading (2× data per thread)  
+• Iterative multi-kernel reduction until one value remains  
+• Removal of atomicAdd, volatile, threadfence and global counter  
+• Single __syncthreads barrier per block  
+• Minimal shared memory (one float per warp)  
+• Const __restrict__ qualifiers for input/output pointers  
+• Single cudaEvent timing instead of per-kernel cudaDeviceSynchronize",2,9,21.01
+30,09-22-2025_t18_49_20,exp0925_gpto4mini_threadfence_ee_NVIDIA,NVIDIA,threadfence-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_threadfence_ee_NVIDIA,139,gpto4mini,gpto4mini,gpt41,367.87047061414575,51.09262398601399,7.210686206817627,18.651355942029014,26.26415428571428,0.7165143489837646,VALID,-94.93,-48.6,-90.06,1.9,4.42,0.44,VALID,12,0.8,0,11,-99.48,-91.35,-93.9,"Use of `__constant__` memory for loop count  
+In‐kernel repetition loop replacing host‐kernel launches  
+Warp‐shuffle (`__shfl_down_sync`) for reductions instead of `atomicAdd`  
+Read‐only data loads via `__ldg`  
+Dedicated init, partial, and final reduction kernels  
+Dynamic shared memory for the final stage  
+Pinned host memory with `cudaMemcpyAsync` + blocking‐sync event  
+Auto‐tuned block size via power‐of‐two helper",3,11,23.54

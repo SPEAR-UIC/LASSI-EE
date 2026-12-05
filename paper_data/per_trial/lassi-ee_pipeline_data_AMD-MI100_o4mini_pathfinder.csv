@@ -1,0 +1,212 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-06-2025_t22_30_54,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1241.247241089109,52.94182266009852,23.391786098480225,NA,NA,NA,INVALID,NA,NA,NA,16.85,1.68,9.94,VALID,12,0.2,0,11,-98.64,-96.83,-57.51,"- extern __shared__ dynamic shared memory + prev/result pointer swapping  
+- __launch_bounds__ to guide register usage and occupancy  
+- dynamic work‐group size (lws) based on warp size  
+- dynamic grid‐dimension per iteration  
+- precomputed active‐thread window to cut branch/divergence  
+- HIP events for low‐overhead GPU timing  
+- debug code behind compile‐time guard",0,11,25.89
+2,10-06-2025_t22_59_04,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1197.449438095238,51.03457895,23.43373417854309,9.138654230769218,1.115265152,8.19618845,VALID,-99.24,-97.81,-65.02,8.98,1.12,7.93,VALID,4,0.2,0,3,-99.25,-97.81,-66.16,"• Pinned host memory (hipHostMalloc)  
+• Asynchronous transfers (hipMemcpyAsync, hipMemsetAsync) with streams  
+• Full‐wavefront block size (256 threads)  
+• Dynamic shared‐memory sizing instead of fixed 250‐elem arrays  
+• Bulk preload of all needed “wall” rows into shared memory  
+• Use of __ldg() for read‐only data caching  
+• Single barrier per iteration (reduced __syncthreads)  
+• Pointer‐swap buffers (cur/nxt) rather than overwriting prev  
+• Precomputed and clamped neighbor indices (W/E)  
+• INT_MAX padding for out‐of‐range threads to remove branches",0,7,19.47
+3,10-06-2025_t23_20_49,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1229.7926860465118,57.24176300578031,21.39261007,NA,NA,NA,INVALID,NA,NA,NA,1071.71,65.89,16.22,VALID,11,0.2,0,10,-12.85,15.11,-24.18,"Pinned host‐memory with hipMemcpyAsync + streams  
+Kernel occupancy tuning via hipOccupancyMaxPotentialBlockSize & __launch_bounds__  
+Dynamic shared memory allocation (extern __shared__)  
+Hoisting index arithmetic outside loops  
+Removal of debug branches to cut memory traffic",0,11,29.66
+4,10-06-2025_t23_52_47,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1187.4536964705883,55.84245614035086,21.266170740127563,7.850713432835823,0.941029412,8.355194330215454,VALID,-99.34,-98.31,-60.71,7.81,0.97,8.11,VALID,4,0.2,0,3,-99.34,-98.26,-61.86,"• Warp-shuffle stencil (no shared memory)  
+• Register-only “prevVal” state  
+• Single-warp block size with __launch_bounds__  
+• INT_MAX sentinel for bounds  
+• Pinned host memory + hipMemcpyAsync  
+• Dedicated hipStream for overlap  
+• GPU events for timing vs. host syncs  
+• Coalesced global accesses",0,7,21.83
+5,10-07-2025_t00_16_45,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1269.353189189189,55.13225806451612,23.038498401641846,8.987501562499999,1.1075384615384616,8.198537826538086,VALID,-99.29,-97.99,-64.41,7.75,0.93,8.38,VALID,5,0.4,1,4,-99.39,-98.31,-63.63,"Pinned host memory with hipHostMalloc + async HIP memcopies  
+__constant__ memory for kernel constants  
+__ldg intrinsic for read-only global loads  
+Fixed block size & __launch_bounds__ occupancy tuning  
+Dynamic shared-memory double-buffering with extern __shared__  
+Precomputed per-thread linear index (widx) instead of multiplication each iter  
+Asynchronous hipStream usage for overlaps  
+Reduced branching via boundary checks and ternary min  
+Right-sized grid calculation to eliminate idle threads",5,8,22.99
+6,10-07-2025_t00_42_04,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1209.3134148529414,56.68276315789472,21.281355381011963,8.233112903225816,1.046825396825398,7.899105548858643,INVALID,-99.32,-98.15,-62.88,3.55,0.35,10.18,VALID,9,0.8,0,8,-99.71,-99.38,-52.16,"1. Register‐based DP state (no shared memory)
+2. Warp‐shuffle intrinsics for neighbor communication
+3. Removal of __syncthreads() (warp‐synchronous loop)
+4. Occupancy‐aware, warp‐multiple block sizing via device query
+5. Precise grid dimensioning to eliminate idle threads
+6. __restrict__/const pointer qualifiers for better memory optimizations",1,11,31.37
+7,10-07-2025_t01_15_41,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1191.4349170673077,47.410406698564586,25.11978530883789,8.706346376811593,1.0568928571428569,8.267408371,INVALID,-99.27,-97.77,-67.09,3.08,0.3,10.49,VALID,11,0.8,0,10,-99.74,-99.37,-58.24,"– Wavefront‐aligned BLOCK_SIZE (256)  
+– Per‐iteration, minimal gridDim calculation  
+– Compile‐time debug elimination (`#ifdef PATHFINDER_DEBUG`)  
+– Event‐based timing (HIP events) instead of frequent `hipDeviceSynchronize()`  
+– Centralized error checking macro (HIP_CHECK)",3,11,34.68
+8,10-07-2025_t01_52_46,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1213.701311,55.27038043478261,21.89772391319275,14.947656249999998,1.7243150684931507,8.682823181152344,INVALID,-98.77,-96.88,-60.35,1178.44,54.64,21.62,VALID,2,0.2,0,1,-2.91,-1.14,-1.27,"– Aligned thread-block size to 256 (a multiple of the hardware wavefront)  
+– Resized shared-memory buffers to match the new block size  
+– Rounded up grid dimensions to cover all data and avoid partially filled blocks  
+– Declared block size as a compile-time constant to aid compiler optimizations",0,6,19.76
+9,10-07-2025_t02_14_46,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1217.0208218055554,56.52951657458565,21.588738203048706,9.758439930555546,1.136335616438355,8.634013414382935,INVALID,-99.2,-97.99,-60.01,8.01,0.93,8.67,VALID,5,0.2,0,4,-99.34,-98.35,-59.84,"1. Dynamic staging of global memory into shared memory (sWall), eliminating repeated global loads  
+2. Padding out‐of‐bounds data with INT_MAX to remove branch divergence in the inner loop  
+3. Pinned host allocations (hipHostMalloc) for faster, lower‐overhead H2D/D2H transfers  
+4. Warp‐aligned, power-of-two block size (256 threads) for better occupancy and coalescing  
+5. Rounded-up grid‐size computation to avoid wasted or missing threads  
+6. Passing dynamic shared‐memory size via kernel launch to flexibly stage tiles  
+7. Replacing manual pointer swaps with std::swap to streamline host code",0,8,22.94
+10,10-07-2025_t02_39_56,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1209.4799803278686,55.38244565217391,21.80977153778076,3.6290081081081205,0.41346666666666804,8.834686994552612,INVALID,-99.7,-99.25,-59.49,0.45,0.05,9.37,VALID,9,0.2,0,8,-99.96,-99.91,-57.04,"• Pinned host allocations via hipHostMalloc for faster, lower‐overhead transfers  
+• Unified managed device memory (hipMallocManaged) to consolidate allocations and let the runtime handle migrations  
+• Explicit prefetching (hipMemPrefetchAsync) to avoid page faults and move data in bulk  
+• Dynamic block size determination based on device warp size and max threads for maximal occupancy  
+• Enlarged shared‐memory arrays sized to a power-of-two multiple of warp size to reduce bank conflicts  
+• Use of HIP events (hipEventRecord/ElapsedTime) for lightweight GPU timing",3,11,30.08
+11,10-07-2025_t03_12_20,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1219.1718333333336,56.39237569060775,21.67753839492798,8.897579167,1.0228082191780845,8.747997045516968,VALID,-99.27,-98.19,-59.64,8.9,1.02,8.75,basellm_stage1_VALID,1,0.2,0,0,-99.27,-98.19,-59.64,"Pinned host memory + async transfers on a single stream  
+constexpr block size aligned to wavefront + precise grid sizing  
+Precomputed loop invariants (bounds, base offsets)  
+Stream‐based synchronization (vs. device sync)  
+Pointer swapping instead of extra copies  
+Batching H2D transfers outside loop",0,6,17.93
+12,10-07-2025_t03_32_30,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1225.3929636871503,56.810499999999976,21.64882493019104,8.968150684931524,1.0287162162162182,8.682794332504272,VALID,-99.27,-98.19,-59.89,1.84,0.2,9.39,VALID,8,0.6,0,7,-99.85,-99.65,-56.63,"Compile‐time block size and launch bounds  
+Read‐only cache loads via __ldg  
+Unified managed memory + hipMemPrefetchAsync  
+Page-locked host memory via hipHostMalloc  
+Asynchronous stream execution with events  
+Right-sized grid to eliminate idle threads  
+Loop‐fused pointer increment to reduce address computations",7,11,35.58
+13,10-07-2025_t04_10_19,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1253.4212499999999,57.094803370786515,22.03044343,8.034920000000003,0.9276056338028171,8.664756536483765,INVALID,-99.36,-98.38,-60.67,1176.4,59.22,19.9,VALID,4,0.2,1,3,-6.14,3.72,-9.67,"- Runtime block‐size tuning to a warp‐multiple for improved occupancy  
+- Use of pinned (page-locked) host memory (`hipHostMalloc`) for data and output buffers  
+- Grid‐dimension calculation that covers the final partial block  
+- Compile-time constant sizing (`LWS`) for shared arrays aligned with dynamic block size",5,7,23.49
+14,10-07-2025_t04_36_08,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1216.7346444444447,55.30220994475138,22.098339080810547,NA,NA,NA,INVALID,NA,NA,NA,1.68,0.21,8.01,VALID,10,0.2,0,9,-99.86,-99.62,-63.75,"– Narrowed data types to uint8_t for gpuWall and gpuSrc  
+– Switched to Unified Memory (`hipMallocManaged`) with `hipMemPrefetchAsync`  
+– Runtime query of `maxThreadsPerBlock` and `warpSize` to pick and align block size to a multiple of the warp  
+– Kernel annotation with `__launch_bounds__(256)` to control register usage and occupancy  
+– Removal of explicit host-to-device/device-to-host memcpy loops by initializing and swapping managed buffers  
+– Grid dimension computed with ceiling division to avoid idle threads  
+– Conditional debug code under `#ifdef DEBUG` to strip overhead in release builds",2,11,28.73
+15,10-07-2025_t05_07_10,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1230.6077589779002,55.50322802197799,22.163215160369873,10.22231874999999,1.143116438356163,8.925747156143188,VALID,-99.17,-97.94,-59.73,10.22,1.14,8.93,basellm_stage1_VALID,1,0.2,4,0,-99.17,-97.95,-59.71,"- Pinned host memory with hipHostMalloc  
+- Asynchronous hipMemcpyAsync transfers on a dedicated stream  
+- Warp‐aligned block size (256 threads) for higher occupancy  
+- Ping-pong buffering in dynamic shared memory  
+- Reduced global‐memory traffic by transferring only needed wall data slices  
+- In‐place swapping of device row buffers instead of extra copies  
+- Single end‐of‐loop synchronization (no per‐iteration host/device sync)  
+- Conditional debug code (compile‐time) to eliminate unnecessary runtime overhead  
+- Simplified index math (max/min) to lower branch divergence and register use",11,2,21.86
+16,10-07-2025_t05_31_24,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1260.1771251207729,46.690937500000004,27.07851791381836,8.723880859375004,1.0386538461538464,8.424040556,INVALID,-99.31,-97.78,-68.89,7.46,0.83,9.03,VALID,9,0.4,4,8,-99.41,-98.22,-66.65,"- Pinned host memory (hipHostMalloc)  
+- Asynchronous H↔D copies via hipMemcpyAsync with a dedicated hipStream  
+- GPU timing with hipEvent to avoid host stalls  
+- Block size aligned to warp multiple (256) and dynamic grid computation  
+- Tiled staging of gpuWall into dynamic shared memory (`wallTile`)  
+- Ping-pong shared buffers for DP wavefront  
+- Debug code guarded by compile‐time macro (`ENABLE_DEBUG`)  
+- Reduced and better‐placed __syncthreads() barriers",11,9,44.12
+17,10-07-2025_t06_18_11,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1235.083005113636,55.97562146892656,22.176153421401978,8.051863636363636,0.6465000000000001,12.433771133422852,INVALID,-99.35,-98.85,-43.93,1179.88,52.22,22.54,VALID,3,0.2,0,2,-4.47,-6.71,1.64,"• Use of __launch_bounds__ to guide register and occupancy usage  
+• Aligning threads‐per‐block to 256 (a warp/wavefront multiple)  
+• Matching shared‐memory array sizes to the block size  
+• Ceiling‐division for grid dimension to avoid underutilized blocks  
+• Simplified pointer swap via std::swap",1,6,19.97
+18,10-07-2025_t06_40_27,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1188.3909691011238,52.73324022346369,22.46426010131836,10.395907352941185,1.1668840579710156,8.911545038223267,VALID,-99.13,-97.79,-60.33,9.64,1.09,8.87,VALID,3,0.2,0,2,-99.19,-97.93,-60.52,"Single-kernel full sweep (in‐kernel outer loop)  
+Pinned host memory with hipHostMalloc  
+Asynchronous H2D/D2H copies and memset on a dedicated stream  
+Event‐based timing (hipEvent) to avoid host→device stalls  
+Warp-aligned block size (256) with dynamic shared memory  
+Removal of repeated host synchronizations and kernel launches",1,6,16.96
+19,10-07-2025_t06_59_49,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1249.537932160804,49.592749999999995,25.125736474990845,NA,NA,NA,INVALID,NA,NA,NA,3.27,0.3,11.06,VALID,9,0.4,0,8,-99.74,-99.4,-55.98,"• Use of __constant__ memory for frequently used parameters  
+• Reduction of kernel arguments  
+• Conditional compilation for debug code (#ifdef BENCH_PRINT)  
+• Dynamic grid sizing to eliminate idle threads  
+• BLOCK_SIZE aligned to hardware wavefront size (256)  
+• Replacement of hipDeviceSynchronize() with hipEvent timing  
+• Fewer CPU–GPU synchronizations in the main loop  
+• Single hipMemcpyToSymbol for constant params",1,11,28.24
+20,10-07-2025_t07_30_29,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1208.780625,54.09322033898306,22.261646032333374,5.508528529411802,0.5121802325581432,10.751874923706055,VALID,-99.54,-99.05,-51.7,5.1,0.45,11.25,VALID,2,0.2,1,1,-99.58,-99.17,-49.46,"– Templated kernel with compile-time BLOCK_SIZE + __launch_bounds__  
+– Dynamic shared memory prefetch for multiple iterations (wallTile[])  
+– Ping-pong shared buffers of exact size (prev/curr)  
+– Loop unrolling (#pragma unroll)  
+– Warp-aligned block size (LWS=128) for better occupancy  
+– Exact grid sizing to minimize idle threads  
+– hipMemset for device buffer init  
+– Reduced branching and simpler index arithmetic",1,6,17.88
+21,10-06-2025_t13_30_30,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1200.1312212643677,55.21857142857146,21.775593996047974,9.482560606060646,1.1503731343283632,8.286760568618774,VALID,-99.21,-97.92,-61.94,1.87,0.24,7.86,VALID,2,0.2,1,1,-99.84,-99.57,-63.9,"Unified memory (hipMallocManaged)
+Memory prefetching (hipMemPrefetchAsync)
+Asynchronous streams and events
+Compile-time BLOCK_SIZE templated kernel
+Shared-memory double buffering with pointer swap
+#pragma unroll on the main loop
+Aligned block/grid sizing to warp multiples",5,6,20.64
+22,10-06-2025_t13_53_18,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1208.1766951657455,57.13449175824177,21.166127681732178,NA,NA,NA,INVALID,NA,NA,NA,8.1,1,8.11,VALID,9,0.4,0,8,-99.33,-98.25,-61.68,"- Block size aligned to hardware wavefront (THREADS=256)
+- Pinned (page-locked) host memory via hipHostMalloc/hipHostFree
+- Asynchronous transfers (hipMemcpyAsync) on a dedicated stream
+- Overlapped compute and communication via hipStream and hipEvents
+- Dynamic grid‐dimension calculation per iteration
+- Precomputed wall_ptr and incremental pointer arithmetic in kernel
+- Reduced instruction count (nested MIN calls)",0,11,28.64
+23,10-06-2025_t14_24_09,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1258.3334229508198,58.94934782608698,21.40558123588562,8.045842465753426,0.9574324324324324,8.403587341308594,VALID,-99.36,-98.38,-60.74,0.11,0.01,8.96,VALID,12,0.4,0,11,-99.99,-99.98,-58.14,"Pinned (page‐locked) host memory for faster, lower‐energy H2D transfers  
+Unified (managed) memory with hipMemPrefetchAsync to eliminate repeated hipMemcpy  
+Warp‐shuffle (__shfl_up / __shfl_down) instead of shared memory + __syncthreads  
+__ldg() read‐only cache loads for data reuse  
+Compile‐time BLOCK_SIZE=warp size + kernel templating for aggressive optimization  
+#pragma unroll to reduce loop overhead  
+hipDeviceSetCacheConfig(hipFuncCachePreferL1) to increase on-chip cache utilization  
+Dual CUDA streams for overlapping work and reducing idle times",2,11,31.87
+24,10-06-2025_t14_58_16,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1239.5863928571428,58.53811475409832,21.159528255462646,1063.5875945512823,58.777149681528655,18.157539129257202,INVALID,-14.2,0.41,-14.19,905.13,57.27,15.83,VALID,8,0.2,0,7,-26.98,-2.17,-25.19,"- Pinned (page‐locked) host memory with hipHostMalloc/Free  
+- Block size aligned to 256 threads for full wavefront utilization  
+- Power‐of‐two–sized shared buffers (256) to reduce bank conflicts  
+- Reduced explicit host–device synchronizations; replaced with HIP events  
+- HIP event timing for precise kernel duration measurement  
+- Single upfront host→device copies and a device-side memset for debug buffer  
+- Compile-time debug guards to eliminate debug overhead in release builds  
+- Grid dimension computed to fully utilize all threads without waste  
+- Nested MIN macro use to cut down instruction count",0,7,24.86
+25,10-06-2025_t15_25_21,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1212.7315869565218,56.68121621621622,21.36232852935791,7.0379999999999985,0.9064705882352939,7.8328633308410645,VALID,-99.42,-98.4,-63.33,7.04,0.91,7.83,basellm_stage1_VALID,1,0.2,0,0,-99.42,-98.39,-63.35,"• Fixed 256-thread launch bounds for optimal wave utilization  
+• Dynamic shared-memory buffer instead of static arrays  
+• hipDeviceSetCacheConfig(hipFuncCachePreferShared) to favor shared memory  
+• Pinned host memory via hipHostMalloc for faster bulk transfers  
+• Asynchronous memcopies with hipMemcpyAsync and a dedicated stream  
+• Precise GPU timing using hipEventRecord/hipEventSynchronize  
+• Sentinel (`INT_MAX`) for out-of-range threads to avoid branching  
+• Removal of in-kernel debug writes to reduce memory traffic  
+• Bitmask instead of modulo for random initialization",0,6,17.58
+26,10-06-2025_t15_45_12,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1235.219004395604,58.41508196721312,21.121728897094727,14.930967391304357,1.8653571428571436,7.958927869796753,VALID,-98.79,-96.81,-62.32,0.22,0.02,10.26,VALID,3,0.2,0,2,-99.98,-99.97,-51.42,"– Unified (managed) memory alloc + fewer explicit memcopies  
+– Proactive `hipMemPrefetchAsync` data movement  
+– Asynchronous `hipStream` usage  
+– Template-based `BLOCK_SIZE` + `__launch_bounds__` for occupancy tuning  
+– Sentinel-based shared-memory halos (INT_MAX) to eliminate boundary branches  
+– Host-side grid/block geometry precomputation  
+– Bitmask‐based debug indexing  
+– Reduced device synchronizations",1,6,18.6
+27,10-06-2025_t16_06_04,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1210.9856373626376,56.91721311475414,21.26762866973877,7.639040277777777,0.9154794520547945,8.361712694,INVALID,-99.37,-98.39,-60.68,8.56,1.04,8.31,VALID,12,0.6,0,11,-99.29,-98.17,-60.93,"- Block size tuned to 256 threads and annotated with `__launch_bounds__(256)`  
+- Dynamic shared‐memory tiling of wall data (`extern __shared__ int s_wall[]`)  
+- Out‐of‐range sentinel (`INT_MAX/2`) to eliminate branching  
+- Merged per-iteration barriers to reduce synchronization overhead  
+- Pinned host memory (`hipHostMalloc`) for faster transfers  
+- Asynchronous transfers (`hipMemcpyAsync`) and compute/copy overlap using multiple HIP streams and events  
+- Eliminated unnecessary device‐wide synchronizations in favor of stream‐based sync",5,11,30.74
+28,10-06-2025_t16_39_00,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1228.6739347826087,57.238054054054075,21.430615186691284,NA,NA,NA,INVALID,NA,NA,NA,1.95,0.2,9.87,VALID,5,0.4,0,4,-99.84,-99.65,-53.94,"• STR_SIZE wavefront alignment  
+• BLOCK_SIZE as compile-time constant  
+• Hoisted rowOffset computation & incremental update  
+• Combined MIN calls for fewer operations  
+• Early loop exit on last iteration  
+• Adaptive (right-sized) gridDim per iteration  
+• std::swap pointer swap to avoid extra temporaries",1,8,22.32
+29,10-06-2025_t17_03_31,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1244.8751413043476,57.83027027027027,21.48587942123413,13.911556521739133,1.7380000000000004,8.053881406784058,VALID,-98.88,-96.99,-62.52,0.23,0.03,7.96,VALID,10,0.8,0,9,-99.98,-99.95,-62.95,"- Unified memory with hipMallocManaged, memory advice (readMostly), and prefetch to eliminate explicit host–device copies.
+- Dynamic shared‐memory ping‐pong buffers, reducing __syncthreads from two per iteration to one.
+- Out‐of‐range initialization to INT_MAX and consolidated range checks to remove per-thread divergence.
+- Inline device gpumin (gpuMin) to use a fast hardware intrinsic.
+- Precomputed neighbor offsets (W0, E0) and valid range adjustments to cut redundant arithmetic.
+- Power‐of‐two block size and ceil‐based grid sizing for better warp occupancy.",3,11,31
+30,10-06-2025_t17_36_46,exp0925_gpto4mini_pathfinder_ee_AMD,AMD,pathfinder-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_pathfinder_ee_AMD,286,gpto4mini,gpto4mini,gpt41,1195.6735649999998,55.52919034,21.52544093132019,10.333279411764728,1.2152173913043505,8.476685047149658,VALID,-99.14,-97.81,-60.62,10.07,1.22,8.28,VALID,3,0.2,0,2,-99.16,-97.8,-61.53,"• Use of `__restrict__` qualifiers  
+• Addition of `__launch_bounds__(256,4)`  
+• Pinned host memory via `hipHostMalloc`  
+• Aligning block size to 256 (full warps)  
+• Staging wall weights in shared memory (`shWall`)  
+• Hoisting global‐address pointer arithmetic (`wallPtr`) out of inner loop  
+• Using `INT_MAX` as sentinel to reduce branching  
+• Wrapping debug writes in a compile‐time flag (`#ifdef DEBUG_OUTPUT`)",1,6,17.69

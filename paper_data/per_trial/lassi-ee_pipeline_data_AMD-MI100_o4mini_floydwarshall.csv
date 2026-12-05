@@ -1,0 +1,88 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-13-2025_t20_34_02,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1430.980770114943,127.33750000000005,11.15297269821167,6.320335555555559,1.0828260869565225,5.879323959350586,INVALID,-99.56,-99.15,-47.28,1399.92,126.26,11.13,VALID,3,0.2,0,2,-2.17,-0.85,-0.21,"Use of a persistent “origDistanceBuffer” on the GPU  
+Replacing repeated host-to-device copies with device-to-device copies  
+Moving the host→device copy outside the timing/compute loop  
+Correct block-size occupancy check (using blockDim.x*blockDim.y)",2,6,18.39
+2,10-13-2025_t20_54_16,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1400.0439850574708,126.52051136363637,11.152523756027222,1406.7214587765966,116.86934210526307,11.995104551315308,VALID,0.48,-7.63,7.56,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.29
+3,10-13-2025_t21_11_16,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1413.930375,126.5034375,11.15357518196106,8.417492857142852,1.8390277777777766,4.607904672622681,INVALID,-99.4,-98.55,-58.69,1311.53,121.24,10.81,VALID,5,0.2,0,4,-7.24,-4.16,-3.08,"Minimize host→device transfers by copying input once and using device→device memcpy for resets  
+Remove unused global‐memory writes by dropping pathBuffer updates  
+Replace explicit device synchronizations and std::chrono timing with HIP events for asynchronous timing  
+Cap work‐group size properly (x*y ≤ 256) to prevent oversubscribed blocks",0,8,21.27
+4,10-13-2025_t21_34_25,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1395.0019796511624,124.68060344827592,11.15561056137085,7.101032608695651,1.1941489361702127,5.870608568191528,INVALID,-99.49,-99.04,-47.38,1308.06,120.92,10.8,VALID,6,0.2,0,5,-6.23,-3.02,-3.19,"- Eliminated unused global‐memory writes (removed `pathBuffer` writes)
+- Introduced persistent “master” buffer on the device and used device-to-device copies instead of repeated host-to-device transfers
+- Switched from `std::chrono` + `hipDeviceSynchronize()` timing to HIP events (`hipEventRecord`/`hipEventElapsedTime`) to lower CPU-GPU sync overhead
+- Minimized `hipDeviceSynchronize()` calls to reduce idle synchronization overhead",0,9,23.7
+5,10-13-2025_t22_00_00,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1357.7573459302323,122.57086206896548,11.139744520187378,1398.8168873563227,124.81238636363634,11.212568521499634,VALID,3.02,1.83,0.65,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,17.65
+6,10-13-2025_t22_19_22,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1384.0931912790695,124.72051724137924,11.126468420028687,1.2159000000000042,0.2680555555555565,4.579832315444946,INVALID,-99.91,-99.79,-58.84,1380.5,124.19,11.12,VALID,3,0.2,0,2,-0.26,-0.43,-0.06,"– One‐time host→device transfer of input data  
+– Device→device memcpy to reset per‐iteration state  
+– Elimination of redundant `hipDeviceSynchronize()` before timing  
+– Streamlined block‐size and grid/block configuration",0,6,16.56
+7,10-13-2025_t22_37_55,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1396.3657587209304,125.59741379310343,11.146687984466553,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.33
+8,10-13-2025_t22_55_57,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1386.3538890804602,123.58880681818181,11.146868228912354,1.3625735294117698,0.30428571428571527,4.517631292,INVALID,-99.9,-99.75,-59.47,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,16.52
+9,10-13-2025_t23_14_10,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1364.7853086206896,121.88585227272728,11.165244579315186,6.846737143,1.4924999999999997,4.6185173988342285,INVALID,-99.5,-98.78,-58.63,1381.72,111.63,12.37,VALID,5,0.4,0,4,1.24,-8.41,10.79,None,0,6,15.74
+10,10-13-2025_t23_31_37,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1414.762854022989,126.23519886363634,11.17128062,6.915400000000006,1.1910326086956533,5.818466663360596,INVALID,-99.51,-99.06,-47.92,1382,123.2,11.17,VALID,9,0.6,0,8,-2.32,-2.4,-0.01,"• Page‐locked (pinned) host memory via hipHostMalloc  
+• Asynchronous memory transfers with hipMemcpyAsync  
+• Dedicated compute stream (hipStream_t) for overlap  
+• GPU event timing (hipEventRecord / hipEventElapsedTime) in‐stream  
+• Reduced global synchronizations (replaced hipDeviceSynchronize with event‐based sync)",1,11,28.16
+11,10-14-2025_t00_01_47,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1411.211259,125.69142045454547,11.158323287963867,1085.598983,100.29166666666667,10.768972396850586,INVALID,-23.07,-20.21,-3.49,1260.55,119.63,10.52,VALID,6,0.2,0,5,-10.68,-4.82,-5.72,"Pinned host memory (hipHostMalloc/hipHostFree)
+Reduced host↔device memory traffic via one H2D copy + D2D resets
+Removed separate pathBuffer to cut global‐memory writes
+Optimized block dimensions to full warp sizes (waveSize × waves per block)
+Kernel bounds-check to skip out-of-range threads
+GPU event timing in place of frequent device synchronizations",3,9,28.7
+12,10-14-2025_t00_32_30,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1378.6552551724135,123.12454545454544,11.156643152236938,6.692511111111113,1.4248648648648656,4.601772308349609,INVALID,-99.51,-98.84,-58.75,1360.72,120.88,11.18,VALID,2,0.2,0,1,-1.3,-1.82,0.21,"Use of GPU event timing instead of std::chrono plus fewer hipDeviceSynchronize calls  
+Hoisting grid/block setup outside loops to avoid repeated computation  
+Per-thread precomputation of the flat index to save integer operations  
+Simplified block-size bounding logic to reduce branching",1,6,19.09
+13,10-14-2025_t00_53_27,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1384.8420781609198,123.56545454545457,11.142692804336548,1448.8078782608698,122.0808602150537,11.905597448348999,VALID,4.62,-1.2,6.85,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,18.24
+14,10-14-2025_t01_13_25,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1387.2613104651168,124.77850574712652,11.14346194267273,1.3915785714285778,0.3040277777777792,4.536700010299683,INVALID,-99.9,-99.76,-59.29,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.66
+15,10-14-2025_t01_30_47,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1404.8948302325582,126.47965517241387,11.154290914535522,1.5375208333333337,0.328783784,4.572932004928589,INVALID,-99.89,-99.74,-59,1361.64,128.73,10.55,VALID,8,0.8,0,7,-3.08,1.78,-5.42,"• Removed unused second buffer and its writes  
+• One-time host→device upload + device→device resets instead of repeated host transfers  
+• Flattened 1D kernel indexing (simpler, fewer registers)  
+• Added `__launch_bounds__(256)` to tune occupancy  
+• Minimized `hipDeviceSynchronize` calls  
+• Streamlined grid/block configuration  
+• Guarded out-of-range threads to avoid waste",0,11,27.94
+16,10-14-2025_t02_00_46,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1358.5542982758618,121.32937500000001,11.15193796157837,0.8845200000000016,0.19500000000000028,4.589255094528198,INVALID,-99.93,-99.84,-58.85,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,6,6,18.18
+17,10-14-2025_t02_20_40,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1390.0762206896547,124.48187499999999,11.153529644012451,1.4250000000000065,0.3040540540540556,4.594034194946289,INVALID,-99.9,-99.76,-58.81,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.95
+18,10-14-2025_t02_38_19,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1379.5790639534873,123.74971264367814,11.160402297973633,1223.8454972891566,115.05955357142855,10.634432315826416,VALID,-11.29,-7.02,-4.71,543.72,68.58,7.93,VALID,3,0.2,0,2,-60.59,-44.58,-28.95,"• Removal of path‐matrix updates and transfers  
+• Single upfront H2D and final D2H copy  
+• Kernel‐level batching of K_BLOCK k-iterations  
+• Shared‐memory tiling for k-row and k-column reuse  
+• Pinned (page‐locked) host memory for faster, more efficient DMA  
+• Templated (compile-time) tile‐size specialization  
+• Fewer explicit GPU synchronizations (reduced hipDeviceSynchronize calls)",0,6,17.54
+19,10-14-2025_t02_57_48,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1404.9771802325574,126.48706896551724,11.147724628448486,1.0305749999999962,0.22135135135135053,4.606765985488892,INVALID,-99.93,-99.83,-58.68,1295.43,119.87,10.8,VALID,10,0.2,0,9,-7.8,-5.23,-3.12,"• Remove unused `pathBuffer` kernel writes  
+• One‐time H2D transfer + D2D backup copy per iteration instead of repeated H2D  
+• Use `hipMemcpyDeviceToDevice` for buffer resets  
+• Replace `hipDeviceSynchronize` + CPU timing with GPU events (`hipEventRecord`/`hipEventSynchronize`)  
+• Fewer device allocations/frees",2,11,28.62
+20,10-14-2025_t03_28_17,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1400.394360465117,125.95977011494261,11.141520738601685,1.4942319148936183,0.2548958333333335,5.82750392,INVALID,-99.89,-99.8,-47.7,332.33,55.41,6.02,VALID,10,0.2,1,9,-76.27,-56.01,-45.97,"Persistent single‐kernel implementation to eliminate N separate launches  
+One‐time host-to-device transfer outside the iteration loop  
+Copy-back of only the required distance array (no extra D2H of path)  
+Use of page-locked (pinned) host memory for faster transfers  
+Asynchronous timing via HIP events instead of full device synchronizations",7,11,33.95
+21,10-14-2025_t04_04_09,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1399.0295714285714,123.77663043478258,11.30226469039917,5.1195,1.0665624999999996,4.747713804244995,INVALID,-99.63,-99.14,-57.99,1193.4,113.09,10.56,VALID,12,0.8,0,11,-14.7,-8.63,-6.57,"Removed redundant global writes  
+One‐time H2D copy outside of iterations  
+Replaced host‐side timing + sync with HIP events  
+Block‐size auto‐tuning to device limits",2,11,30.5
+22,10-14-2025_t04_36_31,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1343.1703646739134,118.84862903225809,11.284616231918335,NA,NA,NA,INVALID,NA,NA,NA,107257.84,79.75,1345.07,VALID,6,0.6,0,5,7885.42,-32.9,11819.5,None,2,6,61.04
+23,10-14-2025_t05_39_20,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1393.0130838709683,122.61510638297868,11.302266120910645,2.3635324324324403,0.509144737,4.715761423110962,INVALID,-99.83,-99.58,-58.28,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,17.3
+24,10-14-2025_t05_58_24,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1369.319304255319,123.39757894736839,11.143044471740723,4.280778947368425,0.9415384615384622,4.575763702392578,INVALID,-99.69,-99.24,-58.94,1299.04,119.88,10.84,VALID,4,0.2,1,3,-5.13,-2.85,-2.72,"• Eliminate the unused “pathBuffer” global buffer  
+• Remove global‐memory writes to `pathBuffer` (dead‐store elimination)  
+• Allocate and free only one GPU buffer instead of two  
+• Pass `nullptr` for the unused buffer to avoid any driver‐level memory work",1,7,18.7
+25,10-14-2025_t06_19_02,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1384.973149468085,124.24247368421052,11.148816347122192,1.5539578947368435,0.3394871794871797,4.535245418548584,INVALID,-99.89,-99.73,-59.32,1399.46,112.98,12.38,VALID,5,0.4,0,4,1.05,-9.06,11.04,None,1,6,16.77
+26,10-14-2025_t06_37_31,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1394.3772946808508,125.54136842105258,11.151618957519531,1531.074914285714,121.81773584905665,12.603908777236938,INVALID,9.8,-2.97,13.02,1380.95,122.62,11.3,VALID,7,0.2,0,6,-0.96,-2.33,1.33,"– One-time host→device copy into backup buffers  
+– Fast device→device memcpy to reset buffers each iteration  
+– Event-based timing and synchronization (hipEventRecord/hipEventSynchronize)  
+– Reduced CPU busy-waiting by removing std::chrono spin-loops and extra hipDeviceSynchronize calls",0,10,27.01
+27,10-14-2025_t07_06_26,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1371.061830319149,123.2179474,11.151655197143555,0.8408157894736912,0.1841025641025657,4.544903755187988,INVALID,-99.94,-99.85,-59.24,1371.09,121.89,11.17,VALID,2,0.2,0,1,0,-1.08,0.16,None,0,6,16.71
+28,10-14-2025_t07_24_55,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1402.8431031578953,123.5080208333333,11.266396045684814,6.185415,1.2921951219512213,4.750459432601929,INVALID,-99.56,-98.95,-57.84,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.96
+29,10-14-2025_t07_43_38,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1354.4542739361702,117.87131578947366,11.505157470703125,0.30469144736842113,0.064679487,4.738888740539551,INVALID,-99.98,-99.95,-58.81,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.42
+30,10-14-2025_t08_02_49,exp0925_gpto4mini_floydwarshall_ee_AMD,AMD,floydwarshall-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_floydwarshall_ee_AMD,295,gpto4mini,gpto4mini,gpt41,1385.292200543478,122.46618279569896,11.315144062042236,NA,NA,NA,INVALID,NA,NA,NA,1293.45,106.36,12.11,VALID,4,0.2,0,3,-6.63,-13.15,7.02,"• Pinned host memory via hipHostMalloc  
+• Asynchronous host/device & device/device copies with hipMemcpyAsync  
+• Single host→device copy and per‐iteration device→device restores  
+• Separate HIP streams to overlap compute and transfers  
+• Removal of unused global writes to pathBuffer",0,7,19.11

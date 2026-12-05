@@ -1,0 +1,135 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-21-2025_t23_33_27,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1412.5062480308134,67.55150741097208,20.915063619613647,NA,NA,NA,INVALID,NA,NA,NA,1305.63,62.74,20.81,VALID,7,0.8,0,6,-7.57,-7.12,-0.5,"- Use of CUDA-pinned (page-locked) host memory (`cudaMallocHost`) for staging buffers  
+- Correct minimal grid dimension (`grid.x = ceil(numKeys / BLOCK_SIZE)`) to eliminate idle threads  
+- Removal of extraneous host-side sanity checks from within the measured region  
+- Separate warm-up synchronization so only kernel execution is timed",1,10,18.67
+2,09-21-2025_t23_53_50,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1473.160433976615,70.45217593975904,20.918738842010498,1451.7976409519708,70.95759519940917,20.459953784942627,VALID,-1.45,0.72,-2.19,1212.8,65.45,18.53,VALID,5,0.2,0,4,-17.67,-7.1,-11.42,"– Read-only cache loads via __ldg  
+– __restrict__ pointer annotations  
+– Single kernel launch with internal repeat loop  
+– Local buffering + one global write per thread  
+– Pinned host memory (cudaHostAlloc)  
+– Asynchronous cudaMemcpyAsync + streams  
+– Unified offsets array to reduce memory reads  
+– Bit-shift replace for multiplications/divisions",0,8,23.01
+3,09-22-2025_t00_18_25,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1456.1885349157465,69.37510905710174,21.00015354156494,NA,NA,NA,INVALID,NA,NA,NA,1262.51,66.13,19.09,VALID,10,0.2,0,9,-13.3,-4.68,-9.1,"Single-kernel internal repeat (reduces launch/sync overhead)
+Single global write after repetition (reduces memory traffic)
+Pinned host memory (cudaMallocHost) for faster bulk transfers
+Occupancy API for optimal block/grid size
+__restrict__ qualifiers on device pointers
+FORCE_INLINE for all device routines
+Memcpy-based unaligned 64-bit loads
+CUDA events for timing (reduces extraneous syncs)",1,11,23.25
+4,09-22-2025_t00_43_08,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1455.1806788321346,69.22813350910835,21.019652605056763,11.486169271128103,2.1795150381679393,5.273314714431763,INVALID,-99.21,-96.85,-74.91,1339.8,64.44,20.81,VALID,2,0.2,0,1,-7.93,-6.92,-1,#NAME?,0,6,14.34
+5,09-22-2025_t00_58_54,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1477.317451786403,70.65098045783131,20.911600351333618,NA,NA,NA,INVALID,NA,NA,NA,1360.1,63.53,21.42,VALID,7,0.8,3,6,-7.93,-10.08,2.43,"Pinned host memory via cudaMallocHost  
+On-the-fly length derivation from a single prefix-sum buffer (one fewer global load)  
+Corrected gridDim to avoid over‐launching threads  
+Bitwise AND instead of modulo for host key initialization  
+Removed extra device allocation + memcpy for key_length",8,10,29.91
+6,09-22-2025_t01_30_23,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1552.4052830567307,73.99424383,20.988553285598755,NA,NA,NA,INVALID,NA,NA,NA,1315.19,64.95,20.25,VALID,7,0.8,0,6,-15.28,-12.22,-3.52,"• In-kernel repetition loop driven by constant memory (single launch)  
+• Use of `__constant__` memory for the repeat count  
+• Page-locked (pinned) host allocations via `cudaMallocHost`  
+• Exact grid sizing to eliminate wasted threads  
+• Fewer host–device synchronizations (one kernel launch vs. many)  
+• Flat, contiguous host buffers for better PCIe transfer efficiency",1,10,21.94
+7,09-22-2025_t01_53_50,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1451.6233017206807,69.45538771,20.907349109649658,1390.5997391592673,71.09371843653251,19.56121850013733,VALID,-4.2,2.36,-6.44,1390.6,71.09,19.56,basellm_stage1_VALID,1,0.2,0,0,-4.2,2.35,-6.44,"Pinned (page‐locked) host memory via cudaMallocHost  
+Asynchronous H2D/D2H transfers with cudaMemcpyAsync + single CUDA stream  
+Warm-up copy + kernel launch to pre-fault and prime caches  
+CUDA‐event timing to exclude host overhead  
+Reduced block size (128 threads) for lower occupancy/power draw  
+__launch_bounds__ to cap register usage under chosen block size  
+Grid-stride loop kernel to avoid oversize grid dimensions  
+__restrict__ and const pointers for read-only caching  
+Contiguous buffer for all keys instead of many small mallocs  
+Separate offsets/lengths arrays for fully coalesced accesses  
+#pragma unroll on inner loop to eliminate loop control overhead",4,6,14.12
+8,09-22-2025_t02_09_33,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1413.1310686523125,67.51676373856523,20.932913303375244,1337.2384896832907,68.19139371,19.614225149154663,VALID,-5.37,1,-6.3,1294.76,65.62,19.74,VALID,9,0.4,0,8,-8.38,-2.81,-5.7,"– __constant__ memory for static constants  
+– #pragma unroll on small loops  
+– Fused repeat loop inside the kernel to cut launch overhead  
+– __ldg() read‐only cache loads  
+– cudaHostAlloc pinned host buffers  
+– Asynchronous cudaMemcpyAsync + single cudaStream  
+– CUDA event timing (no std::chrono spin)  
+– Warm-up kernel launch to stabilize power draw",1,11,27.57
+9,09-22-2025_t02_38_39,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1466.9110174101133,69.98595569110577,20.960344076156616,NA,NA,NA,INVALID,NA,NA,NA,1399.5,68.57,20.41,VALID,2,0.2,0,1,-4.6,-2.02,-2.63,"• Exact gridDim computation (no excess threads)  
+• Single flattened key buffer + prefix sum (contiguous memory, coalesced loads)  
+• Removed duplicate device-length array (one less cudaMalloc/cudaMemcpy)  
+• Bitwise AND instead of modulo in host loop (faster host init)  
+• Dropped memcmp/assert and debug print (less CPU overhead)",0,6,17.7
+10,09-22-2025_t02_57_50,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1465.3007461440923,69.87582486797888,20.97108531,NA,NA,NA,INVALID,NA,NA,NA,1424.48,69.72,20.44,VALID,3,0.2,0,2,-2.79,-0.22,-2.53,"Reduced device memory transfers by combining offsets and lengths arrays  
+Derived key lengths inside the kernel from prefix‐sum offsets  
+Corrected gridDim to launch only the blocks needed  
+Replaced std::chrono + cudaDeviceSynchronize timing with CUDA event timing  
+Eliminated redundant CPU–GPU synchronizations  
+Removed host‐side sanity checks and asserts",1,6,16.09
+11,09-22-2025_t03_15_31,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1419.1507150454722,68.16260488,20.82522487640381,NA,NA,NA,INVALID,NA,NA,NA,1308.72,66.06,19.82,VALID,4,0.2,0,3,-7.78,-3.08,-4.83,"• Folded multiple kernel launches into one on‐device repeat loop (reduces launch/synchronization overhead)  
+• Stored repeat count in __constant__ memory for cheap, broadcast reads  
+• Fixed gridDim calculation to only launch necessary blocks/threads (eliminates idle GPU work)  
+• Replaced `% 256` with `& 0xFF` for lighter CPU key‐fill operations  
+• Removed redundant host‐side sanity‐check `memcmp` to cut CPU overhead",1,7,19.09
+12,09-22-2025_t03_36_10,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1446.152785,69.19365760848602,20.904857873916626,1394.841926202469,65.70122160417657,21.234209299087524,VALID,-3.55,-5.05,1.58,1393.99,65.69,21.22,VALID,7,0.8,0,6,-3.61,-5.06,1.51,"- Block size reduction to 128 with `__launch_bounds__` for better register/occupancy balance  
+- Correct grid‐launch calculation (only needed blocks)  
+- Use of `__ldg()` for read‐only data caching  
+- `#pragma unroll` in critical loop  
+- Pinned host memory via `cudaMallocHost`  
+- Asynchronous H2D transfers (`cudaMemcpyAsync`) in a dedicated stream  
+- Overlapped communication and computation—single stream sync  
+- Consolidated lengths into a prefix‐sum array to cut memory transactions  
+- `__restrict__` qualifiers to enable stronger compiler optimizations",2,10,21.83
+13,09-22-2025_t03_59_49,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1448.7643188752527,69.15318995072116,20.95653772354126,NA,NA,NA,INVALID,NA,NA,NA,1327.77,63.65,20.86,VALID,3,0.2,0,2,-8.35,-7.96,-0.46,"- Precise grid‐size calculation to launch only `ceil(numKeys/BLOCK_SIZE)` blocks, eliminating over-provisioned idle threads and lowering energy/power usage.",0,6,13.91
+14,09-22-2025_t04_15_17,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1463.0723833621273,69.83613394660894,20.953255653381348,NA,NA,NA,INVALID,NA,NA,NA,1345.74,69.87,19.26,VALID,6,0.6,0,5,-8.02,0.05,-8.08,"• Unaligned 64-bit block loads (memcpy instead of byte-wise loop)  
+• Precise grid‐launch sizing (no overprovisioned blocks)  
+• Right-sized device memory allocation and memcpy for key_length",1,9,24.25
+15,09-22-2025_t04_40_57,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1456.1359738107903,69.57145780452576,20.934850692749023,1370.9893301423194,67.87052431,20.20307469367981,VALID,-5.85,-2.44,-3.5,1265.96,62.67,20.2,VALID,2,0.2,0,1,-13.06,-9.92,-3.51,"- Single offsets array (merges two metadata arrays)
+- Constant-memory storage of repeat count
+- In-kernel repeat loop (one kernel launch instead of N)
+- __ldg() loads for read-only data
+- cudaMallocManaged + cudaMemAdvise + cudaMemPrefetchAsync
+- memcpy-based unaligned 64-bit block loads
+- __launch_bounds__ occupancy hinting",0,6,15.17
+16,09-22-2025_t04_57_38,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1447.1730140210138,68.94557959073451,20.991231441497803,NA,NA,NA,INVALID,NA,NA,NA,1370.64,65.67,20.87,VALID,2,0.2,0,1,-5.29,-4.75,-0.58,• Corrected grid‐dimension calculation to avoid oversubscribing threads (removing the erroneous “* BLOCK_SIZE”),0,6,17.35
+17,09-22-2025_t05_16_23,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1469.8182670329038,70.25874041546243,20.923653841018677,1388.5207600515967,73.31126176329786,18.947051763534546,INVALID,-5.53,4.34,-9.45,1419.28,68.01,20.87,VALID,2,0.2,0,1,-3.44,-3.2,-0.26,- Precise gridDim calculation using `ceil(numKeys / BLOCK_SIZE)` to launch only the necessary blocks and eliminate idle threads,1,6,16.72
+18,09-22-2025_t05_34_33,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1461.5816385596027,69.86502157634875,20.91969323158264,535.5066867677479,49.219029185185185,10.881428718566895,VALID,-63.36,-29.55,-47.98,522.42,48.37,10.8,VALID,4,0.2,0,3,-64.26,-30.77,-48.37,"Data alignment and padding for 8-byte boundaries  
+Direct 64-bit aligned loads on device via reinterpret_cast  
+Pinned host memory (cudaHostAlloc) for faster transfers  
+Inline host vs. device implementations of key kernels  
+In‐kernel loop over repeat to reduce kernel launches  
+CUDA event timing to remove host busy‐waits  
+Exact block count to eliminate idle threads  
+Consolidation of host/device memory buffers to cut copies and allocations",0,7,17.37
+19,09-22-2025_t05_53_26,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1443.3637944590969,68.99419093810211,20.921340703964233,1361.4022576231914,72.91894726254722,18.6745708,VALID,-5.68,5.69,-10.74,1344.04,73.57,18.27,VALID,3,0.2,1,2,-6.88,6.63,-12.67,None,5,6,21.64
+20,09-22-2025_t06_16_32,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1459.0694977674198,69.51233059558119,20.998167991638184,NA,NA,NA,INVALID,NA,NA,NA,1293.82,66.18,19.57,VALID,8,0.2,0,7,-11.33,-4.79,-6.8,"– In-kernel repeat loop (fuse multiple launches into one)  
+– Single prefix‐sum array and on-device length computation  
+– Register-local accumulation of outputs, single global write per key  
+– Dynamic block‐size selection via cudaOccupancyMaxPotentialBlockSize  
+– Align block size to warp multiple (32 threads)  
+– CUDA events for GPU timing (remove extra synchronizations)",0,11,22.11
+21,09-22-2025_t06_40_12,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1462.5816578232293,69.91282346820809,20.920082569122314,NA,NA,NA,INVALID,NA,NA,NA,1421.6,69.72,20.39,VALID,2,0.2,0,1,-2.8,-0.28,-2.53,"- Fixed the gridDim calculation to launch exactly ⌈numKeys/BLOCK_SIZE⌉ blocks, avoiding extra idle threads  
+- Shrunk the device allocation for `key_length` to exactly `numKeys` entries, reducing memory footprint and H2D copy size  
+- Removed the redundant host‐side `memcmp` sanity‐check loop to cut unnecessary CPU work",1,6,11.97
+22,09-22-2025_t06_53_43,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1382.5492081813527,66.24552408981168,20.87625479698181,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,11.94
+23,09-22-2025_t07_06_58,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1379.346502403232,65.99719658148504,20.90674352645874,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,11.97
+24,09-22-2025_t07_20_15,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1480.0159383698315,70.74619900770712,20.925755262374878,NA,NA,NA,INVALID,NA,NA,NA,1256.23,67.54,18.61,VALID,6,0.6,0,5,-15.12,-4.53,-11.07,"– Wide unaligned load via memcpy instead of byte‐wise loop in getblock64  
+– Exact gridDim calculation to avoid oversubscribing thread‐blocks  
+– Removal of host‐side memcmp sanity check  
+– Fewer, more consolidated host allocations and cudaMemcpy calls  
+– Minor CPU‐side overhead reduction in timing and launch setup",0,9,18.79
+25,09-22-2025_t07_40_35,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1470.9237095498079,70.17738398749398,20.960291385650635,1285.5390922316383,80.04564523212046,16.063986778259277,INVALID,-12.6,14.06,-23.36,1352.03,72.03,18.78,VALID,6,0.6,0,5,-8.08,2.64,-10.4,"Replaced manual byte‐wise loads in getblock64 with a single memcpy for 64‐bit unaligned loads  
+Removed redundant device “length” array by computing key lengths on‐the‐fly from offsets  
+Auto‐tuned block and grid sizes via cudaOccupancyMaxPotentialBlockSize to improve occupancy  
+Fixed gridDim computation to launch only necessary blocks, avoiding idle threads",0,9,22.02
+26,09-22-2025_t08_04_08,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1471.6401804289019,70.31221984593162,20.92853593826294,NA,NA,NA,INVALID,NA,NA,NA,1411.48,67.57,20.9,VALID,2,0.2,0,1,-4.09,-3.9,-0.14,#NAME?,0,6,12.81
+27,09-21-2025_t22_12_07,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1404.9304591215596,67.0608733,20.956764936447144,NA,NA,NA,INVALID,NA,NA,NA,1293.4,64.99,19.9,VALID,4,0.2,0,3,-7.94,-3.09,-5.04,"– Moved repeat loop inside kernel (single launch)  
+– Added `__restrict__` to all device pointer parameters  
+– Corrected grid calculation to launch only needed threads  
+– Replaced `/16` with `>>4` and `*16` with `<<4`  
+– Replaced `%256` with `&0xFF`  
+– Cached pointer/length/index arithmetic in locals before looping",1,7,15.45
+28,09-21-2025_t22_29_12,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1468.4337321097885,70.05860402644231,20.96855854988098,4.8670174573426594,0.843493669,5.770568609237671,INVALID,-99.67,-98.8,-72.48,1349.62,64.76,20.85,VALID,2,0.2,0,1,-8.09,-7.56,-0.57,"– Right‐sized grid launch (ceil(numKeys/BLOCK_SIZE)) to eliminate over-provisioned, idle threads",6,6,16.32
+29,09-21-2025_t22_46_59,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1465.8024103646835,69.76663751,21.018925666809082,1449.6894064280136,71.06294803456791,20.410550355911255,VALID,-1.1,1.86,-2.89,1361.89,72.02,18.93,VALID,3,0.2,0,2,-7.09,3.23,-9.94,"Pinned (page-locked) host memory for faster H→D transfers  
+Flat buffer + prefix-offsets layout (fewer transfers)  
+getblock64: single 64-bit unaligned load via memcpy  
+Use of __ldg() for read-only offsets  
+Merged length arrays into one offset array  
+Auto-tuned block size via cudaOccupancyMaxPotentialBlockSize  
+GPU event timing with warm-up launch",1,6,15.73
+30,09-21-2025_t23_04_16,exp0925_gpto4mini_murmurhash3_ee_NVIDIA,NVIDIA,murmurhash3-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_murmurhash3_ee_NVIDIA,245,gpto4mini,gpto4mini,gpt41,1458.1772175438887,69.60247533910533,20.953779458999634,NA,NA,NA,INVALID,NA,NA,NA,1320.49,61.97,21.32,VALID,5,0.4,0,4,-9.44,-10.97,1.75,None,3,8,18.08

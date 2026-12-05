@@ -1,0 +1,177 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-07-2025_t09_31_19,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1955.2049215448424,56.7877317,34.43644976615906,54.773987669094375,2.536998525,21.598723888397217,INVALID,-97.2,-95.53,-37.28,51.01,2.37,21.49,VALID,9,0.6,0,8,-97.39,-95.83,-37.6,"Pinned (page‐locked) host memory via cudaMallocHost  
+Occupancy‐based block sizing (cudaOccupancyMaxPotentialBlockSize + warp alignment)  
+Read‐only loads with __ldg caching  
+Dynamic extern shared memory for flexible and compact usage  
+cudaDeviceReset() at end to drop GPU clocks  
+Dynamically computed grid dimensions to avoid idle threads  
+cudaEvent‐based timing to reduce CPU–GPU sync stalls",0,11,23.28
+2,09-07-2025_t09_56_30,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1953.139713627612,56.711248503510824,34.44859051704407,7.492285716,0.36107274271844664,20.75936222076416,VALID,-99.62,-99.36,-39.74,7.49,0.36,20.76,basellm_stage1_VALID,1,0.2,0,0,-99.62,-99.37,-39.74,"• Use of constant memory (__constant__) for invariant kernel parameters  
+• Read-only data cache loads via __ldg()  
+• __restrict__ qualifiers on kernel pointers  
+• Hoisting neighbor‐index calculations out of the inner loop  
+• Tighter launch bounds to avoid inactive threads  
+• Warp-aligned shared-memory tile sizing",0,6,12.25
+3,09-07-2025_t10_10_38,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1953.6293701792615,56.77492142898975,34.41372489929199,52.00274328327137,2.3975364235949836,21.690256595611572,INVALID,-97.34,-95.78,-36.97,30.87,1.67,34.66,VALID,3,0.2,0,2,-98.42,-97.06,0.72,"– Pinned (page‐locked) host allocations via cudaHostAlloc  
+– Single contiguous device buffer instead of multiple buffers  
+– Bulk asynchronous host→device copy with cudaMemcpyAsync on a dedicated stream  
+– Reduction in CUDA API calls (fewer cudaMalloc/cudaFree/cudaMemcpy invocations)  
+– Pinned host memory for device→host result transfers",0,6,14.16
+4,09-07-2025_t10_26_46,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,2034.4880764934278,59.107604610769684,34.42334818840027,53.43276522996253,2.4817733083762272,21.532557010650635,INVALID,-97.37,-95.8,-37.45,14.08,1.97,21.49,VALID,10,0.6,0,9,-99.31,-96.67,-37.57,"Pinned host (page‐locked) memory  
+Read‐only data cache loads via __ldg  
+Hoisting of address calculations outside the inner loop  
+Dynamic grid‐dimension computation to avoid idle threads  
+Use of __restrict__ for kernel pointers  
+Warp‐aligned block size (256 threads)  
+Minimized sync/branch overhead",0,11,21.98
+5,09-07-2025_t10_50_38,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1952.6864809667543,56.69808846693972,34.446173667907715,NA,NA,NA,INVALID,NA,NA,NA,1767.06,51.71,34.17,VALID,2,0.2,0,1,-9.51,-8.8,-0.8,"– Warp-aligned block size (256 threads) for full‐warp occupancy  
+– Ceil-division grid sizing to eliminate under-utilized blocks  
+– Removal of warp-divergent `break` in favor of uniform control flow  
+– Elimination of redundant `__syncthreads()` on the last iteration  
+– Compile-time guard for debug code to avoid extra memory writes  
+– Consolidated MIN operations to reduce branching",2,6,12.01
+6,09-07-2025_t11_04_39,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1974.0929409420578,57.352951028249414,34.42866302,54.24543229049958,2.5125171196920215,21.599175214767456,VALID,-97.25,-95.62,-37.26,48.75,2.26,21.59,VALID,11,0.4,0,10,-97.53,-96.06,-37.29,"• cudaDeviceScheduleYield  
+• cudaDeviceSetCacheConfig(cudaFuncCachePreferL1)  
+• Pinned host memory (cudaMallocHost)  
+• One contiguous device buffer for all input data  
+• Asynchronous bulk H2D/D2H copies with streams  
+• Dynamically sized shared memory  
+• Pointer‐swap technique in shared memory  
+• Adaptive block and grid sizing per iteration",3,11,24.64
+7,09-07-2025_t11_31_13,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1962.779359036603,57.02425966042154,34.43833565711975,53.45352477730897,2.485045408,21.51271915435791,INVALID,-97.28,-95.64,-37.53,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,12.75
+8,09-07-2025_t11_45_44,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,2009.460183950109,57.876026688679254,34.72678614,60.56553827413426,2.8117608056594934,21.540294408798218,INVALID,-96.99,-95.14,-37.97,7.91,0.38,20.83,VALID,11,0.6,0,10,-99.61,-99.34,-40.02,"– Warp‐multiple block size  
+– __ldg() for read‐only loads  
+– Hoisted baseWallIdx computation  
+– Dynamic gridDim sizing  
+– Reduced __syncthreads()  
+– Host memset vs calloc  
+– std::swap() for pointer exchange",6,11,22.86
+9,09-07-2025_t12_10_33,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1946.7672365738074,56.52621763897016,34.44739580154419,55.93289530486655,2.596689920486432,21.542627334594727,VALID,-97.13,-95.41,-37.46,8.65,0.42,20.74,VALID,2,0.2,0,1,-99.56,-99.26,-39.79,"• Dynamic shared memory tiling of multiple “wall” rows  
+• Loop unrolling of preload and compute loops  
+• Asynchronous memcopies and single CUDA stream for overlap  
+• Use of warp‐aligned block size (256) and optimized grid sizing  
+• Replacement of gettimeofday timing with CUDA events  
+• Passing pointer offsets to reduce in‐kernel address arithmetic",0,6,14.22
+10,09-07-2025_t12_26_42,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1963.2157024374997,56.937680027769666,34.48686909675598,NA,NA,NA,INVALID,NA,NA,NA,1593.46,48.02,33.18,VALID,4,0.2,0,3,-18.83,-15.66,-3.79,"Align block size to full warp (256 threads)  
+Match shared‐memory arrays to block size constant  
+Hoist global‐index multiplication out of loop  
+Use ternary ops for neighbor bounds (W/E)  
+Simplify loop control to avoid runtime break  
+Conditionally compile debug writes  
+Ceiling‐division grid‐dimension calculation",0,7,16.26
+11,09-07-2025_t12_44_57,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1993.246002112511,57.94306942003515,34.40459728240967,NA,NA,NA,INVALID,NA,NA,NA,1.62,0.08,21.23,VALID,8,0.2,0,7,-99.92,-99.86,-38.29,"– Data‐type narrowing (int→uint8_t) for wall weights  
+– Use of __ldg() for read‐only caching  
+– Double‐buffered shared memory with pointer swapping  
+– Single __syncthreads per iteration (reduced synchronization)  
+– Power‐of‐two block size and dynamic gridDim calculation  
+– Simplified branching (no “computed” flag)",0,7,14.75
+12,09-07-2025_t13_01_37,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1969.7583925406177,57.210399015949676,34.43185854,54.54005907724722,2.5320268132896593,21.54478931427002,VALID,-97.23,-95.57,-37.43,50.48,2.34,21.56,VALID,6,0.2,0,5,-97.44,-95.91,-37.38,"• Use of __ldg read‐only loads  
+• Dynamic shared memory (extern __shared__)  
+• Occupancy API auto‐tuning (cudaOccupancyMaxPotentialBlockSize)  
+• Asynchronous transfers with cudaMemcpyAsync + non-blocking stream  
+• Pinned host memory via cudaMallocHost  
+• Conditional debug code (compile-time stripping)  
+• Loop unrolling (#pragma unroll)",0,9,19.03
+13,09-07-2025_t13_22_35,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1959.7444703823176,56.969189840363214,34.40861988067627,52.87874337748005,2.4549006302619247,21.55036950111389,VALID,-97.3,-95.69,-37.37,50.01,2.32,21.59,VALID,3,0.2,0,2,-97.45,-95.93,-37.25,"– Overlapped computation and data transfers using CUDA streams and events  
+– Pinned (page-locked) host memory allocations  
+– Asynchronous cudaMemcpyAsync for host↔device transfers  
+– cudaDeviceSetCacheConfig to favor shared memory  
+– Dynamic extern __shared__ usage to preload wall‐tile into shared memory  
+– Use of INF sentinel to remove extra branching and unify thread work  
+– Block size aligned to warps for higher occupancy",0,6,13.44
+14,09-07-2025_t13_37_56,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1957.9285580793326,56.86680888206028,34.42950726,NA,NA,NA,INVALID,NA,NA,NA,6.73,0.32,20.79,VALID,3,0.2,0,2,-99.66,-99.44,-39.62,"dynamic occupancy-based blockSize/gridSize selection via cudaOccupancyMaxPotentialBlockSize  
+round-up of blockSize to full warp multiples  
+minimal grid size calculation to cover exactly the problem domain  
+use of std::swap for pointer swapping (reducing local overhead)",0,6,11.19
+15,09-07-2025_t13_51_02,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1944.9258066742389,56.48915211003804,34.43239760398865,NA,NA,NA,INVALID,NA,NA,NA,51.73,2.41,21.45,VALID,8,0.2,0,7,-97.34,-95.73,-37.7,"Pinned (page-locked) host memory via cudaHostAlloc  
+Warp-friendly block size (256 threads)  
+Reduced gridDim to cover only columns per iteration  
+Shared-memory arrays sized to blockDim (256)  
+Fewer __syncthreads() & removal of break  
+Additional __restrict__ hints on buffers  
+Nested-MIN micro-optimization  
+std::swap for pointer exchange",0,11,20.11
+16,09-07-2025_t14_13_06,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1952.846349280674,56.735677795667456,34.42505717277527,47.44637274170613,2.2306630743723335,21.275907516479492,INVALID,-97.57,-96.07,-38.2,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,13.46
+17,09-07-2025_t14_28_19,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,2057.576107120164,59.83051898622912,34.40487075,52.503143106486235,2.430692667910447,21.60462212562561,VALID,-97.45,-95.94,-37.2,51.77,2.4,21.53,VALID,2,0.2,0,1,-97.48,-95.99,-37.42,"Pinned host memory + asynchronous transfers  
+Read‐only cache loads via __ldg  
+Ping‐pong shared‐memory buffering  
+Dynamic thread‐count per block  
+Sentinel‐based boundary handling (INT_INF)  
+CUDA streams & events instead of syncs  
+Consolidated initial device copies  
+__forceinline__ device helper (min3)",0,6,14.02
+18,09-07-2025_t14_44_17,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1952.5788688678583,56.76088793204452,34.40409779548645,NA,NA,NA,INVALID,NA,NA,NA,6.37,0.31,20.78,VALID,2,0.2,0,1,-99.67,-99.45,-39.6,"• Occupancy‐based block size selection via cudaOccupancyMaxPotentialBlockSize  
+• Per‐iteration dynamic grid sizing to match actual workload  
+• Debug‐code guarded by `#ifdef` to eliminate overhead in release builds  
+• Control‐flow simplification in the kernel to reduce divergence and extra synchronizations",0,6,11.68
+19,09-07-2025_t14_57_51,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1952.1485474326892,56.68246906,34.44143605232239,6.598991577259478,0.31817591063623124,20.746866941452026,INVALID,-99.66,-99.44,-39.76,8.58,0.41,20.7,VALID,6,0.2,0,5,-99.56,-99.28,-39.9,None,3,9,31.79
+20,09-07-2025_t15_31_36,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1029.0076642864074,37.66489332411504,34.36715102,0.4605755972789144,0.10349855203619976,20.725337266921997,VALID,-99.96,-99.73,-39.69,0.46,0.1,20.73,basellm_stage1_VALID,1,0.2,0,0,-99.96,-99.73,-39.68,"Shared‐memory tiling of wall data  
+Use of __ldg read‐only cache  
+Ping‐ponging through dynamic shared memory  
+Sentinel (INT_MAX) initialization to avoid branches  
+Device‐side cudaMemset for buffer initialization  
+Ceiling‐based grid‐size to eliminate idle threads",5,6,14.02
+21,09-07-2025_t15_47_36,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1959.4788113382135,56.944918413348944,34.41946625709534,NA,NA,NA,INVALID,NA,NA,NA,8.03,0.39,20.83,VALID,3,0.2,0,2,-99.59,-99.32,-39.48,"Use of dynamic (extern) shared memory for exactly 2×BLOCK_SIZE ints  
+Recomputing gridDim each iteration to launch only necessary blocks  
+Elimination of redundant __syncthreads and loop‐break branch to reduce synchronization stalls  
+Fusion of MIN operations to reduce instruction count and register usage  
+Specifying shared‐memory size at launch to match actual needs  
+Loop‐control restructuring to minimize divergent branches and idle threads",1,6,11.95
+22,09-07-2025_t16_01_29,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1949.303241015808,56.63274539069359,34.42581820487976,53.49434504,2.4811762266355113,21.56369137763977,INVALID,-97.26,-95.62,-37.36,6.8,0.33,20.82,VALID,3,0.2,0,2,-99.65,-99.42,-39.52,"• Align block size to 256 (a multiple of the warp size)  
+• Resize shared‐memory arrays to match the new block size  
+• Dynamically compute the grid dimension each iteration so only required blocks are launched  
+• Tighter kernel‐loop control and reduced thread synchronization overhead",0,6,14.04
+23,09-07-2025_t16_17_24,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1962.4154225893376,57.03025513909224,34.41130614280701,51.695966450769966,2.393323507462687,21.605382680892944,VALID,-97.37,-95.8,-37.21,51.7,2.39,21.61,basellm_stage1_VALID,1,0.2,0,0,-97.37,-95.81,-37.2,"Pinned host memory (cudaMallocHost)
+Asynchronous H2D/D2H with cudaMemcpyAsync on a single stream
+Fewer and coarser‐grained synchronizations (cudaStreamSynchronize instead of multiple cudaDeviceSynchronize)
+Removal of in‐kernel debug branching and global writes
+Use of extern __shared__ dynamic shared memory
+Use of const __restrict__ qualifiers on kernel pointers
+One‐time buffer allocation and reuse (no alloc/free in loop)
+Precomputed loop bounds to minimize per‐iteration branching",0,6,11.99
+24,09-07-2025_t16_31_24,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1952.2453626069125,56.734700431918014,34.41790008544922,52.44667758879796,2.433712086255261,21.552685976028442,VALID,-97.31,-95.71,-37.38,50.71,2.35,21.54,VALID,3,0.2,0,2,-97.4,-95.86,-37.42,"Pinned (page-locked) host memory to speed H2D/D2H transfers  
+Use of constant memory for kernel parameters  
+Dynamic shared memory with double buffering (ping-pong) inside kernel  
+Loop unrolling of the iteration wavefront  
+Larger block size (512 threads) for higher occupancy  
+Replacing macros with __forceinline__ device functions  
+Fewer kernel parameters (moved constants to __constant__)  
+Use of restrict qualifiers on device pointers",0,6,14.84
+25,09-07-2025_t16_48_13,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1942.2577657138174,56.42805450395083,34.42820763587952,NA,NA,NA,INVALID,NA,NA,NA,9.63,0.46,20.82,VALID,5,0.4,0,4,-99.5,-99.18,-39.53,"– Warp‐aligned block size (256 threads per block)  
+– Dynamic grid dimension calculation  
+– Power‐of‐two shared‐memory buffers to reduce bank conflicts  
+– Reduced __syncthreads() calls via loop restructuring  
+– Debug code enclosed in compile‐time guards  
+– std::swap for device buffer ping‐pong  
+– Removal of unused macros and variables",0,8,17.03
+26,09-07-2025_t17_07_09,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1938.667447003513,56.30738197249049,34.43874216079712,NA,NA,NA,INVALID,NA,NA,NA,7.72,0.37,20.72,VALID,2,0.2,0,1,-99.6,-99.34,-39.84,"• Warp-aligned block size (256 threads)  
+• Dynamic shared memory in place of fixed arrays  
+• Grid calculation to exactly cover data (no extra threads)  
+• Explicit shared‐memory sizing at kernel launch",1,6,13.56
+27,09-07-2025_t17_22_39,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1950.339316026354,56.646379244730674,34.43052602,7.586309812552706,0.3525224625468169,21.51987576,VALID,-99.61,-99.38,-37.5,7.59,0.35,21.52,basellm_stage1_VALID,1,0.2,0,0,-99.61,-99.38,-37.5,"Data-type compression to 8-bit weights  
+Packing wall data to exclude the first row  
+Use of `__constant__` memory for constant parameters  
+Template-instantiated kernel on BLOCK_SIZE/ITERATIONS for compile-time unrolling  
+Use of `__ldg` for read-only cache loads  
+Asynchronous transfers with `cudaMemcpyAsync` + pinned host memory  
+Single CUDA stream to overlap transfers and execution  
+Reduced kernel launches via multi-iteration templates  
+Conditional elimination of last-iteration synchronizations  
+Compile-time debug toggles (ENABLE_DEBUG)",0,6,12.92
+28,09-07-2025_t17_37_35,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1957.151218628147,56.84423154448346,34.43450642,NA,NA,NA,INVALID,NA,NA,NA,6.01,0.29,20.81,VALID,8,0.2,0,7,-99.69,-99.49,-39.57,"- Dynamic shared memory sized to actual block dimensions  
+- Use of `__ldg()` read-only cache for global loads  
+- Pointer hoisting and incremental update to reduce address computations  
+- Occupancy-based block size selection via CUDA Occupancy API  
+- Capturing and launching the kernel sequence with CUDA Graphs  
+- Conditional exclusion of debug-store code from the default workload",0,11,21.46
+29,09-07-2025_t18_00_59,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1948.4156010993997,56.59050615412763,34.43350338935852,NA,NA,NA,INVALID,NA,NA,NA,282.69,12.38,22.84,VALID,3,0.2,0,2,-85.49,-78.12,-33.67,"• Dynamic block‐size tuning via cudaOccupancyMaxPotentialBlockSize  
+• Ceiling‐division grid calculation to avoid idle tail threads  
+• Simplified per‐thread arithmetic to reduce instruction count",2,6,11.76
+30,09-07-2025_t18_14_39,exp0925_gpto4mini_pathfinder_ee,NVIDIA,pathfinder-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_pathfinder_ee,286,gpto4mini,gpto4mini,gpt41,1955.818650318009,56.82203149882904,34.42664408683777,56.58659895066105,2.649175389334594,21.36509084701538,INVALID,-97.11,-95.34,-37.94,51.97,2.42,21.49,VALID,9,0.4,0,8,-97.34,-95.74,-37.58,"Pinned host memory (cudaMallocHost)  
+Asynchronous cudaMemcpyAsync on a dedicated transfer stream  
+Dynamic shared memory with prefetching of wall data  
+Runtime block‐size tuning based on shared memory and warp alignment  
+CUDA Graph capture & launch to remove repeated kernel‐launch overhead  
+Multiple CUDA streams to overlap transfers and compute  
+Conditional compilation of debug I/O to avoid needless writes  
+Reduced explicit synchronizations by leveraging streams and graphs",5,11,29.25

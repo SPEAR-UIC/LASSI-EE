@@ -1,0 +1,153 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-15-2025_t21_36_39,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,719.0673749999999,67.44444444444444,10.680962562561035,689.7377142857142,73.43661971830986,9.36716342,VALID,-4.08,8.88,-12.3,436.84,166,2.7,VALID,8,0.2,0,7,-39.25,146.13,-74.72,"- On-GPU initialization with thrust::fill instead of H→D memcpy  
+- On-the-fly key generation via thrust::transform_iterator and a bit‐shift functor  
+- Use of thrust::make_discard_iterator to drop unneeded key outputs  
+- Single, max-size preallocated device and pinned host buffers instead of per-iteration malloc/free  
+- Separate compute and transfer hipStreams for overlapped execution  
+- Asynchronous hipMemcpyAsync for device→host transfers  
+- Timing with hipEvent (non-blocking) instead of global device synchronizations  
+- Stream-aware Thrust execution policy (thrust::hip::par.on(stream))  
+- Replace integer division with bit-shift (`>>`) based on __builtin_ctz",0,11,29.26
+2,10-15-2025_t22_08_11,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,724.332375,67.93827160493827,10.631911754608154,688.9864864864867,73.33333333333333,9.294784069,INVALID,-4.88,7.94,-12.58,529.27,159.28,3.43,VALID,9,0.8,0,8,-26.93,134.45,-67.74,"Pinned (page-locked) host memory for faster H2D transfers  
+Pre-allocation and reuse of all output buffers to avoid repeated alloc/free  
+On-the-fly key generation via Thrust transform_iterator/counting_iterator (no H2D memcpy of keys)  
+Use of HIP events for timing & sync instead of std::chrono + hipDeviceSynchronize  
+Elimination of per-iteration malloc/free and memory copies for keys",0,11,28.95
+3,10-15-2025_t22_39_03,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,720.8911392405063,68.45,10.484273433685303,666.0433467741938,157.3730469,4.199119806289673,VALID,-7.61,129.91,-59.95,432.45,122.48,3.55,VALID,3,0.2,0,2,-40.01,78.93,-66.14,"Pinned host memory (hipHostMalloc)  
+Single, pre-allocated device buffers (no per-iteration hipMalloc/Free)  
+On-the-fly key generation via transform_iterator  
+Use of discard_iterator to drop unused key outputs  
+Bit-shift division for power-of-two segment sizes  
+GPU event-based timing to avoid CPU/GPU sync overhead",0,6,18.38
+4,10-15-2025_t22_59_18,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,661.8597468,63.0875,10.546205759048462,667.7569231,186.92592592592592,3.6412363052368164,VALID,0.89,196.3,-65.47,642.11,60.91,10.55,VALID,7,0.8,0,6,-2.98,-3.45,0.04,"– Preallocate and reuse output buffers (h_out, d_out, d_keys_out) instead of allocating/freeing inside each loop iteration  
+– Compute and use a single maximum‐size for segments to size those buffers once  
+– Eliminate per‐iteration hipMalloc/hipFree and new/delete to reduce driver overhead  
+– Restrict hipMemcpyHostToDevice/DeviceToHost to only the active subset of data",0,10,22.91
+5,10-15-2025_t23_24_09,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,672.0506329113925,63.8125,10.45261001586914,581.1166666666671,156.96428571428572,3.643558979034424,VALID,-13.53,145.98,-65.14,40.42,45,0.99,VALID,12,0.4,0,11,-93.99,-29.48,-90.53,"Custom grid‐stride atomicAdd kernel  
+Bit‐shift instead of division for segment IDs  
+Persistent buffers + hipMemset zeroing  
+GPU‐side shared‐memory validation with one atomic per block  
+Dynamic block‐size tuning via device queries  
+hipEvent-based timing",7,11,44.82
+6,10-16-2025_t00_10_51,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,767.3434090909091,67.38202247191012,11.412766456604004,702.8992125000005,190.1012068965518,3.8120455741882324,VALID,-8.4,182.12,-66.6,702.9,190.1,3.81,basellm_stage1_VALID,1,0.2,5,0,-8.4,182.12,-66.62,"pinned host (page‐locked) memory allocation  
+single‐time device buffer allocation + reuse  
+on‐device key‐generation kernel to remove H2D key transfers  
+GPU‐side timing with hipEvents to reduce sync overhead  
+minimized data transfers by copying only needed data per iteration",11,4,76.31
+7,10-16-2025_t01_29_10,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,753.6569553571429,68.26676470588238,11.02245831489563,536.8224652173911,169.78708333333333,3.270453453063965,VALID,-28.77,148.71,-70.33,437,167.4,2.7,VALID,7,0.8,0,6,-42.02,145.21,-75.5,"• GPU‐side input initialization kernel  
+• Thrust transform + counting iterators for on‐the‐fly key generation  
+• Discard iterator to skip unused key outputs  
+• Single, persistent device allocations and pinned host buffer  
+• Asynchronous stream + event‐based timing instead of blocking sync + chrono  
+• Stream‐aware Thrust execution policy (`thrust::hip::par.on(stream)`)",2,10,31.22
+8,10-16-2025_t02_02_24,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,717.0016069767441,64.66790229885058,11.04361081123352,707.0141999999996,190.67999999999998,3.6520729064941406,VALID,-1.39,194.86,-66.93,438.91,148.35,2.9,VALID,5,0.2,2,4,-38.79,129.4,-73.74,"Pinned host memory (hipHostMalloc)  
+One‐time device buffer allocations  
+On‐the‐fly key generation with transform_iterator  
+Use of discard_iterator to skip unnecessary writes  
+Asynchronous timing with hipEvent  
+Precomputed shift instead of division",9,8,59.76
+9,10-16-2025_t03_04_09,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,672.6258841463416,61.47289156626506,11.027904510498047,363.8809500000003,129.79523809523812,2.859273672103882,VALID,-45.9,111.14,-74.07,267.52,102.89,2.57,VALID,4,0.2,3,3,-60.23,67.37,-76.7,"• On-the-fly key generation via transform_iterator + functor  
+• On-the-fly constant value iterator (constant_iterator)  
+• Single pre-allocation and reuse of device output buffers outside the loop  
+• Pinned host memory (hipHostMalloc) for faster host-device transfers  
+• Asynchronous data transfers (hipMemcpyAsync) and explicit streams (thrust::hip::par.on(stream))  
+• GPU event-based timing (hipEventRecord / hipEventElapsedTime) instead of host timers + hipDeviceSynchronize  
+• Shift-based key computation using __builtin_ctz and bit-shifts",3,7,32.96
+10,10-16-2025_t03_39_09,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,740.5063448275862,63.38454545454545,11.660876512527466,NA,NA,NA,INVALID,NA,NA,NA,688.18,181.05,3.82,VALID,7,0.6,0,6,-7.07,185.64,-67.24,"- GPU‐side key generation kernel instead of host loop + memcpy  
+- Page‐locked (pinned) host allocations for faster async transfers  
+- Persistent, one‐time buffer allocation for all segment sizes  
+- Two‐stream pipeline (key‐generation stream and reduction stream) with event-based dependencies  
+- Asynchronous host–device copies of only the needed output region  
+- Event‐based timing instead of full-device synchronizations  
+- Stream‐aware Thrust execution policy (thrust::hip::par.on(stream))",1,10,26.24
+11,10-16-2025_t04_07_26,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,695.7234320987656,63.33999999999999,11.03244686126709,515.9884318181815,170.19108695652167,3.0651421546936035,VALID,-25.83,168.69,-72.22,241.73,99.14,2.48,VALID,3,0.2,0,2,-65.25,56.52,-77.52,"- On‐the‐fly constant input values via thrust::constant_iterator (removes d_in + h_in allocation and H2D transfer)  
+- On‐the‐fly key generation via thrust::transform_iterator + counting_iterator + KeyGenerator (removes h_keys/d_keys allocation and transfer)  
+- KeyGenerator functor uses bit‐shifts instead of division for power‐of‐two segment sizes  
+- thrust::make_discard_iterator for output keys (drops unnecessary D2H of d_keys_out)  
+- Pre‐allocation of maximum output buffers outside the loop (avoids repeated hipMalloc/hipFree and new/delete)  
+- HIP event timing (hipEventRecord/hipEventElapsedTime) instead of std::chrono + hipDeviceSynchronize (reduces host-device sync overhead)",0,6,17.54
+12,10-16-2025_t04_27_01,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,724.9018155737705,45.796707317073164,15.804312705993652,708.1941222222224,191.28892857142858,3.6655614376068115,VALID,-2.3,317.69,-76.81,622.96,158.28,3.86,VALID,2,0.2,1,1,-14.06,245.61,-75.58,"- Pinned (page-locked) host memory via hipHostMalloc  
+- On-the-fly key generation using thrust::counting_iterator + transform_iterator  
+- Reuse of device and host buffers (avoiding repeated malloc/free)  
+- GPU event-based timing (hipEventRecord/hipEventElapsedTime) instead of std::chrono + hipDeviceSynchronize  
+- Explicit HIP execution policy (`thrust::hip::par`)",1,6,16.55
+13,10-16-2025_t04_45_46,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,679.5763247126436,57.76903409090908,11.652374267578125,683.9024080000003,195.1330769230769,3.446840286254883,VALID,0.64,237.78,-70.42,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,15.91
+14,10-16-2025_t05_03_35,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,694.2827932098766,63.20884146341462,11.038842916488647,725.7694916666666,74.2559589,9.741415739059448,VALID,4.54,17.48,-11.75,648.08,34.98,18.54,VALID,5,0.2,0,4,-6.65,-44.66,67.95,"– Pre-allocated, reusable device output buffer (d_out) instead of per-iteration hipMalloc/hipFree  
+– Pinned host memory (hipHostMalloc) for faster D2H transfers  
+– discard_iterator in thrust::reduce_by_key to skip output keys  
+– Analytical computation of reference sum to reduce CPU work",0,8,20.57
+15,10-16-2025_t05_26_10,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,685.9114682926831,62.629156626506024,11.021292924880981,701.8934027777775,189.58705357142858,3.756334066390991,VALID,2.33,202.71,-65.92,655.01,152.17,4.38,VALID,3,0.2,0,2,-4.51,142.97,-60.26,"- Device‐side key generation kernel to replace host loop + `hipMemcpy`, reducing CPU work and PCI-E traffic.  
+- Removal of host allocation and initialization for keys.  
+- Computation of grid/block sizes for the key‐filling kernel to maximize device occupancy.  
+- Added `HIP_CHECK`, `hipGetLastError()`, and explicit `hipDeviceSynchronize()` calls for robust error handling and accurate timing.",1,6,16.27
+16,10-16-2025_t05_44_30,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,773.8821189189189,52.10410714285714,14.87229299545288,722.8775277777779,73.65445205479453,9.762859344482422,INVALID,-6.59,41.36,-34.36,253.49,104.54,2.49,VALID,5,0.4,0,4,-67.24,100.64,-83.26,"– On-device key and value generation via Thrust counting/transform/constant iterators  
+– DiscardIterator to drop unwanted output keys and save memory writes  
+– Removal of host-to-device memcpy for inputs and keys  
+– Bit-shift (ctz) computation of segment IDs instead of integer division  
+– Fewer device allocations/frees by eliminating intermediate arrays (d_in, d_keys, d_keys_out)",0,8,23.08
+17,10-16-2025_t06_09_47,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,687.9483685185187,62.17371951219512,11.066624641418457,715.88625,197.5277777777778,3.653092384338379,VALID,4.06,217.7,-66.99,413.74,113.67,3.62,VALID,4,0.2,0,3,-39.86,82.83,-67.29,"• On‐the‐fly device key generation via thrust counting+transform iterators  
+• Replaced division with bit‐shift in key computation (using __builtin_ctz)  
+• One‐time pre‐allocation of device buffers (d_out, d_keys_out) instead of per‐iteration hipMalloc/Free  
+• Use of pinned host memory (hipHostMalloc) and copying only needed output prefix  
+• Simplified host reference sum calculation (multiplication instead of loop)",1,7,19.74
+18,10-16-2025_t06_31_36,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,692.4989451219511,62.70903614457832,11.013965129852295,557.3184468750001,128.98090909090908,4.343751668930054,VALID,-19.52,105.68,-60.56,557.32,128.98,4.34,basellm_stage1_VALID,1,0.2,0,0,-19.52,105.68,-60.6,"On-the-fly key generation via transform_iterator  
+Discarding unused outputs with thrust::make_discard_iterator  
+Single pre-allocated I/O buffers (no per-segment malloc/free)  
+Use of a dedicated HIP stream and hipMemcpyAsync for overlap  
+Warm-up kernel launch to remove first‐call overhead  
+GPU timing with hipEvent instead of host synchronizations  
+Explicit thrust::hip::par.on(stream) execution policy",0,6,16.07
+19,10-16-2025_t06_49_42,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,717.8212385542167,64.71494047619048,11.100584983825684,480.5027095238096,167.39477272727277,2.9150900840759277,VALID,-33.06,158.66,-73.74,411.11,126.9,3.33,VALID,3,0.2,0,2,-42.73,96.09,-70,"- On-the-fly GPU data generation using `thrust::constant_iterator`, `thrust::counting_iterator`, and `thrust::transform_iterator`  
+- Single pre-allocation and reuse of device buffers instead of per-iteration `hipMalloc`/`hipFree`  
+- Pinned (page-locked) host memory for `h_out` with `hipHostMalloc` and asynchronous `hipMemcpyAsync`  
+- GPU timing via `hipEventRecord`/`hipEventElapsedTime` to replace expensive `hipDeviceSynchronize` calls",0,6,18.04
+20,10-16-2025_t07_09_58,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,700.972665,63.86703703703704,11.055470705032349,683.9137499999999,187.88839285714286,3.6824920177459717,VALID,-2.43,194.19,-66.69,646.51,178.9,3.61,VALID,2,0.2,0,1,-7.77,180.11,-67.35,"Pinned (page‐locked) host memory  
+Device‐side key initialization kernel  
+One‐time large buffer allocations and reuse  
+Single HIP stream + async memcpy + HIP events for timing  
+Discard iterator to drop unnecessary key output  
+Stream‐specific Thrust execution policy",0,6,20.9
+21,10-16-2025_t07_32_55,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,733.2190808,66.03328313253014,11.112261295318604,685.0182375000002,161.2281818181818,4.240946292877197,VALID,-6.57,144.16,-61.84,678.63,182.28,3.66,VALID,6,0.6,0,5,-7.45,176.04,-67.06,"Pinned (page-locked) host memory for faster H2D/D2H transfers  
+Pre-allocation and reuse of device buffers (no per-iteration malloc/free)  
+Single upfront copy of static input data  
+GPU kernel for on-device key initialization (avoiding host loop + memcpy)  
+Bit-shift key computation (>> shift) instead of integer division on host  
+GPU timing via hipEvent instead of cpu+hipDeviceSynchronize",0,9,22.91
+22,10-16-2025_t07_57_55,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,652.7184829268294,59.81951807228916,10.999578952789307,688.3423076923073,189.38518518518524,3.684568405151367,VALID,5.46,216.59,-66.5,733.11,50.91,14.4,VALID,4,0.2,0,3,12.32,-14.89,30.91,None,0,6,15.84
+23,10-16-2025_t08_15_38,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,636.5069398148149,57.41960365853658,11.060328006744385,NA,NA,NA,INVALID,NA,NA,NA,608.09,121.49,5.03,VALID,6,0.4,0,5,-4.46,111.58,-54.52,"– Buffer reuse (single hipMalloc/Free for maximum‐sized outputs instead of per‐iteration)
+– On-the-fly key generation with thrust::counting_iterator + transform_iterator (no key array copies)
+– Elimination of repeated host‐side key initialization loops and memcopies
+– Constant-time correct‐sum computation (replace O(segment_size) addition with a multiplication)",0,9,21.24
+24,10-16-2025_t08_38_59,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,704.7841000000001,63.20258823529411,11.059245347976685,680.4388799999999,196.4769230769231,3.464750051498413,VALID,-3.45,210.87,-68.67,462.95,168.28,2.75,VALID,7,0.4,0,6,-34.31,166.25,-75.13,"Buffer pre‐allocation & reuse  
+Pinned host memory for D2H transfers  
+GPU grid-stride fill kernel for data init  
+On-the-fly key generation with transform_iterator  
+Discard iterator to drop unused output  
+Thrust HIP backend policy (thrust::hip::par)  
+Kernel launch bounds hint (__launch_bounds__)",2,10,27.48
+25,10-16-2025_t09_08_32,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,741.2709268292683,67.55903614457831,11.01370882987976,418.1599840000002,120.38230769230768,3.381430149078369,VALID,-43.59,78.19,-69.3,1.95,5,0.48,VALID,5,0.2,0,4,-99.74,-92.6,-95.64,"Custom fused compute kernel (no global‐memory loads),  
+In‐kernel repeat loop to cut launches,  
+Pre-allocated thrust::device_vector/host_vector,  
+Removed per‐iteration malloc/free,  
+hipEvent-based timing (fewer syncs),  
+Single kernel launch per segment",2,8,21.19
+26,10-16-2025_t09_31_52,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,729.4277559523812,65.89088235,11.026588439941406,565.5500000000003,151.48660714285714,3.641498327255249,VALID,-22.47,129.91,-66.98,258.77,105.21,2.47,VALID,12,0.6,0,11,-64.52,59.67,-77.6,"• On-the-fly data generation with Thrust constant_iterator and transform_iterator  
+• Discard_iterator to drop unneeded key outputs  
+• One-time allocation of device/host output buffers instead of per-iteration alloc/free  
+• GPU event timing to eliminate frequent hipDeviceSynchronize and host timers  
+• Computation of key‐generation shift with __builtin_ctzll instead of division",7,11,56.28
+27,10-16-2025_t10_30_14,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,786.6276066,49.38178861788619,15.93075942993164,NA,NA,NA,INVALID,NA,NA,NA,683.5,159.94,4.35,VALID,6,0.6,4,5,-13.11,223.88,-72.69,"• Device‐side key generation kernel to eliminate host→device memory copies  
+• Single upfront allocation and reuse of all buffers (no per‐loop malloc/free)  
+• Removal of host‐side key initialization loop",8,9,80.79
+28,10-16-2025_t11_53_12,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,771.9001190476191,69.34717647058824,11.155840873718262,711.3946288461542,205.10379629629628,3.456622601,VALID,-7.84,195.76,-69.02,707.33,205.48,3.42,VALID,3,0.2,0,2,-8.37,196.31,-69.34,"Device‐side memory initialization (thrust::fill)  
+GPU kernel for key generation with bit‐shift instead of host division+memcpy  
+Persistent/resident allocations of output buffers  
+Device‐side validation with atomicAdd and minimal back-transfer  
+Asynchronous timing using hipEvent_t to avoid repeated syncs",11,4,35.44
+29,10-16-2025_t12_30_42,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,653.2278072289156,59.21571429,11.061261177062988,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.07
+30,10-16-2025_t12_47_40,exp0925_gpto4mini_segment-reduce_ee_AMD,AMD,segment-reduce-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_segment-reduce_ee_AMD,95,gpto4mini,gpto4mini,gpt41,715.8286166666664,64.13482352941178,11.097167730331421,606.8732382,132.7779285714286,4.553806781768799,VALID,-15.22,107.03,-58.96,492.54,129.58,3.75,VALID,2,0.2,0,1,-31.19,102.04,-66.21,"• On‐device key generation via thrust::counting_iterator + transform_iterator  
+• One‐time allocation and reuse of d_out, d_keys_out, and h_out  
+• Warm‐up reduction call to amortize one‐time kernel/setup costs  
+• Bit‐shift–based key computation (shift = log2) instead of integer division  
+• Removal of host‐side key array and associated hipMemcpy calls  
+• Simplified host correctness check (constant‐time reference sum)",0,6,16.5

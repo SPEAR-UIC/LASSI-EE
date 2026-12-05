@@ -1,0 +1,106 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-23-2025_t21_08_50,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,838.0344949125779,21.812220392953932,38.42202091217041,1587.6315822742476,30.017384687254133,52.890610456466675,VALID,89.45,37.62,37.66,471.5,14.78,31.91,VALID,4,0.2,0,3,-43.74,-32.24,-16.95,"• Decomposing rotation into two specialized kernels  
+• Tiled shared-memory transpose with padding to avoid bank conflicts  
+• Fully coalesced global loads and stores  
+• 16×16 2D thread blocks and matching grid for high occupancy  
+• __restrict__ qualifiers for aliasing hints",0,7,19.57
+2,10-23-2025_t21_30_49,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,850.1115949240285,22.513307016395704,37.76244616508484,1634.4875806858706,30.76369247159091,53.13171959,VALID,92.27,36.65,40.7,587.2,19.78,37.66,VALID,2,0.2,0,1,-30.93,-12.14,-0.27,"- Switched from host‐side `std::chrono` + `cudaDeviceSynchronize()` to GPU‐driven CUDA events for timing and synchronization, minimizing CPU busy‐wait and allowing lower host power draw.  
+- Precomputed kernel launch parameters (`threadsPerBlock`, `numLayers`) once outside the repeat loop to eliminate repeated arithmetic overhead on the host.",0,6,17.86
+3,10-23-2025_t21_51_05,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,859.9771290185131,22.383344499052264,38.42785406112671,1843.0581344457455,34.21916795336037,53.860825061798096,VALID,114.31,52.88,40.16,241.86,21.12,54.11,VALID,9,0.8,0,8,-71.88,-5.64,40.81,"• Use of page-locked (pinned) host memory via cudaHostAlloc  
+• Replacement of cudaDeviceSynchronize + CPU timers with CUDA event timing  
+• Removal of extra device synchronizations in favor of a single event sync  
+• More efficient block‐rounding calculation",0,11,29.98
+4,10-23-2025_t22_23_29,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,845.1628499539353,22.42381922694644,37.69328856468201,497.29672022366975,21.19728303967199,53.16993570327759,VALID,-41.16,-5.47,41.06,497.3,21.2,53.17,basellm_stage1_VALID,1,0.2,0,0,-41.16,-5.46,41.06,"• In-kernel repetition of work to eliminate repeated kernel launches  
+• Pinned host memory (cudaHostAlloc) for faster transfers  
+• `__restrict__` qualifier on device pointers for alias‐free optimization  
+• Explicit cache preference (L1) for better data reuse  
+• Dynamic tuning of threads/block = min(256, layers) to improve occupancy",0,6,18.16
+5,10-23-2025_t22_44_04,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,834.1347254560218,21.693783549783554,38.44824791,825.2286724900448,22.23712457106813,37.10937523841858,VALID,-1.07,2.5,-3.48,197.23,6.61,29.85,VALID,3,0.2,0,2,-76.36,-69.53,-22.36,"Merge repeat loop into kernel to reduce launch overhead  
+Compute and use `effective_repeat = repeat % 4` to skip unnecessary rotations  
+Conditional kernel launch only when `effective_repeat > 0`  
+Add `__restrict__` qualifier to boost memory throughput  
+Use bit-shift (`n >> 1`) instead of division by two  
+Precompute blocks/threads configuration on host once  
+Warm-up synchronization to exclude startup overhead  
+Aligned host memory allocation for faster transfers",0,6,16.34
+6,10-23-2025_t23_02_49,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,806.9925073445257,21.371391032533776,37.76629137992859,1125.7869697333017,33.919049380877745,33.19104480743408,VALID,39.5,58.71,-12.11,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.79
+7,10-23-2025_t23_21_48,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,835.0388622118794,21.762576686550975,38.369985818862915,1624.1783303276575,30.55815745596869,53.149144887924194,VALID,94.5,40.42,38.52,796.29,21.54,36.97,VALID,4,0.2,0,3,-4.64,-1.02,-3.65,"• Kernel fusion via device‐side repeat loop  
+• Single kernel launch instead of multiple launches  
+• Reduced CPU–GPU synchronization and driver overhead",0,7,18.79
+8,10-23-2025_t23_43_02,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,821.3710502429756,21.626177387640453,37.99257159233093,1671.2912896019964,30.841094579654506,54.19231843948364,VALID,103.48,42.61,42.64,186.81,6.25,29.89,VALID,5,0.4,0,4,-77.26,-71.1,-21.33,"– Effective‐rotation reduction via `k = repeat % 4`  
+– Single kernel launch with an internal loop over k rotations  
+– Conditional kernel launch when k==0 to skip all GPU work  
+– Removal of repeated CPU→GPU synchronization and launch overhead",0,8,21.67
+9,10-24-2025_t00_07_04,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,809.8323681511779,21.06721673253925,38.43953275680542,1593.9325920054744,29.42985186671788,54.15813994407654,INVALID,96.82,39.7,40.89,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.5
+10,10-24-2025_t00_25_48,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,804.0857608567717,21.35663061481072,37.65658235549927,989.4853017389855,20.700354931447222,47.797290325164795,INVALID,23.06,-3.07,26.93,807.35,21.25,38,VALID,3,0.2,0,2,0.41,-0.5,0.91,None,0,6,16.05
+11,10-24-2025_t00_44_02,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,815.6109018144639,21.228587571080425,38.421727895736694,1522.2829336757413,29.726049123501927,51.21470355987549,VALID,86.64,40.03,33.3,376.82,12.02,31.35,VALID,7,0.8,0,6,-53.8,-43.38,-18.41,"Shared‐memory tiling  
+2D block/grid for better occupancy and coalescing  
+Coalesced global‐memory loads and stores  
+Reduced explicit CPU–GPU synchronizations via CUDA events  
+Boundary checks to avoid misaligned or invalid accesses",0,10,27.79
+12,10-24-2025_t01_14_19,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,1171.7342529235382,21.10076915870339,55.5339036,148.87535520664204,5.277320564,28.21333360671997,INVALID,-87.29,-74.99,-49.2,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.36
+13,10-24-2025_t01_34_29,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,787.4253838038369,20.65626912776413,38.124128341674805,1586.0947914314759,29.80798430609852,53.222095012664795,INVALID,101.43,44.3,39.6,451.02,14.05,32.09,VALID,5,0.4,0,4,-42.72,-31.98,-15.83,"• Tiled, shared‐memory transpose to maximize data reuse and coalesced accesses  
+• Padding of shared memory tiles to eliminate bank conflicts  
+• Decomposition of 90° rotation into two simpler kernels (transpose + reverse rows)  
+• Double buffering with device‐side pointer swapping to avoid extra copies  
+• 2D block/grid configuration with a compile‐time TILE_DIM for better occupancy and lower launch overhead",0,8,21.87
+14,10-24-2025_t01_58_44,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,856.1160815367398,22.24232585270271,38.48768115,1672.6151972921289,31.298701024430592,53.447465896606445,VALID,95.37,40.72,38.87,850.03,22.42,37.92,VALID,4,0.2,0,3,-0.71,0.8,-1.47,"• Use of CUDA events for timing rather than host‐side chrono  
+• Reduced full-device synchronization calls (replaced with event synchronization)  
+• Proper CUDA event cleanup to avoid runtime overhead",0,7,19.31
+15,10-24-2025_t02_20_24,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,860.1267236422765,22.393064846924958,38.41496443748474,1679.4954062011352,31.58703540500881,53.18324518203735,VALID,95.26,41.06,38.44,834.83,22.07,37.82,VALID,2,0.2,0,1,-2.94,-1.44,-1.55,"• CUDA event–based timing instead of host <chrono> + cudaDeviceSynchronize  
+• Single synchronization point (events) rather than multiple cudaDeviceSynchronize calls  
+• Precise grid‐size calculation via symbolic threadsPerBlock/blocksPerGrid  
+• Early error checks to avoid wasted GPU kernels on failure",0,6,18.83
+16,10-24-2025_t02_41_44,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,851.6124688541045,22.229270298233693,38.31180763244629,1695.6584820361725,31.187159974167628,54.37235617637634,VALID,99.11,40.3,41.92,621.96,18.73,33.2,VALID,5,0.2,0,4,-26.97,-15.74,-13.34,"Out‐of‐place, element‐wise kernel for fully coalesced access  
+Ping‐pong (double) device buffers to avoid in‐place hazards  
+2D grid/block with 32×32 tiles for full warp occupancy  
+CUDA‐event timing to reduce global synchronizations and idle stalls  
+Elimination of in‐kernel loops and divergence through 1:1 thread‐to‐element mapping",0,8,21.04
+17,10-24-2025_t03_05_16,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,842.9748820305358,22.194994206164385,37.981208086013794,1681.155691432576,31.63015870816206,53.150519609451294,VALID,99.43,42.51,39.94,193.08,6.44,30.01,VALID,11,0.4,0,10,-77.1,-70.98,-20.99,"One-shot direct rotation kernel computing final positions instead of repeated in-place layer rotations  
+Use of __constant__ memory for rotation count and input pointer  
+Single kernel launch based on (repeat % 4) to eliminate repeated kernel invocations  
+2D block/grid configuration (32×32) to maximize coalesced memory accesses  
+Separate read/write buffers on device to avoid in-place update hazards  
+cudaEvent timing to minimize sync overhead and more accurately measure GPU time",0,11,28.94
+18,10-24-2025_t03_36_34,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,853.2183325063384,22.230571940227705,38.37722706794739,1681.1323017306154,31.045611002208997,54.150657176971436,VALID,97.03,39.65,41.1,844.15,22.4,37.68,VALID,5,0.4,0,4,-1.06,0.76,-1.82,"– GPU event-based timing (cudaEventRecord/ElapsedTime) replaces CPU timing + extra synchronizations  
+– Removal of pre‐start cudaDeviceSynchronize() to cut idle GPU spinning  
+– Pre-computed launch configuration (blocks and threads per block) outside the loop  
+– Host memory aligned_alloc for better transfer efficiency",0,8,21.92
+19,10-24-2025_t04_00_55,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,857.1422117017044,22.28056067757641,38.47324514389038,1977.9354250444521,33.80485114666666,58.51663160324097,VALID,130.76,51.72,52.1,832.68,22.55,36.93,VALID,5,0.4,0,4,-2.85,1.21,-4.01,"• Replaced host‐side `std::chrono` timing and repeated `cudaDeviceSynchronize()` calls with a single CUDA‐event–based measurement  
+• Batched kernel launches inside an event‐timed region to avoid repeated CPU–GPU synchronization stalls  
+• Eliminated redundant synchronizations to keep the GPU in a productive state longer and reduce idle power draw  
+• Added proper creation/destruction of CUDA events to minimize resource overhead",0,8,20.63
+20,10-24-2025_t04_23_56,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,852.6730515239447,22.17592123681363,38.46180772781372,1636.622736816511,30.590849008360873,53.50216317176819,VALID,91.94,37.95,39.1,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.79
+21,10-24-2025_t04_42_57,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,859.6698867171386,22.38699957926829,38.40365982055664,1286.452572383767,34.222900711815164,37.59153699874878,VALID,49.64,52.87,-2.11,844.65,22.29,37.92,VALID,3,0.2,0,2,-1.75,-0.43,-1.26,"Kernel fusion (in-kernel repeat loop)  
+Reduced host-GPU synchronizations  
+CUDA event-based timing  
+Aligned host memory allocation  
+Precomputed launch parameters  
+Early-out thread exit in kernel",0,6,16.85
+22,10-24-2025_t05_02_07,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,856.4622016616162,22.291856907502712,38.41940116882324,1676.7811861009195,31.518204653891285,53.20022439956665,VALID,95.78,41.39,38.47,851.68,22.54,37.78,VALID,3,0.2,0,2,-0.56,1.11,-1.66,"– Kernel‐launch consolidation (fusing repeat iterations into one kernel launch)  
+– Use of CUDA constant memory for the repeat count",0,6,16.6
+23,10-24-2025_t05_21_06,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,844.5153862638261,22.35326283815427,37.79340696334839,1056.4072471708878,22.357634648833116,47.250452756881714,INVALID,25.09,0.02,25.02,842.77,22.09,38.16,VALID,2,0.2,0,1,-0.21,-1.18,0.97,"- Asynchronous timing via CUDA events instead of CPU‐side `std::chrono`
+- Single synchronization point after all kernel launches (reducing host–device syncs)
+- Precomputed block/grid dimensions outside of the loop",0,6,17.67
+24,10-24-2025_t08_20_30,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,824.7730804485548,21.40021669862274,38.53797459602356,444.07261056679874,21.105705662710193,50.10692262649536,INVALID,-46.16,-1.38,30.02,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.58
+25,10-24-2025_t08_39_19,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,833.7157731,22.143604512026542,37.64924693107605,830.5471119889924,22.526119342550793,36.873892307281494,VALID,-0.38,1.73,-2.06,0.56,0.02,24.65,VALID,2,0.2,0,1,-99.93,-99.91,-34.53,"- Compute and apply only the necessary number of rotations (repeat % 4)  
+- Early‐exit on zero‐effective rotations to skip GPU entirely  
+- Fuse multiple rotations into a single kernel launch (inner “r” loop) to eliminate repeated launch/sync overhead  
+- Remove host‐side loop of kernel launches, replacing it with a single batched invocation",0,6,18.71
+26,10-24-2025_t09_00_27,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,848.4945971655513,22.084477411971832,38.42644810676575,1237.3866074180003,34.476812947696324,35.890401124954224,VALID,45.83,56.11,-6.6,829.48,22.64,36.65,VALID,4,0.2,0,3,-2.24,2.52,-4.62,"– Single‐launch with internal repeat loop  
+– Use of `__constant__` memory for invariant parameters  
+– CUDA‐event based timing instead of host‐side `chrono` + `cudaDeviceSynchronize()`  
+– Fewer host-device synchronizations (no per‐iteration sync)",0,7,20.97
+27,10-24-2025_t09_23_51,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,850.6044102019555,22.19137411213684,38.33381009101868,1689.2321546124138,31.200953525456292,54.14189124107361,VALID,98.59,40.6,41.24,832.11,22.09,37.67,VALID,2,0.2,0,1,-2.17,-0.46,-1.73,"Use of CUDA events for asynchronous GPU timing and reduced host–device synchronization  
+Consolidation of kernel launch parameter computation outside the repeat loop  
+Replacement of CPU‐based `std::chrono` timing with GPU‐side event timing  
+Minimization of `cudaDeviceSynchronize()` calls in favor of `cudaEventSynchronize()`",0,6,18.98
+28,10-24-2025_t09_45_17,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,837.7835841587334,22.210354586206897,37.72246956825256,1682.3148724029675,31.568815459691585,53.293959856033325,VALID,100.81,42.14,41.28,845.34,22.19,38.09,VALID,7,0.8,0,6,0.9,-0.09,0.97,None,0,6,17.26
+29,10-24-2025_t10_04_44,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,855.7671329870027,22.25638576746075,38.454922914505005,1620.2588028098676,30.844208537044377,52.52819323539734,VALID,89.33,38.59,36.6,765.07,22.27,34.37,VALID,5,0.4,0,4,-10.6,0.06,-10.62,"• Switched from CPU‐based `std::chrono`+`cudaDeviceSynchronize()` timing to GPU‐based `cudaEventRecord`/`cudaEventSynchronize` timing  
+• Removed full `cudaDeviceSynchronize()` calls in favor of lighter event synchronization  
+• Pulled out kernel launch parameter calculations (`blocks`, `threads`) ahead of the loop",0,8,22.93
+30,10-24-2025_t10_30_06,exp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,NVIDIA,stu-matrix-rotate-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_stu-matrix-rotate_ee_NVIDIA,67,gpto4mini,gpto4mini,gpt41,838.5787749918638,22.184386142306625,37.806700229644775,1085.2929185227345,22.61007920730386,47.99857807159424,INVALID,29.42,1.92,26.96,837.77,22.78,36.79,VALID,2,0.2,0,1,-0.1,2.68,-2.69,"• In-kernel looping to eliminate repeated kernel launches  
+• Storing `repeat` in `__constant__` memory  
+• Single host→device and device→host memcpy operations  
+• Reduced `cudaDeviceSynchronize()` calls  
+• Precomputed grid/block dimensions",0,6,17.76

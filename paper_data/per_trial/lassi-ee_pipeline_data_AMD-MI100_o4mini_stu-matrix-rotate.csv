@@ -1,0 +1,153 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-18-2025_t20_28_26,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2615.1602562499993,77.95606603773584,33.56915068626404,310.5014802631578,125.52187499999995,2.5325779914855957,VALID,-88.13,61.02,-92.46,106.59,65.98,1.63,VALID,11,0.2,0,10,-95.92,-15.36,-95.14,"• Shared‐memory tiling  
+• Single‐launch fused iteration loop using __constant__ memory  
+• Ping‐pong double buffering on device  
+• Pinned host memory (hipHostMalloc)  
+• Asynchronous memcopies with streams  
+• 2D thread‐block/grid decomposition  
+• GPU event–based timing rather than global synchronizations",2,10,47.88
+2,10-18-2025_t21_18_53,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2572.4572242932863,77.60821303,33.17540955543518,0.27830000000000177,0.1423529411764715,1.949441671,VALID,-99.99,-99.82,-94.12,0.26,0.38,0.67,VALID,2,0.2,0,1,-99.99,-99.51,-97.98,"Eliminate redundant rotations via `k = repeat % 4`  
+Fuse multiple 90° rotations into one kernel with a `switch(k)`  
+Skip all GPU work (allocations, copies, launch) when `k == 0`  
+Reduce block size to 128 threads to cap occupancy and save energy  
+Allocate page‐locked (pinned) host memory (`hipHostMalloc/Free`)  
+Measure only the real kernel work using `hipEventRecord/ElapsedTime`  
+Annotate device pointer with `__restrict__` to enable better memory optimizations",0,6,16.03
+3,10-18-2025_t21_37_32,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2612.963678571429,79.38002669039146,32.87955331802368,56284.58183,97.72525727069353,575.9865119457245,VALID,2054.05,23.11,1651.81,2587.45,78.27,33.12,VALID,2,0.2,0,1,-0.98,-1.4,0.73,"• Use of HIP events for asynchronous GPU‐side timing  
+• Removal of explicit `hipDeviceSynchronize()` calls in favor of event synchronization  
+• Elimination of std::chrono host‐timing and busy‐wait overhead",0,6,29.76
+4,10-18-2025_t22_09_53,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2634.037518430034,73.82109693877553,35.70322060585022,1412.142044444445,141.76024390243902,9.977490186691284,VALID,-46.39,92.03,-72.05,76.05,45,1.67,VALID,7,0.8,0,6,-97.11,-39.04,-95.32,"Shared-memory tiling with bank-conflict padding  
+Fused load-rotate-store kernel  
+Pinned host memory (hipHostMalloc)  
+Device double buffering (ping-pong buffers)  
+Asynchronous kernels with minimal sync (single post-launch check)  
+__restrict__ qualifiers for pointer optimizations  
+Optimized block/grid dimensions  
+hipEvent-based timing",4,10,30.92
+5,10-18-2025_t22_43_32,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2570.8384905660378,77.23684210526315,33.24070167541504,10.50011111111111,8.591000000000003,1.1450672149658203,INVALID,-99.59,-88.88,-96.56,258.19,57.27,4.61,VALID,5,0.4,0,4,-89.96,-25.85,-86.13,"- Two‐dimensional thread mapping (block.x, block.y) so each thread performs exactly one 4‐element swap instead of looping.
+- TILE=16 tiling to raise occupancy and balance work across SMs.
+- Removal of inner per-thread loop, reducing divergent branches and per-thread control overhead.
+- Use of hipEvent timing instead of std::chrono + device synchronizations to lower CPU–GPU synchronization overhead.
+- Improved memory coalescing via 2D indexing of matrix elements.",0,8,21.8
+6,10-19-2025_t08_41_59,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2594.927835820896,76.44237918215613,33.85637378692627,395.7247999999999,144.1745454545454,2.833151340484619,VALID,-84.75,88.61,-91.63,293.11,116.02,2.52,VALID,7,0.8,0,6,-88.7,51.77,-92.56,"– Kernel fusion of repeat loop on-GPU via __device__ repeat count  
+– Tiled shared-memory transpose+flip with bank-conflict padding  
+– Ping-pong device buffers to avoid extra data transfers  
+– __launch_bounds__ for occupancy tuning  
+– hipDeviceSetCacheConfig(PreferShared) to improve cache utilization  
+– Use of __restrict__ qualifiers for memory pointers  
+– Pinned host memory (hipHostMalloc) for faster transfers  
+– Coalesced global memory loads/stores",0,10,117.26
+7,10-19-2025_t10_41_51,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2572.0528122137403,77.22342205323194,33.30953359603882,2212.873688,97.76312155,22.586243867874146,VALID,-13.96,26.6,-32.19,14.92,11.78,1.18,VALID,5,0.4,0,4,-99.42,-84.75,-96.46,"Block size tuning & launch bounds  
+Pointer `__restrict__` and linear index precomputation  
+Minimized rotations with `repeat % 4` and early exit  
+Pinned (page-locked) host memory + async H2D/D2H copies on a stream  
+Use of HIP events for lower-overhead timing and fewer global syncs",2,8,22.46
+8,10-19-2025_t11_06_54,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2592.094102099236,77.82514258555132,33.341084718704224,212952.05447280876,85.70304180547083,2484.709535598755,INVALID,8115.44,10.12,7352.4,240.39,110.9,2.22,VALID,8,0.2,0,7,-90.73,42.5,-93.34,"Pinned (page‐locked) host memory for faster transfers  
+2D thread/block decomposition for improved occupancy  
+Dynamic, device‐driven block and grid configuration  
+GPU‐side timing with hipEventRecord/hipEventElapsedTime  
+Deferred error checks to minimize sync overhead",0,11,76.78
+9,10-19-2025_t13_14_37,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2597.7058854868915,77.00127798507464,33.67707538604736,2638.108547560976,84.13153846153845,31.379802227020264,VALID,1.56,9.26,-6.82,178.38,67.68,2.54,VALID,9,0.2,0,8,-93.13,-12.11,-92.46,"Single kernel launch with internal repeat loop  
+2D grid/block thread mapping for finer parallel granularity  
+Pinned host memory allocation via hipHostMalloc  
+GPU‐side timing with hipEvent API  
+Removed unnecessary __syncthreads",0,11,28.33
+10,10-19-2025_t13_45_31,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2547.448622988506,62.50367478510031,40.72527623176575,2589.919668907563,85.51336820083682,30.330409049987793,VALID,1.67,36.81,-25.52,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.32
+11,10-19-2025_t14_05_31,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2558.100527027027,77.57265384615384,32.89495921134949,2163.0646924050634,106.88515723270434,20.25631356239319,VALID,-15.44,37.79,-38.42,444.64,106.72,4.12,VALID,2,0.2,0,1,-82.62,37.57,-87.48,"Pinned (page‐locked) host memory allocation  
+Asynchronous memory copies using streams  
+Event‐based kernel timing (hipEvent)  
+Fully 2D thread/block mapping for per‐element swaps  
+Block size tuned to wavefront width (64×4)  
+Use of __restrict__ for memory pointers",0,6,80.52
+12,10-19-2025_t15_28_36,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2582.7005458015274,77.49639733840303,33.24778223,125.61965789473676,49.93249999999999,2.415592908859253,INVALID,-95.14,-35.57,-92.73,2533,79.41,31.94,VALID,5,0.4,0,4,-1.92,2.47,-3.93,"Merged multiple kernel launches into one by moving the repeat loop inside the GPU kernel  
+Replaced host‐side chrono timing and repeated `hipDeviceSynchronize()` with GPU `hipEvent` timing  
+Eliminated per-iteration host–GPU synchronization to reduce CPU idle power and overhead",0,8,22.91
+13,10-19-2025_t15_54_05,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2616.5972035305335,78.48985741444865,33.35583043,284.7557750000001,117.80289473684213,2.3655102252960205,VALID,-89.12,50.09,-92.91,263.32,110.38,2.4,VALID,3,0.2,0,2,-89.94,40.63,-92.8,"Shared‐memory tiling for coalesced loads/stores  
+2D thread blocks and grid (tile mapping)  
+Out-of-place ping-pong buffers  
+__restrict__ pointer qualifiers in kernel  
+hipDeviceSetCacheConfig(hipFuncCachePreferL1)  
+hipHostMalloc pinned host allocations",0,6,22.18
+14,10-19-2025_t16_18_54,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2564.7427076923077,77.32796934865901,33.095012187957764,2275.3950431034477,102.37071428571424,22.264416217803955,VALID,-11.28,32.39,-32.73,2275.4,102.37,22.26,basellm_stage1_VALID,1,0.2,0,0,-11.28,32.38,-32.74,"– Single-kernel launch with internal repeat loop  
+– `__restrict__` pointer annotation  
+– Pinned (page-locked) host memory via `hipHostMalloc`  
+– Tuned block size (128 vs. 256)  
+– Use of `hipLaunchKernelGGL` for clearer, tunable launch parameters  
+– Explicit `hipDeviceReset()` for clean device shutdown",0,6,15.07
+15,10-19-2025_t16_36_31,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2607.296092911878,78.39856870229006,33.21894454956055,1112.5801205479452,118.52540540540542,9.335152864456177,VALID,-57.33,51.18,-71.9,239.53,118.82,2.06,VALID,3,0.2,0,2,-90.81,51.56,-93.8,"– Tiled shared-memory algorithm (16×16 blocks) for coalesced loads/stores and in-shared-memory transpose/rotate  
+– Pinned (page-locked) host memory via hipHostMalloc for faster host↔device transfers  
+– Separate device input/output buffers and binding input via __device__ symbol to reduce parameter overhead  
+– __restrict__ qualifier on the output pointer to enable compiler aliasing optimizations  
+– hipEvent-based timing to cut down host–device synchronization costs",1,6,17.87
+16,10-19-2025_t16_57_01,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2539.4614615384617,76.84482758620689,33.016518354415894,3.2367090909090943,1.155217391,2.788146495819092,INVALID,-99.87,-98.5,-91.56,1327.9,97.1,13.69,VALID,6,0.2,0,5,-47.71,26.36,-58.54,"Fused repeat loop into the kernel (single launch)  
+Block size matched to device wavefront/warp size  
+Replaced host‐side chrono + `hipDeviceSynchronize` with lightweight `hipEvent` timing",0,9,25.23
+17,10-19-2025_t17_24_53,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2584.028860153257,77.76937022900765,33.31926989555359,2578.4004961776855,83.61412551440328,30.813057899475098,VALID,-0.22,7.52,-7.52,2561.64,83.64,30.63,VALID,2,0.2,0,1,-0.87,7.55,-8.07,"– CPU fallback based on problem size  
+– Separate CPU‐side rotate function  
+– Pinned host memory (hipHostMalloc) for GPU transfers  
+– Standard new[] allocation for CPU path  
+– __restrict__ pointer qualifiers in kernel and CPU function  
+– constexpr BLOCK_SIZE and precomputed grid dimensions  
+– Use of hipLaunchKernelGGL macro",1,6,17.99
+18,10-19-2025_t17_45_24,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2613.4751781609193,78.65559160305347,33.16477036476135,42942.90692395199,56.101762307575086,765.4598715305328,INVALID,1543.13,-28.67,2208.05,2572.54,77.47,33.28,VALID,2,0.2,0,1,-1.57,-1.51,0.35,"- Use of HIP events (`hipEventCreate/Record/Synchronize/ElapsedTime`) for GPU‐side timing instead of `std::chrono`, reducing CPU‐side overhead and idle cycles.
+- Replacement of a full-device sync (`hipDeviceSynchronize`) after kernel execution with a more targeted `hipEventSynchronize`, minimizing global device stalls.",1,6,68.23
+19,10-19-2025_t18_56_16,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2562.877368243243,77.57581730769232,33.07757878303528,2565.9288638297876,85.59652542,29.973077297210693,VALID,0.12,10.34,-9.39,2560.75,76.91,33.22,VALID,7,0.8,0,6,-0.08,-0.86,0.43,"- GPU event–based timing (hipEventRecord/hipEventSynchronize) instead of host‐side chrono + hipDeviceSynchronize  
+- Batched kernel launches with deferred synchronization (no per-iteration hipDeviceSynchronize)  
+- HIP_CHECK macro for immediate error detection",1,10,34.34
+20,10-19-2025_t22_05_53,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2633.3200854310353,78.31306701030928,33.57989048957825,2544.535260714286,86.76747035573119,29.283753871917725,VALID,-3.37,10.8,-12.79,14,9.8,1.42,VALID,2,0.2,0,1,-99.47,-87.49,-95.77,"Pinned (page-locked) host memory allocation  
+Consolidated repeats into one kernel with `repEff = repeat % 4` to bypass redundant rotations  
+Reduced kernel launches from `repeat` down to a single launch  
+Use of `__restrict__` on the device pointer for better memory‐access optimization",1,6,15.38
+21,10-20-2025_t00_04_37,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2629.8778615384617,78.53122605363986,33.438621520996094,2305.8295224719104,100.39175977653632,22.87694525718689,VALID,-12.32,27.84,-31.59,13.22,9.18,1.4,VALID,9,0.8,0,8,-99.5,-88.31,-95.81,"• Effective repeat modulo 4 to collapse multiple launches into a single pass  
+• Skipping the kernel entirely when no net rotation is needed  
+• In‐kernel specialization for 90°, 180°, 270° rotations  
+• Using __constant__ memory for the repeat parameter  
+• Pinned host memory (hipHostMalloc) for faster, lower‐overhead transfers  
+• hipDeviceSetCacheConfig(hipFuncCachePreferL1) to boost cache reuse  
+• __launch_bounds__(128) to improve occupancy/resource utilization  
+• __restrict__ qualifier on the device pointer for alias‐free accesses  
+• HIP event timing to reduce CPU/GPU synchronization overhead",0,11,27.24
+22,10-20-2025_t07_22_59,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2611.9712732824432,78.18629277566541,33.42622208595276,3621.455495,74.84094414893615,48.415403604507446,VALID,38.65,-4.28,44.84,2561.77,76.63,33.48,VALID,7,0.8,0,6,-1.92,-1.99,0.16,"- Low‐overhead kernel timing using hipEventRecord / hipEventElapsedTime instead of std::chrono + hipDeviceSynchronize  
+- Eliminated extra full-device synchronizations in favor of lightweight event synchronization  
+- Early exit on HIP API errors to avoid needless GPU work and power drain",4,10,33.13
+23,10-20-2025_t07_58_43,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2614.9319681818183,68.69977346278317,38.061092376708984,NA,NA,NA,INVALID,NA,NA,NA,1139.63,145.23,7.9,VALID,10,0.2,0,9,-56.42,111.4,-79.24,"• GPU‐side matrix initialization (init_matrix kernel)  
+• Pinned host memory via hipHostMalloc  
+• HIP‐event based GPU timing (no host spin‐wait)  
+• Batched kernel launches within event‐timed region  
+• 2D grid and block launch for improved occupancy/coalescing  
+• Asynchronous D2H copy on a separate stream",1,11,53.24
+24,10-20-2025_t08_54_46,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2554.698888235294,76.87974609374999,33.26704931259155,2183.2199999999993,106.29113924050631,20.50474214553833,VALID,-14.54,38.26,-38.36,185.04,60.52,2.97,VALID,5,0.2,0,4,-92.76,-21.28,-91.07,"- Tiled 2D out‐of‐place kernel with ping-pong buffers for improved memory coalescing  
+- In-kernel repeat loop (dev_repeat) to remove multiple kernel launches and host synchronizations  
+- __restrict__ pointer qualifiers for better memory‐access optimization  
+- Pinned host memory allocation (hipHostMalloc) for faster and more energy-efficient transfers  
+- Asynchronous hipMemcpyAsync with a dedicated hipStream to overlap transfers and compute  
+- Usage of hipEvent timing to isolate GPU execution time and reduce host‐induced overhead",0,8,25.93
+25,10-20-2025_t09_23_25,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2591.2915010252364,69.60772798742137,37.24161148071289,149013.98601191276,73.47513277408157,2028.1420443058014,INVALID,5650.57,5.56,5345.9,2602.19,62.02,41.95,VALID,2,0.2,0,1,0.42,-10.9,12.64,None,0,6,51.44
+26,10-20-2025_t10_17_32,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2592.578853846154,77.85162408759126,33.33954930305481,111.58636363636369,27.628676470588236,4.146758079528809,VALID,-95.7,-64.51,-87.56,3.76,1.23,3.04,VALID,5,0.4,0,4,-99.85,-98.42,-90.88,"– Kernel fusion: collapse N launches into a single merged kernel  
+– Reduction of global memory traffic by performing multiple rotations in‐kernel  
+– Use of __constant__ memory for repeat count  
+– Blocking‐sync HIP events to avoid CPU spin‐waiting  
+– Alignment of host buffers for potential throughput gains",0,8,22.97
+27,10-20-2025_t10_43_09,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2628.959539036545,69.41071192,37.77031397819519,2552.2750000000005,78.23065134099619,32.68880033493042,VALID,-2.92,12.71,-13.45,2.49,0.91,2.79,VALID,7,0.6,0,6,-99.91,-98.69,-92.61,"- Combined all repeats into one kernel launch by computing net rotation offset
+- Staged each ring in shared memory to minimize global‐memory accesses
+- Mapped each ring to one block with multiple threads to exploit intra‐ring parallelism
+- Tuned thread‐block size to the largest warp‐multiple under device limits for maximum occupancy
+- Used dynamic shared‐memory allocation to fit exactly the ring’s size and minimize wasted on‐chip resources",1,10,28.86
+28,10-20-2025_t11_14_58,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2590.6416400000003,78.98047970479705,32.756572246551514,2588.651499193549,86.02787148594379,30.16073989868164,VALID,-0.08,8.92,-7.92,2588.65,86.03,30.16,basellm_stage1_VALID,1,0.2,0,0,-0.08,8.93,-7.93,"– In-kernel repeat loop to avoid multiple launches  
+– Pinned (page-locked) host memory via hipHostMalloc  
+– Precomputed row offsets (row_first, row_last, width) to cut arithmetic  
+– Bit-shift (n >> 1) for dividing by two  
+– Single launch with hipLaunchKernelGGL instead of repeated <<<>>> calls",0,6,19.34
+29,10-20-2025_t11_36_56,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2630.592256838906,65.66401515151514,40.05704045295715,5.750347826086948,1.9681249999999981,3.0061044692993164,INVALID,-99.78,-97,-92.5,196.61,82.42,2.44,VALID,12,0.6,0,11,-92.53,25.52,-93.91,"- Pinned (page‐locked) host memory allocation via hipHostMalloc  
+- GPU‐side matrix initialization kernel (eliminating host loops and initial memcpy)  
+- Single‐kernel execution of all `repeat` iterations (in‐kernel loop)  
+- Out‐of‐place “ping‐pong” buffers to avoid redundant global writes  
+- Tiled shared‐memory buffering with padding to prevent bank conflicts  
+- 2D block/grid configuration for better occupancy and coalesced accesses  
+- Use of `__restrict__` qualifiers on kernel pointers  
+- Asynchronous execution with a dedicated hipStream and hipEvents",0,11,32.2
+30,10-20-2025_t12_12_05,exp0925_gpto4mini_stu-matrix-rotate_ee_AMD,AMD,stu-matrix-rotate-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_stu-matrix-rotate_ee_AMD,67,gpto4mini,gpto4mini,gpt41,2536.2799583333335,76.52056603773586,33.11783218383789,2509.026051923077,72.73404197080292,34.585147857666016,VALID,-1.07,-4.95,4.43,2509.03,72.73,34.59,basellm_stage1_VALID,1,0.2,0,0,-1.07,-4.95,4.45,"Fused multiple kernel launches into one by moving the repeat loop inside the GPU kernel  
+Added `__restrict__` qualifier to the GPU pointer to enable better memory‐access optimizations  
+Aligned host memory to 1024 bytes for more efficient H2D/D2H transfers  
+Minimized host–device synchronizations to a single pair around the kernel  
+Switched to `hipLaunchKernelGGL` for clearer, more optimizable launch syntax",0,6,19.32

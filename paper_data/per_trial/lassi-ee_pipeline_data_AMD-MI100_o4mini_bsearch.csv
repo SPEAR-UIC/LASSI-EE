@@ -1,0 +1,138 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-07-2025_t16_01_48,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7012.568279268292,223.6368016194332,31.377628803253174,6989.119504065042,222.3905263157895,31.36483645439148,VALID,-0.33,-0.56,-0.04,6989.12,222.39,31.36,basellm_stage1_VALID,1,0.2,0,0,-0.33,-0.56,-0.06,"Precompute highest‐bit mask on host (using __builtin_clzll)  
+Unified bit‐mask search into one kernel to reduce code duplication and per‐thread overhead  
+Replaced division by two with bitwise right‐shift  
+Eliminated in‐kernel syncthreads and shared memory for mask setup  
+Used HIP events (instead of chrono + sync) plus a warm-up launch to stabilize GPU frequency  
+Moved repetitive host‐side timing into a single templated launcher",0,6,540.56
+2,10-08-2025_t01_05_00,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7025.0168995918375,224.3893495934958,31.35413885116577,NA,NA,NA,INVALID,NA,NA,NA,6982.24,222.96,31.3,VALID,5,0.4,0,4,-0.61,-0.64,-0.17,"Precompute power-of-two “k” on host and use __constant__ memory  
+Eliminate per-thread bit-scan loops and shared-memory barriers in kernels  
+Switch to hipEventRecord/hipLaunchKernelGGL for async launches and precise timing  
+Use pinned host memory (hipHostMalloc) for faster H2D/D2H transfers  
+Use hipMemcpyToSymbol for constant updates instead of in-kernel computation",2,8,285.72
+3,10-08-2025_t05_53_19,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6995.278201219514,222.94263157894738,31.363818168640137,1722.528287109375,208.10157692307692,8.319911003112793,INVALID,-75.38,-6.66,-73.47,6953.66,221.47,31.37,VALID,2,0.2,3,1,-0.59,-0.66,0.02,"Precompute highest‐bit mask on host using __builtin_clzll  
+Use __device__ __constant__ memory for the mask to eliminate per‐thread scans  
+Remove per‐thread shared memory and __syncthreads() in BS4  
+Hoist bit‐scanning work out of kernels into one host‐side memcpyToSymbol",4,6,22.3
+4,10-08-2025_t06_18_07,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6978.302109786822,222.0172104247105,31.407902240753174,7039.265564202335,224.38341085271318,31.36732029914856,VALID,0.87,1.07,-0.13,6961.03,221.31,31.41,VALID,2,0.2,0,1,-0.25,-0.32,0.01,"Use of constant memory for broadcast of invariant “k”  
+Host‐side precomputation of bit‐scan instead of per‐thread loops  
+Removal of shared‐memory + __syncthreads in BS4  
+Elimination of redundant bit‐scanning in BS2/BS3/BS4  
+Unified use of hipLaunchKernelGGL for potentially reduced launch overhead",0,6,19.28
+5,10-08-2025_t06_40_00,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7010.720768055555,223.67105731225294,31.385438919067383,7088.971061507936,224.44219367588937,31.607486248016357,VALID,1.12,0.34,0.71,6631.34,220.57,30.08,VALID,8,0.2,0,7,-5.41,-1.39,-4.16,"Constant‐memory parameter for loop count  
+Inner‐kernel repeat loop (single launch instead of many)  
+Host precomputation of search step (k) and passing to kernels  
+Pinned host buffers with hipHostMalloc  
+Asynchronous H2D copies via hipMemcpyAsync  
+Single HIP stream for transfers + kernels  
+Reduced synchronizations (once at end)  
+HIP‐event timing on device  
+Removal of debug verify transfers",1,11,219.61
+6,10-08-2025_t10_22_31,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6986.866529,222.906498,31.385704278945923,6899.773375496034,219.9200494071146,31.435997486114502,VALID,-1.25,-1.34,0.16,6828.42,219.67,31.12,VALID,7,0.8,1,6,-2.27,-1.45,-0.85,"Unified single bitwise kernel  
+Host‐side precompute of power‐of-two (clz)  
+Page-locked (pinned) host buffers  
+Block size tuned to wavefront multiples  
+GPU event–based timing in place of CPU sync  
+Reduced boundary checks via sentinel value  
+Removed shared‐memory + synchronization overhead",3,10,41.11
+7,10-08-2025_t11_06_24,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7026.260184000001,223.87290836653386,31.401851654052734,NA,NA,NA,INVALID,NA,NA,NA,6984.28,222.33,31.39,VALID,7,0.8,0,6,-0.6,-0.69,-0.04,"Precompute invariant k on the host and upload once  
+Use __constant__ memory for k instead of per-thread computation  
+Eliminate __shared__ and __syncthreads in kernel_BS4  
+Switch to hipEvent-based GPU timing instead of CPU-side std::chrono/hipDeviceSynchronize  
+Remove unused parameters and redundant per-thread arithmetic",5,10,40.82
+8,10-08-2025_t11_50_15,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7000.773685258962,223.78025793650792,31.386136293411255,NA,NA,NA,INVALID,NA,NA,NA,6686.03,221.73,30.2,VALID,6,0.6,0,5,-4.5,-0.92,-3.78,"Consolidated “repeat” loop into each kernel to cut down on kernel launches and synchronizations  
+Precomputed BS2’s highest‐power‐of‐two on host and stored it in __constant__ memory  
+Replaced std::chrono + hipDeviceSynchronize timing with hipEvent‐based GPU timing",5,9,488.7
+9,10-08-2025_t20_01_32,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7029.181602788845,223.5404861111112,31.41889262199402,NA,NA,NA,INVALID,NA,NA,NA,6965.93,222.45,31.39,VALID,6,0.6,0,5,-0.9,-0.49,-0.09,"- Precompute largest power‐of‐two on host and store in __constant__ memory (d_initial_k) to eliminate per‐thread bit‐count loops  
+- Replace host‐side std::chrono + hipDeviceSynchronize timing with hipEvent_t events to reduce CPU–GPU synchronization overhead  
+- Remove shared‐memory allocation and __syncthreads() in BS4 by using constant memory for k  
+- Eliminate redundant loops and branching inside kernels, reducing ALU instructions and divergence",4,9,25.12
+10,10-08-2025_t20_29_13,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6995.348165,222.61017786561266,31.386099576950073,1706.227196969697,206.2283582089552,8.366837263,INVALID,-75.61,-7.36,-73.34,6971.56,222.99,31.31,VALID,6,0.4,0,5,-0.34,0.17,-0.24,"Precompute and store highest‐power‐of‐two index in __constant__ memory to eliminate per-thread bit‐scans  
+Remove shared‐memory broadcast by reading `d_k` directly  
+Use hipHostMalloc for pinned (page-locked) host buffers to speed DMA transfers  
+Switch from std::chrono to HIP event timing to reduce CPU blocking overhead  
+Adopt hipLaunchKernelGGL + HIP_CHECK for consistent, driver‐assisted launches",11,8,24.91
+11,10-08-2025_t20_56_42,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7001.061547619047,223.07707509881425,31.396581411361694,0.9783416666666697,1.9831250000000007,0.5995488166809082,VALID,-99.99,-99.11,-98.09,0.98,1.98,0.6,basellm_stage1_VALID,1,0.2,0,0,-99.99,-99.11,-98.09,"• Unified templated kernel with compile-time mode selection  
+• Grid-stride looping to remove repeated kernel launches  
+• Use of `__ldg` for read-only cache loads  
+• `__launch_bounds__` annotation for better occupancy  
+• Host-side precomputation of `initial_k`  
+• Pinned host memory via `hipHostMalloc`  
+• Elimination of intra-kernel synchronizations/shared memory",0,6,16.42
+12,10-08-2025_t21_15_45,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6988.093563247012,222.73161706349202,31.38379669189453,1771.7265742647057,206.14514492753628,8.601688861846924,INVALID,-74.65,-7.45,-72.59,6951.63,222.06,31.36,VALID,2,0.2,1,1,-0.52,-0.3,-0.08,"Use of HIP timing events (`hipEvent_t`) in place of `std::chrono` + `hipDeviceSynchronize()`, grouping many launches between a single start/stop event pair to cut down on host–device sync overhead.",4,6,17.72
+13,10-08-2025_t21_36_01,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7006.715402647059,223.05354492187502,31.405470848083496,NA,NA,NA,INVALID,NA,NA,NA,6565.21,218.54,30.12,VALID,4,0.2,0,3,-6.3,-2.02,-4.09,"- Use of device constant memory for invariant parameters (`const_k`, `const_repeat`)  
+- Single kernel launch with an internal repeat loop to avoid multiple launches  
+- Precomputation of the binary‐search stride on host and broadcast to all threads  
+- Replacement of division by two with bitwise shifts (`>> 1`)  
+- Elimination of shared‐memory and `__syncthreads` for constant data  
+- Reduction of conditional branching by leveraging precomputed bounds",3,7,21.57
+14,10-08-2025_t22_00_11,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6979.517552952757,222.32641176470582,31.50685143470764,5261.100979381445,221.31589743589745,23.711337089538574,VALID,-24.62,-0.45,-24.74,5261.1,221.32,23.71,basellm_stage1_VALID,1,0.2,0,0,-24.62,-0.45,-24.75,"• Read‐only cache loads via __ldg()  
+• Host‐precomputed binary‐search step (k) instead of per‐thread compute  
+• Bit‐shift instead of division for midpoint  
+• Shared‐memory broadcast of constant step in BS3  
+• Single wrapper with hipEvent timing (avoiding repeated hipDeviceSynchronize and chrono)  
+• hipLaunchKernelGGL usage for lower launch overhead",1,6,408.81
+15,10-09-2025_t04_51_40,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6978.996544313724,222.02921874999998,31.413222312927246,7072.998154150198,224.29645669291344,31.548825979232788,VALID,1.35,1.02,0.43,6976.34,220.05,31.64,VALID,2,0.2,0,1,-0.04,-0.89,0.72,"• Precompute pivot_k on host and upload once to `__constant__` memory  
+• Fetch pivot from constant memory in kernels instead of per-thread bit scanning  
+• Remove shared-memory pivot broadcast and `__syncthreads()` in kernel_BS4  
+• Eliminate per-thread loops/computation that determine the highest power of two",0,6,107.11
+16,10-09-2025_t06_41_23,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6954.236865944882,221.52111764705887,31.39106822013855,6983.586665624998,221.25996108949408,31.55406618118286,VALID,0.42,-0.12,0.52,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,19.16
+17,10-09-2025_t07_02_59,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6964.720039,222.07490272373542,31.381369829177856,NA,NA,NA,INVALID,NA,NA,NA,18.98,36.5,0.43,VALID,9,0.4,0,8,-99.73,-83.56,-98.63,"- Use of `__constant__` memory for loop count and problem parameters  
+- Fused per‐thread “repeat” loop inside a single kernel launch  
+- Host‐side precomputation of binary‐search stride (`k`)  
+- Use of `__ldg` for read‐only data caching  
+- Allocation of pinned (page‐locked) host memory via `hipHostMalloc`",9,11,36.29
+18,10-09-2025_t07_41_54,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6998.610565612647,222.50421259842517,31.409146547317505,1661.5576515624998,205.5270384615384,8.095394134521484,INVALID,-76.26,-7.63,-74.23,6946.8,221.05,31.42,VALID,6,0.6,0,5,-0.74,-0.65,0.03,"• Precompute the highest‐power‐of‐two stride (`k`) on the host instead of inside each thread.  
+• Store that stride in __constant__ memory, so all threads can read it with low latency.  
+• Remove the per‐thread loops to calculate `nbits` and `k` inside kernel_BS2/BS3/BS4.  
+• Replace the shared‐memory + __syncthreads() pattern in kernel_BS4 with a constant‐memory read.  
+• Use hipMemcpyToSymbol to push the precomputed constant just once, eliminating redundant device‐side computation.",3,9,29.54
+19,10-09-2025_t08_14_01,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7003.891743801655,222.77448559670788,31.404510259628296,141336.54537364165,106.79561460888526,1323.3986160755157,INVALID,1917.97,-52.06,4114.04,6648.07,219.86,30.2,VALID,3,0.2,0,2,-5.08,-1.31,-3.84,"– Device‐side repetition counter (`__device__ dev_repeat`) moving the repeat loop inside kernels  
+– Precompute highest‐power‐of-two mask once on host with `__builtin_clzll`  
+– Store mask in `__constant__ dev_mask` to exploit constant‐memory cache  
+– Single kernel launch per algorithm instead of host‐looped launches  
+– Removal of per‐thread bit‐width (`nbits`) loops and dynamic shared‐memory for mask",1,6,42.28
+20,10-09-2025_t08_58_56,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7006.699211020408,223.87605691056913,31.386242866516113,1667.4727151515153,196.0125373134328,8.506669044494629,INVALID,-76.2,-12.45,-72.9,6967.62,221.64,31.45,VALID,2,0.2,0,1,-0.56,-1,0.2,"Precompute highest power‐of‐two on host  
+Store and broadcast that value via __constant__ memory  
+Remove redundant bit‐counting loops in each thread  
+Drop shared memory and intra‐block synchronization in BS4  
+Use hipLaunchKernelGGL for streamlined kernel launches",1,6,21.08
+21,10-09-2025_t09_22_34,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6968.784006790123,222.65715163934422,31.408235788345337,6998.588547325104,222.68069672131142,31.415483474731445,VALID,0.43,0.01,0.02,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,454.01
+22,10-09-2025_t16_59_01,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7000.149637704919,220.75926530612247,31.709070682525635,1739.1986330645154,209.49722222222223,8.330504179000854,INVALID,-75.15,-5.1,-73.73,6991.64,221.9,31.42,VALID,2,0.2,0,1,-0.12,0.52,-0.91,"- Precompute the binary‐search “height” (`k`) on the host and store in `__constant__` memory  
+- Eliminate per‐thread computation of `nbits` and shift loops  
+- Remove shared‐memory usage and thread‐barrier (`__syncthreads()`) overhead in BS4  
+- Add explicit bounds checking to avoid out‐of‐bounds memory loads  
+- Use `hipLaunchKernelGGL` for potentially optimized kernel launches",3,6,19.77
+23,10-09-2025_t17_21_25,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7041.164923800002,224.63524900398403,31.41826844215393,1728.5936641791045,205.69724264705883,8.404823541641235,INVALID,-75.45,-8.43,-73.25,6901.81,219.62,31.36,VALID,12,0.8,0,11,-1.98,-2.23,-0.19,"Precompute initial k on host and store in __constant__ memory  
+Use __ldg() intrinsic to leverage read‐only caching for global loads  
+Move timing to GPU events (hipEventRecord/ElapsedTime) to cut CPU–GPU sync overhead  
+Remove shared‐memory and __syncthreads() for constant k  
+Prune unused parameters in kernel signatures",2,11,33.24
+24,10-09-2025_t21_16_31,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7020.6417355371905,223.37860082304528,31.38373112678528,NA,NA,NA,INVALID,NA,NA,NA,6662.61,221.94,30.05,VALID,9,0.6,1,8,-5.1,-0.64,-4.25,"– Pinned host memory via hipHostMalloc  
+– Asynchronous hipMemcpyAsync on a dedicated stream  
+– Moved repeat loop from host into device kernel (single kernel launch)  
+– Precomputed highest power‐of‐two (k) on host and stored in __constant__ memory  
+– Stored repeat count in __constant__ memory  
+– Replaced std::chrono + hipDeviceSynchronize with hipEvent timing  
+– Unified error‐checking via HIP_CHECK macro",11,11,31.12
+25,10-09-2025_t21_50_13,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6980.5622875518675,221.9577582644628,31.37382173538208,7064.984150819673,223.51167346938774,31.608078479766846,VALID,1.21,0.7,0.75,6946.64,222.23,31.38,VALID,2,0.2,0,1,-0.49,0.12,0.02,"Use of the __ldg intrinsic to load read‐only data (from acc_z and acc_a) through the GPU’s read‐only cache, thereby reducing global memory traffic and energy.",3,6,19.25
+26,10-09-2025_t22_11_56,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6993.220928,222.64460743801652,31.383727312088013,NA,NA,NA,INVALID,NA,NA,NA,6929.92,222.11,31.28,VALID,2,0.2,0,1,-0.91,-0.24,-0.33,"Use of pinned (page‐locked) host memory via hipHostMalloc()/hipHostFree  
+Replacing std::endl with '\n' to avoid costly stream flushes",1,6,17.45
+27,10-09-2025_t22_31_53,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7010.703889387754,223.00239837398385,31.387611389160156,6991.3704702868845,223.5259795918367,31.302619218826294,VALID,-0.28,0.23,-0.27,6662.49,222.75,30.02,VALID,3,0.2,0,2,-4.97,-0.11,-4.36,"• Internal “repeat” loop in kernel to replace multiple launches  
+• Precomputed highest‐power‐of‐two passed as kernel argument  
+• __launch_bounds__ to tune occupancy and register usage  
+• #pragma unroll on critical loops  
+• hipHostMalloc for pinned host memory  
+• hipDeviceSetCacheConfig to prefer L1 cache  
+• Eliminated unnecessary shared memory and __syncthreads  
+• hipEvent timing instead of std::chrono",0,6,385.96
+28,10-10-2025_t05_00_22,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6973.120909090909,221.5127572016461,31.381518602371216,1743.7491597656253,209.12573076923076,8.340518474578857,INVALID,-74.99,-5.59,-73.42,6934.7,221.27,31.39,VALID,2,0.2,0,1,-0.55,-0.11,0.03,"Precompute the highest power‐of‐two on the host and store it in __constant__ memory  
+Replace per‐thread bit‐scan loops in kernels with a single constant‐memory read  
+Eliminate shared memory and __syncthreads() in kernel_BS4 by using the constant value  
+Hoist invariant computations out of the GPU kernels to reduce thread‐level ALU and control overhead",1,6,18.31
+29,10-10-2025_t05_21_14,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,7002.031334374999,223.85159751037338,31.360061407089233,NA,NA,NA,INVALID,NA,NA,NA,6959.31,222.45,31.38,VALID,2,0.2,1,1,-0.61,-0.63,0.06,"– GPU‐side event timing via hipEventRecord/hipEventElapsedTime in place of host `<chrono>`  
+– Event‐based synchronization instead of global `hipDeviceSynchronize()` calls",5,6,14.75
+30,10-10-2025_t06_42_05,exp0925_gpto4mini_bsearch_ee_AMD,AMD,bsearch-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_bsearch_ee_AMD,279,gpto4mini,gpto4mini,gpt41,6961.176006584361,221.0665368852459,31.39121366,NA,NA,NA,INVALID,NA,NA,NA,6949.44,221.74,31.39,VALID,4,0.2,0,3,-0.17,0.3,0,"- Precompute the initial binary‐search step k on the host and store it in __constant__ memory.  
+- Replace in-kernel bit‐count and shift loops with a constant memory load (const_k).  
+- Eliminate shared memory usage and __syncthreads in kernel_BS4 by using const_k.  
+- Standardize kernel launches via hipLaunchKernelGGL to minimize overhead.",2,7,18.98

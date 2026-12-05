@@ -1,0 +1,122 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-12-2025_t08_15_36,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1199.7511659574463,103.86021052631584,11.626543521881104,84753.70947490545,112.25958068396632,754.9967958927155,INVALID,6964.27,8.09,6393.73,1014.13,116.87,8.57,VALID,7,0.2,0,6,-15.47,12.53,-26.29,"• Use of host‐pinned memory (hipHostMalloc)  
+• Asynchronous H2D/D2H copies with hipMemcpyAsync and hipStream  
+• Single kernel launch with in‐kernel repeat loop  
+• __launch_bounds__ annotation for better occupancy  
+• Replace expensive modulo with bitwise AND",0,10,39.53
+2,10-12-2025_t08_57_04,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1199.5666941176473,109.98313953488372,10.914932012557983,NA,NA,NA,INVALID,NA,NA,NA,1128.69,122.9,9.19,VALID,3,0.2,0,2,-5.91,11.74,-15.8,"Correct minimal gridDim calculation to avoid oversubscription
+Compute per-key length in the kernel from prefix offsets (eliminate extra length buffer)
+Use pinned host memory (hipHostMalloc) for input/output buffers
+Replace expensive modulo with bitwise AND for data init
+Flatten host data into single contiguous buffers (reduce malloc/free and improve locality)",1,6,16.99
+3,10-12-2025_t09_16_00,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1138.1170688888888,102.04989010989011,11.107705354690552,NA,NA,NA,INVALID,NA,NA,NA,1046.46,119.14,8.81,VALID,10,0.4,0,9,-8.05,16.75,-20.69,"- Use of __constant__ memory for the repeat count (c_repeat)
+- Moving the repeat loop into the kernel to avoid multiple kernel launches
+- Allocation of pinned host memory (hipHostMalloc) for faster transfers and lower CPU overhead
+- Consolidation of lengths into a single prefix‐sum offsets array to reduce memory footprint and copies
+- Corrected gridDim calculation to launch only the needed number of threads
+- Single, up-front device allocations and host‐to‐device copies instead of repeated transfers",1,11,39.43
+4,10-12-2025_t09_57_24,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1088.5280326530612,90.70141414141413,12.004457712173462,NA,NA,NA,INVALID,NA,NA,NA,1071.8,96.44,11.12,VALID,3,0.2,0,2,-1.54,6.33,-7.37,"__launch_bounds__ annotation to tune register usage and occupancy  
+Corrected gridDim to dispatch only ceil(numKeys/BLOCK_SIZE) blocks (no oversubscription)  
+Fixed allocation size for key_length to avoid over‐provisioning memory",0,6,15.57
+5,10-12-2025_t10_14_56,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1132.2215775000002,106.34184065934066,10.679413557052612,1039.6369142045455,99.03233146067414,10.466862916946411,VALID,-8.18,-6.87,-1.99,1023.57,113.39,9.12,VALID,3,0.2,0,2,-9.6,6.63,-14.6,"– Inner-kernel `repeat` loop replacing multiple launches  
+– Pinned host memory (`hipHostMalloc`) for faster transfers  
+– Asynchronous `hipMemcpyAsync` on a dedicated stream  
+– HIP event timing (`hipEventRecord`/`hipEventElapsedTime`)  
+– `__constant__` memory for hash constants  
+– `#pragma unroll` on small loops and `FORCE_INLINE` functions  
+– Single prefix‐sum offsets array instead of separate length buffers",1,6,30.49
+6,10-12-2025_t10_47_22,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1091.0529166666665,97.21291208791209,11.111740827560425,1068.9895431034483,98.40241477272725,10.87905216217041,VALID,-2.02,1.22,-2.09,1068.99,98.4,10.88,basellm_stage1_VALID,1,0.2,0,0,-2.02,1.22,-2.09,"- Block size reduction (256 → 128) for improved occupancy/power trade-off  
+- Single prefix-sum array instead of two separate length arrays  
+- Precise grid calculation to prevent launching idle threads  
+- `__launch_bounds__` annotation for better compiler‐driven resource management  
+- `#pragma unroll` on the 8-byte loader loop  
+- Removal of redundant host sanity checks and extra malloc/free overhead  
+- Fewer hipMemcpy calls by eliminating the key-length array transfer",1,6,42.38
+7,10-12-2025_t11_31_43,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1142.5940225225224,86.11348214285714,13.354582071304321,NA,NA,NA,INVALID,NA,NA,NA,1048.6,117.35,8.96,VALID,9,0.2,1,8,-8.23,36.27,-32.91,"• Moving the repeat loop inside a single kernel launch  
+• Storing the repeat count in device constant memory  
+• Allocating pinned host buffers with hipHostMalloc  
+• Overlapping data transfers and compute via hipMemcpyAsync and two CUDA/HIP streams  
+• Using HIP events for precise asynchronous timing",2,11,29.44
+8,10-12-2025_t12_03_10,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1112.4567798913047,99.14368279569888,11.284412622451782,NA,NA,NA,INVALID,NA,NA,NA,1103.7,93.01,11.9,VALID,4,0.2,0,3,-0.79,-6.19,5.46,– Right‐sized grid calculation (ceil division) to eliminate overshooting thread‐blocks and idle threads,0,7,16.81
+9,10-12-2025_t12_21_51,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1123.5280618131872,97.56942934782606,11.515788078308105,NA,NA,NA,INVALID,NA,NA,NA,1037.51,65.16,15.87,VALID,3,0.2,0,2,-7.66,-33.22,37.81,"Right‐size kernel launch by computing gridDim as the exact number of blocks needed rather than multiplying by BLOCK_SIZE, eliminating excess idle threads",0,6,14.69
+10,10-12-2025_t12_38_26,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1165.160764044944,103.80311111111112,11.296014070510864,NA,NA,NA,INVALID,NA,NA,NA,1093.94,115.69,9.36,VALID,6,0.6,0,5,-6.11,11.45,-17.14,"– memcpy‐based unaligned 64-bit loads in getblock64  
+– Pinned host buffers via hipHostMalloc / hipHostFree  
+– Asynchronous host→device copies on a dedicated stream (hipMemcpyAsync + stream)  
+– Exact gridDim computation to avoid idle threads  
+– Stream‐based synchronization (hipStreamSynchronize) replacing full device sync",0,9,21.82
+11,10-12-2025_t13_02_12,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1185.1263824175824,103.19054347826086,11.554560899734497,NA,NA,NA,INVALID,NA,NA,NA,1038.33,95.17,10.93,VALID,5,0.4,0,4,-12.39,-7.77,-5.41,"• Fused the repeat loop into the device kernel, eliminating multiple kernel launches  
+• Launched the kernel exactly once with a ‘repeat’ parameter, reducing CPU–GPU synchronization  
+• Computed grid dimensions correctly to avoid extra idle threads  
+• Cached key/length/output pointers per thread inside the kernel to cut repeated address computations",6,8,21.75
+12,10-12-2025_t13_25_54,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1087.7049333333332,91.39780219780219,11.85096263885498,1232.7322068965518,108.04289772727272,11.429508686065674,VALID,13.33,18.21,-3.56,1114.54,67.01,16.63,VALID,2,0.2,0,1,2.47,-26.68,40.33,None,7,6,21.02
+13,10-12-2025_t13_48_44,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1132.5231249999997,84.67462616822431,13.417542695999146,1942.6758000000002,182.44012048192775,10.642881393432617,VALID,71.54,115.46,-20.68,1094.91,114.1,9.61,VALID,7,0.8,0,6,-3.32,34.75,-28.38,"• Corrected gridDim to avoid over-launching idle threads  
+• Use of hipHostMalloc (pinned, page-locked) for all host↔device buffers  
+• Replaced modulo with bitwise AND for byte initialization  
+• Host-side output buffer in pinned memory via hipHostMalloc",0,10,41
+14,10-12-2025_t14_31_48,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1143.717536082474,92.11122448979592,12.422882556915283,1840.6371794871795,181.73379746835442,10.122797012329102,VALID,60.93,97.3,-18.51,1053.42,104.34,10.16,VALID,4,0.2,0,3,-7.9,13.28,-18.22,"Persistent in‐kernel repeat loop (single kernel launch)  
+Constant‐memory storage of repeat count (`__constant__ d_repeat`)  
+Pinned (hipHostMalloc) host memory for faster, lower‐overhead transfers  
+Corrected grid‐dimension calculation to avoid idle threads  
+Bitwise AND instead of modulo for key generation",0,7,31.77
+15,10-12-2025_t15_05_33,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1080.7103124999996,94.86155913978499,11.454653263092041,1873.600091954023,175.7409090909091,10.589691162109375,VALID,73.37,85.26,-7.55,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,17.38
+16,10-12-2025_t15_24_46,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1100.2406566666664,99.64744505494505,11.037101030349731,NA,NA,NA,INVALID,NA,NA,NA,1140.3,87.91,13.08,VALID,2,0.2,2,1,3.64,-11.78,18.51,None,3,6,16.52
+17,10-12-2025_t15_43_02,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1160.2572606382982,98.12342105,11.766995906829834,NA,NA,NA,INVALID,NA,NA,NA,1025.97,111.87,9.18,VALID,6,0.6,0,5,-11.57,14.01,-21.99,"– In‐kernel repeat loop to amortize launch overhead  
+– Pinned (page-locked) host memory allocation (hipHostMalloc)  
+– Asynchronous data transfers (hipMemcpyAsync)  
+– Temporary register buffering to reduce global‐memory writes  
+– Right-sized grid configuration  
+– Removal of redundant host-side memcmp sanity checks",0,9,24.91
+18,10-12-2025_t16_09_53,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1175.0944420560745,83.57601851851851,14.03782844543457,NA,NA,NA,INVALID,NA,NA,NA,1085.05,98.04,11.14,VALID,2,0.2,0,1,-7.66,17.31,-20.64,"1. Precise grid/block calculation to avoid launching unnecessary blocks  
+2. Removal of host‐side memcmp/ assert sanity check  
+3. Elimination of redundant host‐device buffers (d_out, key_length)  
+4. Flattened key and offset arrays for contiguous memory layout  
+5. Exact‐size memory‐copy and allocation calls",0,6,16.18
+19,10-12-2025_t16_28_17,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1250.6792635514016,92.40111111111108,13.470858335494995,NA,NA,NA,INVALID,NA,NA,NA,1032.44,92.54,11.1,VALID,5,0.4,0,4,-17.45,0.15,-17.6,"Loop-fusion of the repeat count into one kernel launch  
+Use of a device-global repeat variable (hipMemcpyToSymbol)  
+Write final hash only once per thread (fewer global‐memory writes)  
+Eliminate redundant key_length array (use single prefix‐sum array)  
+Right-size grid to avoid idle threads  
+Reduce host-device synchronizations by a single launch",0,8,20.86
+20,10-12-2025_t16_51_09,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1156.747569852941,88.32050970873786,13.05187201499939,1893.1050227678572,130.84741150442477,14.409817934036255,VALID,63.66,48.15,10.4,1022.21,91.22,11.21,VALID,11,0.8,0,10,-11.63,3.28,-14.11,"– Unaligned 64-bit block loads via single memcpy  
+– Single kernel invocation with internal repeat loop  
+– `__constant__` memory for repeat count  
+– Correct gridDim calculation to avoid launching extra threads  
+– Consolidation of key‐length arrays into one prefix-sum array",4,11,33.97
+21,10-12-2025_t17_27_06,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1136.5966895604397,97.67527173913044,11.753714561462402,1084.6372425373136,125.28566176470588,8.673904180526733,VALID,-4.57,28.27,-26.2,1059.43,164.34,6.37,VALID,4,0.2,0,3,-6.79,68.25,-45.8,"Pinned (page‐locked) host memory via hipHostMalloc  
+Asynchronous transfers with hipMemcpyAsync and hipStream  
+Contiguous buffer + offsets array for keys  
+Tighter grid dimension to launch only needed threads  
+#pragma unroll on getblock64 loop  
+Use of __restrict__ on kernel pointers",1,7,21.39
+22,10-12-2025_t17_50_27,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1157.1393693069313,88.27387254901961,13.149229764938354,1039.721181818182,144.84464285714287,7.225711345672607,VALID,-10.15,64.09,-45.05,1025.02,157.26,6.53,VALID,9,0.4,0,8,-11.42,78.15,-50.34,"Single‐kernel launch with in‐kernel repeat  
+Register‐based hashing to avoid per‐iteration global writes  
+Packed prefix‐sum array for lengths to reduce arrays and improve coalescing  
+Pinned host memory (hipHostMalloc) + asynchronous hipMemcpyAsync  
+Overlap of host (CPU) and device (GPU) computation  
+Loop unrolling (`#pragma unroll`) in getblock64  
+Elimination of per‐key malloc/free by using one contiguous key buffer",1,11,32.33
+23,10-12-2025_t18_24_51,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1167.9527813775503,91.83123737373735,12.623301982879639,NA,NA,NA,INVALID,NA,NA,NA,1122.38,86.23,13.05,VALID,7,0.4,0,6,-3.9,-6.1,3.38,"• Exact block‐count grid launch (no oversubscription)  
+• Event‐based GPU timing (less CPU sync overhead)  
+• Right‐sized device memory allocation for key lengths  
+• Removal of host‐side chrono timing code  
+• Proper destruction of HIP events",0,10,68.81
+24,10-12-2025_t19_35_50,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1160.3025382978726,96.64047368421052,12.036407232284546,1877.6234642201841,133.66049999999998,14.021958589553833,VALID,61.82,38.31,16.5,1041.32,116.88,8.99,VALID,7,0.2,0,6,-10.25,20.94,-25.31,"– Merged the repeat loop into the device kernel to eliminate multiple host‐to‐device launches  
+– Eliminated redundant length array, computing per‐key lengths from a single prefix‐sum array on the GPU  
+– Allocated host buffers with `hipHostMalloc` (pinned memory) to accelerate H2D transfers  
+– Issued only a single kernel launch with `hipEvent` timing instead of repeated launches",0,10,26.95
+25,10-12-2025_t20_04_45,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1111.9469841666669,95.71173076923075,11.548275709152222,1226.373361184211,128.3612337662337,9.603284358978271,VALID,10.29,34.11,-16.84,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,28.03
+26,10-12-2025_t20_34_34,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1172.44512,103.34769230769233,11.32377552986145,71280.26002194296,113.44844435580374,628.3053495883942,VALID,5979.62,9.77,5448.55,1039.77,100.75,10.32,VALID,9,0.4,0,8,-11.32,-2.51,-8.86,"Offloaded the repeat loop to inside the GPU kernel  
+Pinned host allocations via hipHostMalloc  
+Asynchronous H2D/D2H copies with hipMemcpyAsync and a HIP stream  
+Event‐based timing (hipEvent) instead of blocking syncs  
+Corrected gridDim to avoid overprovisioning threads  
+Accumulated results in registers and did a single global store",3,8,34.91
+27,10-12-2025_t21_11_32,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1138.5555429936303,55.84153481012657,20.425813674926758,1812.1033125000001,167.2067647058824,10.87032151222229,VALID,59.16,199.43,-46.78,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.63
+28,10-12-2025_t21_31_16,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1109.057674468085,90.09715789473682,12.338634252548218,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,25.76
+29,10-12-2025_t21_58_53,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1155.977873333333,101.53417582417579,11.361429214477539,NA,NA,NA,INVALID,NA,NA,NA,1150.77,101.27,11.38,VALID,3,0.2,0,2,-0.45,-0.26,0.16,"- Fixed gridDim to launch the minimal number of blocks needed (no over-allocation)
+- Allocated exactly `numKeys` entries for the per-key length array instead of `numKeys+1`",0,6,15.46
+30,10-12-2025_t22_16_13,exp0925_gpto4mini_murmurhash3_ee_AMD,AMD,murmurhash3-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_murmurhash3_ee_AMD,245,gpto4mini,gpto4mini,gpt41,1170.4810744565216,101.3031720430107,11.548089027404785,1149.4389626712327,124.46827702702703,9.252815485,VALID,-1.8,22.87,-19.88,1149.44,124.47,9.25,basellm_stage1_VALID,1,0.2,0,0,-1.8,22.87,-19.9,"FORCE_INLINE annotations for hotspot functions  
+#pragma unroll of fixed‐size loops  
+__launch_bounds__ to tune register usage/occupancy  
+Flattened offsets array to avoid extra loads and simplify length calculation  
+Bulk, coalesced memory transfers instead of per‐key allocations/copies",3,6,17.82

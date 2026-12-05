@@ -1,0 +1,3 @@
+gpu,energy_delta_pct,power_delta_pct,runtime_delta_pct,pass_rate_pct,best_trial_ee_iterations,avg_pipeline_time_min
+MI100,-36.2,-6.5,-29.6,78.5,5.8,38.3
+A100,-33.9,-7.9,-26.2,84.4,5.4,22.0

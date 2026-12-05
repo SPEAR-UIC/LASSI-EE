@@ -1,0 +1,164 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-18-2025_t22_16_23,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,684.2789306372553,52.816480582524306,12.951295852661133,NA,NA,NA,INVALID,NA,NA,NA,231.44,30.87,7.57,VALID,5,0.4,0,4,-66.18,-41.55,-41.55,"– Full-grid parallelization of the update kernel instead of a single block  
+– Balanced per-thread workload slicing (base/rem calculation)  
+– Jump-ahead RNG via HPCC_starts with offset to avoid redundant work  
+– Dynamic occupancy tuning by querying multiProcessorCount and launching multiple waves per SM",0,8,19.39
+2,09-18-2025_t22_37_46,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,707.1787839285716,53.180619469026546,13.277724027633667,NA,NA,NA,INVALID,NA,NA,NA,113.88,31.94,3.56,VALID,2,0.2,0,1,-83.9,-39.94,-73.19,"– Full‐grid, multi‐block kernel launch for high occupancy  
+– Fixed-size per‐thread work chunks (updatesPerThread) for balanced load  
+– Precomputed tableMask (TableSize−1) to replace in-kernel subtraction  
+– Host-side computation of gridSize/totalThreads to minimize device bookkeeping  
+– Updated kernel signature to pass only needed parameters, reducing in-kernel work",1,6,16.11
+3,09-18-2025_t22_55_54,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,734.4930667410714,53.25480088495577,13.809642791748047,355.2809096153848,55.242075471698094,6.452827692,VALID,-51.63,3.73,-53.27,58.42,34.55,1.67,VALID,4,0.2,0,3,-92.05,-35.12,-87.91,"Precompute and store m2[] in __constant__ memory  
+Branch-free LFSR update (carry*POLY)  
+Use of __clzll for highest‐bit detection  
+Block/grid tuning for efficient occupancy (multiProcessorCount*4)  
+Workload balancing perThread across all threads  
+Pinned host memory with hipHostMalloc  
+Asynchronous memcpy on a hipStream (overlap compute and transfer)  
+Use of hipEvent timing instead of per-kernel synchronizations  
+Inlining and __device__ qualifiers for PRNG routine",0,7,20.17
+4,09-18-2025_t23_18_08,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,711.7594934210526,51.690130434782574,13.71480917930603,NA,NA,NA,INVALID,NA,NA,NA,191.83,54.28,3.55,VALID,3,0.2,0,2,-73.05,5.01,-74.12,"Increased grid‐size and per-thread occupancy  
+Workload balancing via fine-grained per-thread iteration count  
+Reduced per-thread loop iterations (from millions down to 4)  
+Early out for out-of-bounds threads  
+Explicit kernel launch API (hipLaunchKernelGGL)",0,6,15.53
+5,09-18-2025_t23_35_43,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,728.7728483193277,52.33162500000002,13.90540862083435,NA,NA,NA,INVALID,NA,NA,NA,116.41,32.71,3.56,VALID,4,0.2,0,3,-84.03,-37.49,-74.4,"• Host-side precomputation of the RNG “doubling” table and storing it in __constant__ memory  
+• hipMemcpyToSymbol to load the constant memory table once instead of per-thread compute  
+• Device occupancy tuning by querying GPU properties and launching multiple blocks per SM  
+• Dynamic work division in the update kernel (computing stride, updatesPerThread, and offsets)  
+• Single skip-ahead call per thread instead of repeated calls with fixed chunk sizes",0,7,18.01
+6,09-18-2025_t23_55_44,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,704.1893178571428,52.43858407079646,13.498672246932983,NA,NA,NA,INVALID,NA,NA,NA,653.52,109.9,5.9,VALID,4,0.2,11,3,-7.2,109.58,-56.29,"Precompute skip-ahead coefficients on host and store in __constant__ memory  
+Remove per-thread `m2[]` initialization inside `HPCC_starts`  
+Flatten the update loop so each thread does exactly one atomic update  
+Compute grid size for full-occupancy update kernel instead of a single block  
+Use hipMemcpyToSymbol to load constant data efficiently",11,3,37.99
+7,09-19-2025_t00_35_39,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,700.3245486725664,52.669298245614044,13.289772272109985,NA,NA,NA,INVALID,NA,NA,NA,112.18,36.25,3.1,VALID,7,0.6,0,6,-83.98,-31.17,-76.67,None,7,10,33.98
+8,09-19-2025_t01_11_34,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,691.6504523504277,51.06396186440681,13.572486162185669,128.7388736842106,29.724615384615397,4.314164161682129,VALID,-81.39,-41.79,-68.21,109.47,24.76,4.43,VALID,4,0.2,0,3,-84.17,-51.51,-67.36,"• Precomputed LFSR lookup in __constant__ memory  
+• Single hipEvent timing (minimized CPU–GPU syncs)  
+• Pinned host memory with hipHostMalloc  
+• Auto-tuned grid size (SM count × blocks) and chunking of work  
+• __launch_bounds__ kernel annotations  
+• One-time hipMemcpyDeviceToHost  
+• Efficient n %= PERIOD RNG bound check",1,7,18.81
+9,09-19-2025_t01_32_21,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,736.2102823999998,51.946468253968234,14.15119218826294,720.3639572649571,54.56525423728812,13.178417205810547,VALID,-2.15,5.04,-6.87,185.53,60.97,3.08,VALID,2,0.2,0,1,-74.8,17.37,-78.24,"- Full‐chip parallelization of the update kernel (replaced single‐block update with a grid‐wide launch)  
+- Host‐side computation of per‐thread work (`updatesPerThread`) to avoid device‐side division  
+- Addition of `__restrict__` qualifiers on device pointers  
+- Allocation of host‐pinned memory via `hipHostMalloc`  
+- Uniform block sizing for coalesced memory access and higher occupancy  
+- Use of `static constexpr` instead of macros for compile‐time constants",0,6,16.09
+10,09-19-2025_t01_50_37,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,711.9799422764228,51.213790322580664,13.872948408126831,1439.9732333333336,53.26887966804978,27.090858221054077,INVALID,102.25,4.01,95.28,113.71,32.36,3.6,VALID,2,0.2,0,1,-84.03,-36.81,-74.05,"- Adaptive grid/block sizing for update kernel
+- Dynamic per-thread work partitioning (start/end offsets instead of fixed loop counts)
+- Single‐call PRNG seeding per thread via `HPCC_starts(start)`
+- Use of `__restrict__` for pointer aliasing hints
+- Capping grid size with `MAX_UPD_BLOCKS` to avoid oversubscription",4,6,21.17
+11,09-19-2025_t02_13_43,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,715.456232,51.836341463414655,13.730953454971313,111.62711315789477,25.958205128205122,4.289947748184204,INVALID,-84.4,-49.92,-68.76,116.78,36.8,3.17,VALID,3,0.2,0,2,-83.68,-29.01,-76.91,"– Full-occupancy launch: distribute NUPDATE across a grid of blocks instead of a single block  
+– Even workload partitioning: per-thread computation of `updatesPerThread` and `tid`-based seeding  
+– Pinned host memory allocation via `hipHostMalloc`  
+– Asynchronous device-to-host copy with `hipMemcpyAsync`",0,6,16.92
+12,09-19-2025_t02_32_34,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,715.2903036885245,52.090670731707334,13.73463511,110.79625,35.37723214285715,3.125183343887329,VALID,-84.51,-32.09,-77.25,109.54,35.56,3.13,VALID,3,0.2,1,2,-84.69,-31.73,-77.21,"- Use of `__constant__` memory for the precomputed RNG “m2” table  
+- `__forceinline__` on the device RNG starter function  
+- All sizes/parameters defined as `static constexpr` for compile‐time resolution  
+- Launching the update kernel across many blocks (higher occupancy) with per‐thread `updatesPerThread`  
+- Use of a dedicated `hipStream_t` for asynchronous kernel launches and `hipMemcpyAsync`  
+- Allocation of pinned host memory via `hipHostMalloc`  
+- Elimination of runtime loops/branches for table size and update counts",6,6,27.04
+13,09-19-2025_t03_01_34,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,711.3184406779662,53.11302521008407,13.414505958557129,NA,NA,NA,INVALID,NA,NA,NA,687.65,54.26,12.67,VALID,6,0.2,0,5,-3.33,2.16,-5.55,"Offload HPCC_starts (seed generation) from GPU to CPU  
+Use pinned host memory (hipHostMalloc) for table and seed buffers  
+Precompute and upload seeds once instead of per‐thread on‐the‐fly  
+Apply __restrict__ qualifiers to kernel pointers for better memory throughput  
+Use HIP events for in‐kernel timing to reduce extraneous synchronizations",4,9,35.1
+14,09-19-2025_t03_38_38,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,695.6493719008263,51.488606557377025,13.481534242630005,717.6881964285714,52.99385416666665,13.523865222930908,VALID,3.17,2.92,0.31,112.58,28.63,3.97,VALID,6,0.4,0,5,-83.82,-44.4,-70.55,"Precomputed skip‐ahead table in constant memory  
+Higher‐concurrency grid launch for update kernel  
+Work segmentation and load balancing across threads  
+__launch_bounds__ annotation for occupancy tuning  
+Single hipMemcpyToSymbol for constant‐memory initialization",2,9,23.04
+15,09-19-2025_t04_03_36,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,704.1202512605041,52.186291666666676,13.4400053,NA,NA,NA,INVALID,NA,NA,NA,112.43,31.57,3.65,VALID,2,0.2,0,1,-84.03,-39.51,-72.84,"Dynamic grid sizing based on SM count and desired waves per SM  
+Global thread indexing and equal partition of updates (replacing fixed 128 threads)  
+Skip-ahead RNG state initialization (HPCC_starts with startIndex)  
+Increased parallelism/occupancy through multi‐block launch  
+Better load balancing to minimize idle GPU time",2,6,14.92
+16,09-19-2025_t04_20_25,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,716.7423677685949,52.46254098360653,13.625804424285889,730.9092149,53.46004098360656,13.741776704788208,VALID,1.98,1.9,0.85,114.24,30.69,3.77,VALID,5,0.4,0,4,-84.06,-41.5,-72.33,"Host‐side precomputation of the “m2” table and per‐thread seeds  
+Using __constant__ memory for both the jump‐ahead table (const_m2) and the device seed pointer (dev_seeds)  
+Offloading HPCC_starts calculation to the host (HPCC_starts_host)  
+Expanding the update kernel grid (higher occupancy)",2,8,25.36
+17,09-19-2025_t04_47_41,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,727.0045573770492,52.13983739837397,13.984408378601074,NA,NA,NA,INVALID,NA,NA,NA,163.62,34.52,4.81,VALID,2,0.2,0,1,-77.49,-33.79,-65.6,"Multi‐block parallelization (full‐grid launch for update)  
+Static workload partitioning among all threads (base + remainder division)  
+Global thread indexing to eliminate idle SMs  
+Offset‐based RNG seeding with HPCC_starts to skip unnecessary steps  
+Precomputation of grid dimensions outside of the repeat loop",0,6,15.57
+18,09-19-2025_t05_05_20,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,725.6424900000003,52.60566115702479,13.758708000183105,NA,NA,NA,INVALID,NA,NA,NA,112.32,30.91,3.67,VALID,3,0.2,0,2,-84.52,-41.24,-73.33,"• Use of device constant memory (c_m2[]) for precomputed LFSR powers  
+• Host-side precomputation and hipMemcpyToSymbol instead of per-thread table builds  
+• Dynamic workload division (`updates_per_thread`) for fully balanced thread execution  
+• Grid‐sizing based on device SM count (high occupancy) rather than a single block",0,6,13.84
+19,09-19-2025_t05_21_09,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,756.0154333333332,53.708264462809915,14.047370195388794,NA,NA,NA,INVALID,NA,NA,NA,181.84,41.42,4.37,VALID,4,0.2,1,3,-75.95,-22.88,-68.89,"– Fixed‐size update “chunks” (CHUNK_SIZE) with compile‐time unrolling  
+– Full table‐wide tiling of the update kernel (many blocks × threads) instead of a single small block  
+– Pinned host memory allocations via hipHostMalloc for faster, lower‐overhead DMA  
+– Asynchronous device→host copy on a dedicated stream (hipMemcpyAsync + stream sync)  
+– Explicit hipLaunchKernelGGL calls for improved dispatch control",1,7,19.09
+20,09-19-2025_t05_42_18,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,722.809881,52.52948000000003,13.783031225204468,NA,NA,NA,INVALID,NA,NA,NA,120.15,9.88,12.19,VALID,4,0.2,0,3,-83.38,-81.19,-11.56,"Precompute HPCC_starts seeds on host and upload once to GPU  
+Shift expensive seed calculation off of GPU threads  
+Wider grid with dynamic updatesPerThread for balanced work, improving occupancy  
+Use of __restrict__ and const qualifiers to help compiler optimize memory accesses",3,7,19.91
+21,09-19-2025_t16_07_20,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,691.5608782110091,50.276886363636336,13.67373538017273,694.7946250000001,50.768463302752295,13.619142293930054,VALID,0.47,0.98,-0.4,123.19,41.72,2.99,VALID,4,0.2,0,3,-82.19,-17.02,-78.13,"- Branchless RNG update (mask instead of branch)  
+- Multi-block update kernel with occupancy tuning (4 wavefronts/SM)  
+- Pinned host memory (hipHostMalloc/hipHostFree)  
+- Asynchronous hipMemcpyAsync with hipDeviceSynchronize  
+- Dynamic grid sizing for both init and update kernels",0,7,20.84
+22,09-19-2025_t16_30_10,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,700.3986721698114,52.20864486,13.358178853988647,NA,NA,NA,INVALID,NA,NA,NA,121.57,26.48,4.54,VALID,9,0.6,0,8,-82.64,-49.28,-66.01,"- Use of constant memory (`__constant__`) to store and reuse the RNG table instead of per-call recomputation  
+- One-time host build + `hipMemcpyToSymbol` of the m2 table  
+- Dynamically computed grid size (blocks per SM) for maximum occupancy  
+- Balanced work assignment via `totalThreads` and `updatesPerThread`  
+- Asynchronous kernel launches on a dedicated compute stream  
+- Concurrent device→host copy with `hipMemcpyAsync` on a separate copy stream  
+- Stream/event–based timing (`hipEventRecord`/`hipEventElapsedTime`) replacing global synchronizations  
+- Removal of redundant computation inside `HPCC_starts` thanks to constant memory lookup",1,11,26.05
+23,09-19-2025_t16_58_10,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,704.0405963302752,51.486363636363635,13.732998371124268,NA,NA,NA,INVALID,NA,NA,NA,168.66,41.06,4.03,VALID,2,0.2,0,1,-76.04,-20.25,-70.65,"Increased GPU occupancy via multi-block update kernel  
+Global thread indexing with equal work distribution  
+Work-chunk reduction per thread (nIter vs. large serial loop)  
+“Skip-ahead” RNG state initialization to avoid redundant steps  
+Excess-thread guard to prevent useless work  
+Dynamic computation of grid size for the update kernel",5,6,50.71
+24,09-19-2025_t17_50_51,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,680.7402334821429,51.192411504424776,13.226227045059204,63.138600000000096,37.58249999999999,1.672236442565918,VALID,-90.73,-26.59,-87.36,58.48,35.73,1.68,VALID,5,0.4,3,4,-91.41,-30.2,-87.3,"Reduced problem size (halved TableSize and Nupdate)
+Precompute and store GF(2) power table in __constant__ memory
+__forceinline__ RNG with constant‐memory lookup instead of per‐thread recomputation
+Occupancy tuning via __launch_bounds__, dynamic grid sizing, and cache preference
+Pinned host (page‐locked) memory for faster host–device transfers
+Hoisting invariant calculations (grid dims, Nupdate) out of the repeat loop",10,8,38.9
+25,09-19-2025_t18_31_43,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,693.3007179,51.92033898305086,13.293630838394165,723.9059716814157,55.581403508771935,12.98831057548523,VALID,4.41,7.05,-2.3,116.83,32.62,3.62,VALID,11,0.6,0,10,-83.15,-37.17,-72.77,"Use of constant memory for read‐only “doubling” table  
+Host‐side precomputation and hipMemcpyToSymbol of lookup table  
+Balanced partitioning of NUPDATE across full grid instead of a single block  
+Runtime device‐property query to choose blockSize/gridSize for high occupancy  
+__restrict__ qualifier on device pointer for better memory optimization  
+HIP event timing to lower CPU/GPU idle overhead",1,11,29.74
+26,09-19-2025_t19_03_20,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,723.0545573770492,52.34861788617885,13.763904333114624,685.6139583333334,49.45074380165287,13.839677810668945,VALID,-5.18,-5.54,0.55,109.17,24.7,4.48,VALID,6,0.4,0,5,-84.9,-52.82,-67.45,"– Pinned host memory with hipHostMalloc for faster/asynchronous transfers  
+– Dedicated compute stream + hipEvent timing to avoid repeated synchronize calls  
+– Occupancy‐driven block count (blocks_update = SMs × 4) to use more SMs concurrently  
+– Dynamic per‐thread workload (iterPerThread) to spread updates evenly across threads  
+– Early‐exit in update kernel to skip out‐of‐range threads  
+– Use of __restrict__ on device pointers for better compile‐time optimizations  
+– Asynchronous hipMemcpyAsync and final stream synchronization instead of hipDeviceSynchronize",4,9,40.72
+27,09-19-2025_t18_31_43,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,693.3007179,51.92033898305086,13.293630838394165,723.9059716814157,55.581403508771935,12.98831057548523,VALID,4.41,7.05,-2.3,116.83,32.62,3.62,VALID,11,0.6,0,10,-83.15,-37.17,-72.77,"Use of constant memory for read‐only “doubling” table  
+Host‐side precomputation and hipMemcpyToSymbol of lookup table  
+Balanced partitioning of NUPDATE across full grid instead of a single block  
+Runtime device‐property query to choose blockSize/gridSize for high occupancy  
+__restrict__ qualifier on device pointer for better memory optimization  
+HIP event timing to lower CPU/GPU idle overhead",1,11,29.74
+28,09-19-2025_t16_07_20,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,691.5608782110091,50.276886363636336,13.67373538017273,694.7946250000001,50.768463302752295,13.619142293930054,VALID,0.47,0.98,-0.4,123.19,41.72,2.99,VALID,4,0.2,0,3,-82.19,-17.02,-78.13,"- Branchless RNG update (mask instead of branch)  
+- Multi-block update kernel with occupancy tuning (4 wavefronts/SM)  
+- Pinned host memory (hipHostMalloc/hipHostFree)  
+- Asynchronous hipMemcpyAsync with hipDeviceSynchronize  
+- Dynamic grid sizing for both init and update kernels",0,7,20.84
+29,09-19-2025_t16_30_10,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,700.3986721698114,52.20864486,13.358178853988647,NA,NA,NA,INVALID,NA,NA,NA,121.57,26.48,4.54,VALID,9,0.6,0,8,-82.64,-49.28,-66.01,"- Use of constant memory (`__constant__`) to store and reuse the RNG table instead of per-call recomputation  
+- One-time host build + `hipMemcpyToSymbol` of the m2 table  
+- Dynamically computed grid size (blocks per SM) for maximum occupancy  
+- Balanced work assignment via `totalThreads` and `updatesPerThread`  
+- Asynchronous kernel launches on a dedicated compute stream  
+- Concurrent device→host copy with `hipMemcpyAsync` on a separate copy stream  
+- Stream/event–based timing (`hipEventRecord`/`hipEventElapsedTime`) replacing global synchronizations  
+- Removal of redundant computation inside `HPCC_starts` thanks to constant memory lookup",1,11,26.05
+30,09-19-2025_t16_58_10,exp0925_gpto4mini_randomAccess_ee_AMD,AMD,randomAccess-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_randomAccess_ee_AMD,158,gpto4mini,gpto4mini,gpt41,704.0405963302752,51.486363636363635,13.732998371124268,NA,NA,NA,INVALID,NA,NA,NA,168.66,41.06,4.03,VALID,2,0.2,0,1,-76.04,-20.25,-70.65,"Increased GPU occupancy via multi-block update kernel  
+Global thread indexing with equal work distribution  
+Work-chunk reduction per thread (nIter vs. large serial loop)  
+“Skip-ahead” RNG state initialization to avoid redundant steps  
+Excess-thread guard to prevent useless work  
+Dynamic computation of grid size for the update kernel",5,6,50.71

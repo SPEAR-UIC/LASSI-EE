@@ -1,0 +1,166 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-17-2025_t21_54_57,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2975.6337855828224,135.85161585365853,21.91068744659424,NA,NA,NA,INVALID,NA,NA,NA,1169.26,196.44,6,VALID,10,0.2,0,9,-60.71,44.6,-72.62,"– Batching kernel launches with hipEvent timing to minimize host–device sync  
+– Eliminating per-iteration hipMemset by having kernels overwrite outputs  
+– Replacing atomicAdd with CUB block‐level reduction  
+– Using __launch_bounds__ for occupancy tuning  
+– Precomputing base pointers to reduce inner‐loop overhead  
+– Allocating pinned host memory to speed up and streamline transfers",2,9,25.5
+2,10-17-2025_t22_22_49,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2924.1448096625763,133.3783689,21.879775524139404,NA,NA,NA,INVALID,NA,NA,NA,1205.98,197.8,6.07,VALID,6,0.2,0,5,-58.76,48.3,-72.26,"Block-level reduction in k1 via warp shuffles and a single atomic  
+Local register accumulation before shared writes in k2  
+Use of warp-shuffle intrinsics (`__shfl_down`) and loop unrolling  
+Pinned (page-locked) host allocations with `hipHostMalloc`  
+Asynchronous transfers and memset on a dedicated HIP stream  
+Timing with HIP events instead of host-side device synchronizations  
+Conditional OpenMP inclusion for portable parallel loops",3,9,39.77
+3,10-17-2025_t23_05_00,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2917.94625,133.50931677018633,21.85943341255188,NA,NA,NA,INVALID,NA,NA,NA,2915.57,133.86,21.78,VALID,5,0.4,0,4,-0.08,0.26,-0.36,"– Asynchronous memory initialization via hipMemsetAsync  
+– GPU timing via hipEventRecord / hipEventElapsedTime instead of CPU gettimeofday + device-wide sync  
+– Reduced use of hipDeviceSynchronize() by relying on stream/event synchronization  
+– Preallocation and reuse of HIP events for timing",2,8,21.55
+4,10-17-2025_t23_28_56,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2912.119034090909,133.08396084337346,21.837316274642944,NA,NA,NA,INVALID,NA,NA,NA,724.11,163.07,4.51,VALID,9,0.2,0,8,-75.13,22.53,-79.35,"Halve GPU work by computing only the upper triangle and mirror on CPU  
+Consolidate per‐thread atomics into a single atomicAdd in k1  
+Use pinned (hipHostMalloc) host memory for faster transfers  
+Switch to hipMemcpyAsync/hipMemsetAsync on a single stream to overlap and avoid idle waits  
+Perform coarse‐grained timing with hipEvent instead of per‐kernel synchronizations  
+Eliminate unnecessary hipDeviceSynchronize calls to reduce GPU idle time",5,8,26.47
+5,10-17-2025_t23_57_44,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2905.366942011835,132.61141176470588,21.87576127052307,NA,NA,NA,INVALID,NA,NA,NA,1161.21,199.33,5.9,VALID,10,0.4,3,9,-60.03,50.31,-73.03,"Symmetry exploitation (upper-triangle only + mirror kernel)  
+Warp-shuffle (__shfl_down) reduction instead of atomics  
+hipCUB BlockReduce usage to remove manual shared-memory reductions  
+Block size aligned to wavefront (THREADS=64) with __launch_bounds__  
+Batched kernel execution with hipEvent timing (no per-iteration hipMemset/​sync)  
+Precomputed row pointers for fewer address computations  
+Single-write CPU accumulation to reduce memory traffic",8,11,47.34
+6,10-18-2025_t00_47_38,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2899.188289937106,133.25940624999993,21.875108003616333,NA,NA,NA,INVALID,NA,NA,NA,1334.02,185.13,7.26,VALID,12,0.4,0,11,-53.99,38.92,-66.81,"- Thread‐local accumulation in k1 to minimize atomic operations  
+- Pinned host memory (hipHostMalloc) for faster H2D/D2H transfers  
+- Asynchronous memset (hipMemsetAsync) and use of a dedicated stream  
+- Replaced global synchronization with stream synchronization  
+- Combined data initialization into a single pass",3,11,32.24
+7,10-18-2025_t01_22_17,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2897.2650271604934,131.72417177914107,21.89831018447876,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.65
+8,10-18-2025_t01_41_10,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2920.3490250000004,133.5577639751553,21.874665021896362,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,5,6,16.59
+9,10-18-2025_t01_59_59,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2920.1035500000003,133.6695652173913,21.91382408,NA,NA,NA,INVALID,NA,NA,NA,703.91,142.57,4.95,VALID,11,0.8,0,10,-75.89,6.66,-77.41,"– Reduced thread‐block size to match AMD wavefront (64 threads)  
+– Warp‐shuffle (lane‐level) reduction instead of atomics  
+– Exploitation of matrix symmetry to compute only half the pairs and mirror results  
+– Use of __launch_bounds__ to improve register/occupancy trade-off  
+– Asynchronous streams, hipEvent timing, hipMemcpyAsync/hipMemsetAsync to cut CPU–GPU synchronization overhead  
+– Elimination of frequent atomicAdd/global writes in favor of single‐thread writes per block",4,11,29.91
+10,10-18-2025_t02_32_20,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2913.4340943037973,132.92518867924522,21.90559745,NA,NA,NA,INVALID,NA,NA,NA,2286.93,126.89,18.08,VALID,7,0.4,0,6,-21.5,-4.54,-17.46,"- Symmetry exploitation via upper‐triangle mapping and dual writes  
+- Reduced grid size (INSTANCES² → INSTANCES·(INSTANCES+1)/2 blocks)  
+- Host pinned (page‐locked) memory with hipHostMalloc  
+- Asynchronous memset and batched kernel launches in a single stream  
+- GPU event‐based timing (hipEventRecord/ElapsedTime)",1,6,20.65
+11,10-18-2025_t02_55_28,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2919.614542814371,133.25233630952383,21.92871356010437,NA,NA,NA,INVALID,NA,NA,NA,878.9,166.18,5.22,VALID,11,0.6,0,10,-69.9,24.71,-76.2,"• Symmetry exploitation: compute only half of the matrix (gy ≤ gx), mirror results  
+• Shared-memory block reduction replacing many atomicAdd() calls  
+• Single final global write per block instead of multiple atomics  
+• Pinned (page-locked) host memory (hipHostMalloc) for faster, async data transfers  
+• Asynchronous memset and memcpy (hipMemsetAsync, streams) to overlap work  
+• Stream‐based kernel launches with hipEvent timing to cut sync overhead  
+• In-kernel pointer precomputation (rowA, rowB) for reduced address arithmetic",5,11,100.78
+12,10-18-2025_t04_38_45,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2934.687507692308,134.07282352941178,21.911933183670044,NA,NA,NA,INVALID,NA,NA,NA,1246.13,182.69,6.82,VALID,10,0.8,1,9,-57.54,36.26,-68.88,"__restrict__ pointer qualifiers  
+Warp‐level reduction via __shfl_down  
+#pragma unroll on reduction  
+hipCUB BlockReduce in k2  
+Pinned host memory (hipHostMalloc)  
+size_t casts for address computation",7,11,29.8
+13,10-18-2025_t05_10_55,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2928.7775286144574,133.48188622754492,21.879183530807495,1217.7580163265307,185.59920000000005,6.489699840545654,VALID,-58.42,39.04,-70.34,1178.2,195.69,5.98,VALID,5,0.2,0,4,-59.77,46.6,-72.67,"Single fused kernel with CUB block reduction  
+__launch_bounds__ annotation and __restrict__ qualifiers  
+Pinned host memory (hipHostMalloc) and one-time H2D copy  
+Asynchronous streams and event-based timing (fewer synchronizations)  
+hipMemcpyAsync for overlapping D2H transfers  
+Division-free XorShift32 PRNG and contiguous data initialization  
+Elimination of per-iteration hipMemset",2,8,38.17
+14,10-18-2025_t05_51_30,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2915.632074698796,133.49485029940124,21.887778759002686,NA,NA,NA,INVALID,NA,NA,NA,1316.96,178.41,7.48,VALID,4,0.2,0,3,-54.83,33.65,-65.83,"Per‐thread local accumulation + single atomicAdd  
+Guarded atomicAdd (skip zero updates)  
+Precomputed base index to avoid recomputation  
+Event‐based timing (hipEventRecord/hipEventElapsedTime) instead of host sync and gettimeofday  
+Reduced host–device synchronizations",0,7,18.58
+15,10-18-2025_t06_12_29,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2925.4730550898203,132.72750000000002,21.938396215438843,798.3006578947372,155.56628205128203,5.1286537647247314,INVALID,-72.71,17.21,-76.62,668.63,190.49,3.52,VALID,12,0.8,0,11,-77.14,43.52,-83.96,"– Upper-triangle (unique‐pairs) workload reduction with symmetric writeback  
+– Manual shared-memory reduction in k1 to replace atomicAdd  
+– __restrict__ qualifiers on kernel pointers  
+– Pinned host memory (hipHostMalloc) for faster H2D/D2H transfers  
+– Precomputed base offsets (base_i/base_j) outside inner loops  
+– static inline unpack_pair device function + constexpr UNIQUE_PAIRS",7,11,40.93
+16,10-18-2025_t06_55_58,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2928.475775147929,132.9337647058824,21.953360319137573,NA,NA,NA,INVALID,NA,NA,NA,660.05,170.64,3.96,VALID,10,0.4,0,9,-77.46,28.36,-81.96,"– Half-grid computation by skipping `gy<gx` and writing both symmetric entries  
+– Block‐level reduction via hipCUB instead of fine-grained `atomicAdd`  
+– Local register accumulation on CPU and GPU to minimize global memory writes  
+– OpenMP `simd` reduction and `proc_bind(spread)` to vectorize and stabilize CPU threads  
+– Asynchronous kernel/memset/memcpy batching in a single HIP stream with event timing",2,11,29.62
+17,10-18-2025_t07_28_02,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2922.747279268293,133.44206060606058,21.933339834213257,NA,NA,NA,INVALID,NA,NA,NA,653.57,169.42,3.94,VALID,10,0.2,1,9,-77.64,26.96,-82.04,"– Exploiting matrix symmetry to halve kernel launches  
+– Removal of atomics in favor of block‐wide reductions via hipCUB  
+– Using __restrict__ and const qualifiers to aid compiler optimizations  
+– Employing __ldg() to utilize the read‐only data cache  
+– Allocating pinned host memory with hipHostMalloc  
+– Asynchronous memsets, memcpy and kernel launches on a dedicated stream  
+– Timing with hipEvents outside the iteration loop to reduce CPU overhead  
+– Consolidated batched zeroing with hipMemsetAsync",1,11,31.46
+18,10-18-2025_t08_01_56,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2912.7719130434775,132.9716049382716,21.936596393585205,NA,NA,NA,INVALID,NA,NA,NA,1216.54,179.28,6.76,VALID,12,0.6,0,11,-58.23,34.83,-69.18,"- Vectorized CPU inner loop with `#pragma omp simd` and single‐store accumulator  
+- Warp-level reduction via `__shfl_down` to cut down atomic operations  
+- Asynchronous `hipMemsetAsync`, streams, and HIP events to overlap work and avoid global synchronizations  
+- Polling with `std::this_thread::yield()` instead of busy `hipDeviceSynchronize()`  
+- Use of pinned host memory (`hipHostMalloc`) for faster transfers  
+- One-time host→device copy of input data before iterations",3,11,62.14
+19,10-18-2025_t09_06_28,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2939.7785595238097,134.42426035502962,21.869795322418213,NA,NA,NA,INVALID,NA,NA,NA,2871.89,131.73,21.85,VALID,4,0.2,0,3,-2.31,-2,-0.09,"- Branchless comparisons in kernels (`count += (j != k)`) to eliminate divergent branches  
+- HIP event–based timing (`hipEventRecord`/`hipEventElapsedTime`) replacing host–device sync and gettimeofday  
+- Removal of explicit `hipDeviceSynchronize` between memset and kernel launch, enabling asynchronous execution  
+- Single‐call RNG per element to reduce random number generator overhead",1,7,116.79
+20,10-18-2025_t11_05_44,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2925.2148333333334,133.3901775147929,21.975115299224854,NA,NA,NA,INVALID,NA,NA,NA,2350.78,120.12,19.55,VALID,6,0.2,0,5,-19.64,-9.95,-11.04,"1. Skipping lower‐triangle blocks plus symmetric writes  
+2. Branchless byte‐wise comparisons  
+3. Intra‐block reduction to eliminate most atomicOps  
+4. Pinned host memory (hipHostMalloc)  
+5. Asynchronous memsets and event‐based GPU timing",1,5,17.6
+21,10-18-2025_t11_25_44,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2921.6878734939755,133.21985029940117,21.886464834213257,NA,NA,NA,INVALID,NA,NA,NA,2291.66,119.2,19.29,VALID,2,0.2,0,1,-21.56,-10.52,-11.86,"• Exploit distance‐matrix symmetry: skip lower‐triangle blocks via `if (gx>gy) return;`  
+• Compute and write both (i,j) and (j,i) in one pass, halving global writes  
+• Early‐exit branches eliminate half the kernel’s workload  
+• Replace bzero with faster memset on the host",4,6,17.72
+22,10-18-2025_t11_45_52,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2919.217728395062,133.63926380368096,21.898082733154297,NA,NA,NA,INVALID,NA,NA,NA,2258.96,244.52,9.28,VALID,5,0.4,0,4,-22.62,82.97,-57.62,"Pinned host memory allocation (hipHostMalloc) for input/output transfers  
+Block‐level shared‐memory reduction replacing per‐element atomicAdd  
+Elimination of redundant hipDeviceSynchronize calls before kernel launches  
+Precomputed global output index (idx) to cut down per‐thread arithmetic  
+Use of memset instead of bzero for faster CPU buffer initialization",2,8,21.61
+23,10-18-2025_t12_09_57,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2922.6182240506328,133.34421383647793,21.917694091796875,NA,NA,NA,INVALID,NA,NA,NA,1197.59,193.87,6.1,VALID,6,0.2,0,5,-59.02,45.39,-72.17,"Pinned (page‐locked) host memory (hipHostMalloc)  
+Asynchronous device clears (hipMemsetAsync) with batched hipEvent timing  
+Replaced atomicAdd in k1 with a per-thread register sum plus hipCUB BlockReduce  
+Working on a single char buffer throughout (halving data size)  
+Use of hipEvent timing instead of gettimeofday + hipDeviceSynchronize",2,9,29.56
+24,10-18-2025_t12_42_01,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2940.992175,133.88571428571427,21.893346309661865,NA,NA,NA,INVALID,NA,NA,NA,707.37,157.83,4.53,VALID,7,0.2,2,6,-75.95,17.88,-79.31,"- Half‐matrix computation with early‐exit (gx>gy) + host‐side mirror  
+- Warp‐shuffle ( __shfl_down ) block‐reduction + single atomicAdd  
+- Branchless `(j.x!=k.x)+(…)` count accumulation  
+- __restrict__ qualifiers on kernel pointers  
+- Pinned host memory via hipMallocHost/hipFreeHost  
+- Asynchronous hipMemsetAsync + hipStream/hipEvent timing  
+- Wavefront‐aligned reductions using WF_SIZE",11,9,28.91
+25,10-18-2025_t13_13_20,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2925.880712658228,134.35669811320753,21.900007486343384,NA,NA,NA,INVALID,NA,NA,NA,1240.07,184.13,6.71,VALID,10,0.6,0,9,-57.62,37.05,-69.36,"Warp‐level reduction (shuffle) to cut atomics  
+Branchless per‐element comparison  
+Asynchronous hipMemsetAsync on a stream  
+GPU‐side timing with hipEvents rather than CPU barriers  
+hipLaunchKernelGGL on a dedicated stream",1,11,29.91
+26,10-18-2025_t13_45_36,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2931.137385542168,133.6507185628743,21.907474517822266,1358.2982605263155,177.03969827586204,7.655794382095337,VALID,-53.66,32.46,-65.05,650.93,166.02,3.85,VALID,6,0.4,1,5,-77.79,24.22,-82.43,"– Pinned host memory (hipHostMalloc)  
+– Eliminating per‐iteration hipMemset by full‐coverage writes in kernel  
+– Symmetry‐skipping of lower triangle plus result mirroring  
+– Block‐wide CUB reduction instead of atomicAdds  
+– Aggregated kernel timing with hipEvents (fewer synchronizations)  
+– __restrict__ pointers and precomputed offsets",2,9,39.56
+27,10-18-2025_t14_27_36,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2919.6606654088046,132.545125,21.919543743133545,NA,NA,NA,INVALID,NA,NA,NA,2874.28,135.81,21.26,VALID,10,0.8,0,9,-1.55,2.46,-3.01,"Asynchronous hipMemsetAsync in a dedicated stream  
+Batched kernel launches within a single hipStream, bracketed by hipEventRecord/hipEventElapsedTime  
+Elimination of per‐iteration hipDeviceSynchronize() calls—replaced with a single hipStreamSynchronize  
+Replacement of host gettimeofday() loops with GPU event‐based timing  
+Use of memset() instead of bzero() for faster host‐side zeroing  
+Consolidated random() call to reduce CPU overhead",6,11,40.83
+28,10-18-2025_t15_10_51,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2919.7520987654325,133.35659509202455,21.915762186050415,1364.0476165254238,173.0727083333334,7.844290256500244,VALID,-53.28,29.78,-64.21,1226.09,195.35,6.32,VALID,10,0.2,0,9,-58.01,46.49,-71.16,"– Register‐based accumulation + warp‐shuffle reduction (avoids atomics/global writes)  
+– Minimal shared memory (per‐warp partial sums only)  
+– Batched kernel launches without per‐iteration hipMemset/hipDeviceSynchronize  
+– __restrict__/const pointer qualifiers for stronger aliasing guarantees  
+– Block‐size tuning (using 64 threads for warp‐shuffle reduction)  
+– Hoisting of loop indices and base‐pointer computations  
+– Manual warp‐level reductions replacing hipcub (lightweight, lower resource use)  
+– #pragma unroll for reduction loops",10,11,58.55
+29,10-18-2025_t16_11_49,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2913.378296202531,133.53575471698107,21.912529945373535,NA,NA,NA,INVALID,NA,NA,NA,2884.01,133.43,21.6,VALID,2,0.2,0,1,-1.01,-0.08,-1.43,"Pinned (page‐locked) host memory allocation with hipHostMalloc/hipHostFree  
+Centralized HIP_CHECK error‐checking macro to prevent wasted retries  
+Use of hipLaunchKernelGGL for consistent kernel launch and error detection  
+Single‐call random number generation per element (local temp variable)  
+Replacement of bzero with optimized memset  
+Simplified status printing to reduce branching/function calls",2,6,17.54
+30,10-18-2025_t16_31_44,exp0925_gpto4mini_all-pairs-distance_ee_AMD,AMD,all-pairs-distance-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_all-pairs-distance_ee_AMD,328,gpto4mini,gpto4mini,gpt41,2911.3275200598805,132.9351488095238,21.896971225738525,NA,NA,NA,INVALID,NA,NA,NA,2871.73,134.95,21.24,VALID,8,0.6,0,7,-1.36,1.52,-3,"Pinned (page‐locked) host memory via hipHostMalloc  
+Asynchronous memory operations (hipMemcpyAsync, hipMemsetAsync)  
+Use of a dedicated HIP stream to overlap operations  
+Precise kernel timing with HIP events instead of host timers + device synchronizations  
+Fewer global synchronizations (elimination of redundant hipDeviceSynchronize calls)  
+Combined host‐initialization loops and use of memset for faster zeroing",0,11,30.47

@@ -1,0 +1,146 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-20-2025_t07_25_50,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1210.1281958627299,79.19475166042234,15.276601791381836,1197.1622927464214,78.3462205,15.280634641647339,VALID,-1.07,-1.07,0.03,15.46,12.26,1.78,VALID,6,0.6,0,5,-98.72,-84.52,-88.35,"__ldg-based read-only memory loads  
+__forceinline__ device function inlining  
+Persistent (static) device allocations & one-shot CSR data copy  
+cudaMemset for zeroing memory instead of a kernel launch  
+Host-thread CPU affinity pinning  
+Elimination of redundant cudaMemcpy debug transfers  
+Reduced cudaDeviceSynchronize usage",0,9,24.22
+2,10-20-2025_t07_52_13,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1200.6111727042348,78.62330556313992,15.274294376373291,1185.7396391126877,77.64949960463531,15.27321481704712,INVALID,-1.24,-1.24,-0.01,1190.61,77.92,15.28,VALID,4,0.2,0,3,-0.83,-0.89,0.04,• Use of cudaMemsetAsync to initialize device memory instead of a custom GPU kernel,0,7,19.53
+3,10-20-2025_t08_13_36,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1228.8720304422059,80.31628927891157,15.305368423461914,911.4245102862462,62.68218133142448,14.53894305229187,INVALID,-25.83,-21.96,-5.01,1144.03,76.57,14.94,VALID,12,0.8,0,11,-6.9,-4.66,-2.39,"• Read-only caching with __ldg()  
+• Removal of atomicAdd by per‐j aggregation + single write  
+• Pinned host memory allocation (cudaHostAlloc)  
+• Asynchronous cudaMemcpyAsync for overlap  
+• CUDA event timing to avoid extra synchronizations  
+• Occupancy API (cudaOccupancyMaxPotentialBlockSize) for auto-tuned block size",1,11,32.5
+4,10-20-2025_t08_48_07,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1208.2464682719838,79.07160524523161,15.281246423721313,510.16179467772815,108.99959353333335,4.6783857345581055,VALID,-57.78,37.85,-69.38,492.23,108.41,4.54,VALID,11,0.6,0,10,-59.26,37.1,-70.29,"- Removed warp‐shuffle prefix‐sum; replaced with serial accumulation
+- Switched to one‐thread‐per‐row row‐sum kernel
+- Precomputed `edgeRow` on host to simplify indexing
+- Eliminated `atomicAdd` by per‐thread direct assignment
+- Applied `__ldg` read‐only cache loads
+- Used `cudaMemset` instead of a fill kernel to zero arrays
+- Standardized on 1D block/grid launch parameters
+- Added `__restrict__` qualifiers for pointer optimizations",0,11,27.38
+5,10-20-2025_t09_17_24,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1201.4427145398572,78.52357139115645,15.29567027,1192.9678120080043,78.07175617767189,15.283687114715576,VALID,-0.71,-0.58,-0.08,1192.97,78.07,15.28,basellm_stage1_VALID,1,0.2,0,0,-0.71,-0.58,-0.1,"• Use cudaMemset for device‐memory zeroing instead of a custom “fill” kernel  
+• Eliminate the unused, unoptimized intersection kernel (jaccard_is) to shrink code and avoid dead branches",0,6,18.61
+6,10-20-2025_t10_59_48,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1198.2910956188648,78.42009306028609,15.282272815704346,1196.0029937380286,78.32160698,15.272302627563477,VALID,-0.19,-0.13,-0.07,1196,78.32,15.27,basellm_stage1_VALID,1,0.2,0,0,-0.19,-0.13,-0.08,"– Precompute scaling via a dedicated `scale_array` kernel  
+– Use `cudaMemset` instead of an explicit kernel for zero‐initialization  
+– Allocate result buffer with page‐locked (pinned) host memory  
+– Apply `__launch_bounds__` to tune occupancy  
+– Use `__forceinline__` and `__restrict__` to enable stronger compiler optimizations  
+– Adopt grid‐stride loops for balanced, coalesced memory access  
+– Unroll small reduction loops with `#pragma unroll`",0,6,17.86
+7,10-20-2025_t11_19_34,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1220.1402043941716,79.84997028269754,15.279592275619507,1212.3780106102179,79.29009831347855,15.284742832183838,VALID,-0.64,-0.7,0.03,1199.34,78.23,15.34,VALID,5,0.4,0,4,-1.7,-2.03,0.4,"• Pinned host memory allocation (cudaHostAlloc) for result buffer  
+• Host‐page‐lock registration (cudaHostRegister) of input arrays  
+• Asynchronous H2D/D2H transfers with cudaMemcpyAsync on a dedicated stream  
+• Asynchronous device memory initialization (cudaMemsetAsync) instead of zero‐fill kernel  
+• Single‐thread direct stores replacing atomicAdd for `weight_i`  
+• Restricting global writes in `jaccard_row_sum` to one thread  
+• Use of CUDA events/stream for GPU‐side timing to avoid full device sync",1,8,23.97
+8,10-20-2025_t11_45_30,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1201.3912093074355,78.67446035787322,15.282399892807007,783.2559380074156,40.41483143931258,19.37797737121582,VALID,-34.8,-48.63,26.8,776.75,40.1,19.38,VALID,2,0.2,0,1,-35.35,-49.03,26.81,"– Warp‐level block mapping (one warp per row in jaccard_row_sum)  
+– Drastically reduced threads per block in jaccard_is_opt (256→32) and direct‐mapping in fill/jaccard_jw  
+– In‐kernel boundary checks to kill inactive threads early  
+– cudaDeviceSetCacheConfig(cudaFuncCachePreferL1) to boost L1 usage  
+– cudaEvent‐based GPU timing to remove host busy‐waits  
+– Removal of long strided loops in favor of direct index‐based kernels",0,6,19.57
+9,10-20-2025_t12_07_13,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1196.6571734653478,78.36444667348329,15.272711277008057,1194.7175802261759,78.23746657356948,15.284634590148926,VALID,-0.16,-0.16,0.08,1192.4,78.14,15.26,VALID,2,0.2,0,1,-0.36,-0.29,-0.08,"Combined init_weights kernel  
+Pooled single cudaMalloc buffer  
+Precomputed reciprocal to replace division  
+Block‐stride memory access pattern in init  
+Guarded writes (threadIdx.x==0) to avoid redundant stores  
+Hoisted kernel‐launch parameter setup",3,6,19.96
+10,10-20-2025_t12_29_09,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1220.983667877812,79.90516929495912,15.27968955039978,1206.9819852734693,78.83408282800815,15.314654350280762,VALID,-1.15,-1.34,0.23,1203.05,78.63,15.3,VALID,5,0.4,0,4,-1.47,-1.6,0.13,"• Use of pinned (page‐locked) host memory for output (`cudaMallocHost`)  
+• Separation of compute & copy into two CUDA streams  
+• Event‐based timing and stream‐synchronization instead of `cudaDeviceSynchronize`  
+• Asynchronous zero‐initialization (`cudaMemsetAsync`) replacing a memset kernel  
+• Asynchronous device→host copy (`cudaMemcpyAsync`) to overlap transfer with other work",0,8,25.3
+11,10-20-2025_t12_56_22,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1219.9599042711116,80.57639571698762,15.137617349624634,515.9319254630749,47.462082016746415,10.868477821350098,VALID,-57.71,-41.1,-28.2,505.83,46.49,10.88,VALID,3,0.2,0,2,-58.54,-42.3,-28.13,"warp‐synchronous prefix sum with a fixed WARP_SIZE  
+single‐lane writes (threadIdx.x==0) to avoid redundant stores  
+two‐pointer merge in jaccard_is_opt replacing binary search + atomicAdd  
+cudaMemset instead of kernel fill for zero initialization  
+fast‐math intrinsics (__fdividef, __fmul_rn) to replace divides/muls  
+cudaEvent‐based GPU timing to cut CPU‐GPU sync overhead  
+tuned block/thread dimensions to reduce idle threads and improve occupancy",1,6,21.8
+12,10-20-2025_t13_20_06,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1199.482414718801,78.44672021102792,15.291462421417236,780.5921029,40.19443602169256,19.42654562,VALID,-34.92,-48.76,27.04,769.09,39.81,19.33,VALID,9,0.8,0,8,-35.88,-49.25,26.41,"• Kernel fusion for weight initialization  
+• Dynamic occupancy tuning via cudaOccupancyMaxPotentialBlockSize  
+• Read‐only caching with __ldg  
+• Removal of atomicAdd via single‐thread intersection accumulation  
+• Fast-math intrinsics (__fmul_rn, __fdividef)",1,8,25.77
+13,10-20-2025_t13_47_46,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1196.9186757631308,78.38157144683026,15.276450634002686,1208.2687220785517,79.28062805,15.238299131393433,VALID,0.95,1.15,-0.25,1193.02,78.08,15.28,VALID,3,0.2,0,2,-0.33,-0.38,0.02,"• Use of a dedicated CUDA stream for overlapping data transfer and kernel execution  
+• Asynchronous memory transfers (cudaMemcpyAsync) instead of blocking copies  
+• Stream‐based kernel launches (specifying the stream in the <<<…>>> call)  
+• Replacement of global device synchronizations with stream‐specific synchronizations  
+• Removal of the unused, less‐efficient intersection kernel (`jaccard_is`)",0,6,19.57
+14,10-20-2025_t14_09_16,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1233.322494,80.65987746766507,15.287528038024902,1200.9374766041383,78.59331736725663,15.280922651290894,VALID,-2.63,-2.56,-0.04,1190.89,77.94,15.28,VALID,7,0.8,0,6,-3.44,-3.37,-0.05,"– Fused two initialization kernels into one (`init_weights`) to halve kernel launches  
+– Guarded global writes in the unweighted row‐sum kernel to prevent duplicate writes  
+– Switched to CUDA events for timing to cut down CPU/GPU synchronization overhead  
+– Added a conditional in the Jaccard‐weight kernel to skip pointless divisions",0,10,26
+15,10-20-2025_t14_37_10,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1219.7111959427357,79.82185747443762,15.28396201133728,1197.4697029129263,78.41765608214044,15.275715351104736,VALID,-1.82,-1.76,-0.05,1148.27,76.09,15.11,VALID,9,0.8,0,8,-5.86,-4.68,-1.14,"- Persistent, one-time allocation of all device buffers instead of per-call `cudaMalloc`/`cudaFree`
+- Single CSR data upload to device (avoiding repeated host→device copies)
+- Reuse of persistent CUDA events and grouping of timing to reduce synchronizations
+- Use of `__ldg` intrinsics to exploit read-only data cache for all static data loads
+- Replacement of fill‐kernel zeroing with `cudaMemset`
+- Hoisting of vertex‐weight initialization outside the timed iteration loop
+- Use of fast reciprocal (`__frcp_rn`) in place of standard division",0,11,35.09
+16,10-20-2025_t15_14_17,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1241.649332237236,81.09834463,15.30918264389038,532.4373268226489,49.07074173537872,10.853986263275146,VALID,-57.12,-39.49,-29.1,504.52,46.41,10.88,VALID,6,0.6,0,5,-59.37,-42.77,-28.93,"Pinned (page‐locked) host buffer + single bulk H2D copy  
+Unified Memory allocations with cudaMemPrefetchAsync  
+cudaMemsetAsync for array zeroing  
+Reduced cudaDeviceSynchronize calls using cudaEvent timing  
+__forceinline__ + #pragma unroll in device code  
+Use of __fdividef fast‐math intrinsic  
+Simplified thread‐block mappings with boundary checks  
+Precomputed kernel launch dimensions outside the loop",0,9,27.91
+17,10-20-2025_t15_44_12,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1213.1833626566759,79.34276872021782,15.29582405090332,508.7575313,112.05091749426606,4.544603109359741,VALID,-58.06,41.22,-70.29,307.37,103.83,4.54,VALID,9,0.6,0,8,-74.66,30.86,-70.32,None,0,11,32.56
+18,10-20-2025_t16_18_42,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1197.6073176133618,78.37527150238745,15.286794900894165,1200.038439895805,78.58587272494889,15.273487091064453,VALID,0.2,0.27,-0.09,1194.39,78.16,15.29,VALID,7,0.8,0,6,-0.27,-0.27,0.02,"– Use CUDA events (cudaEventRecord / cudaEventElapsedTime) for precise GPU timing  
+– Remove full cudaDeviceSynchronize() calls before/after the iteration loop  
+– Eliminate the unused (naïve) `jaccard_is` kernel definition",1,10,31.15
+19,10-20-2025_t16_51_45,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1219.194689800136,79.73594932312926,15.289114952087402,1226.1503179856709,79.41179981469001,15.43978238105774,VALID,0.57,-0.41,0.99,1150.49,75.54,15.23,VALID,10,0.8,0,9,-5.64,-5.26,-0.39,"• Widened use of __ldg() for all read‐only data accesses  
+• Guarded writes so that only one thread stores per output element  
+• Replaced atomicAdd with a single store in the optimized intersection kernel  
+• Swapped out the fill<false> kernel launch for cudaMemset()  
+• Consolidated timing to a single cudaEvent pair, avoiding repeated cudaDeviceSynchronize() calls",4,11,34.61
+20,10-20-2025_t17_28_23,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1210.538523584458,79.22160485013623,15.279507637023926,1515.3920022562688,72.43608086026853,20.92261314,VALID,25.18,-8.57,36.93,1207.24,79.06,15.28,VALID,5,0.4,0,4,-0.27,-0.2,0,"• Kernel fusion of two initialization steps into one (`fill_init`)  
+• Reduction in kernel‐launch overhead  
+• Halving of global‐memory initialization traffic",0,8,23.67
+21,10-20-2025_t17_53_57,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1241.1312067724639,81.06450325680271,15.315613508224487,1239.0181254084127,80.71565274576271,15.354827642440796,VALID,-0.17,-0.43,0.26,1200.31,77.79,15.43,VALID,2,0.2,1,1,-3.29,-4.04,0.75,"Kernel fusion of weight initialization  
+Use of __restrict__ qualifiers  
+Pinned host allocations + asynchronous transfers on a dedicated stream  
+Precomputed launch parameters outside the iteration loop  
+CUDA‐event timing instead of per‐kernel synchronizations  
+Stride‐based loop in jaccard_jw to boost occupancy",1,6,19.47
+22,10-20-2025_t18_15_23,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1244.3482648714285,81.27466306594154,15.31409478187561,1208.7841502658487,79.10679291553134,15.282036781311035,VALID,-2.86,-2.67,-0.21,1198.33,78.32,15.3,VALID,5,0.4,0,4,-3.7,-3.64,-0.09,"Pinned host memory for asynchronous transfers  
+Use of cudaMemcpyAsync and cudaMemsetAsync on a dedicated stream  
+Pipelined kernels and transfers via a single CUDA stream  
+CUDA event–based timing to avoid cudaDeviceSynchronize() per iteration  
+Precomputed and reused kernel launch parameters outside loop  
+Replacement of explicit fill kernel (for zeros) with cudaMemsetAsync",0,8,23.85
+23,10-21-2025_t01_08_04,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1199.5767433130968,78.55563800272665,15.268773794174194,2000.5588448062408,46.106010813534915,43.39747452735901,VALID,66.77,-41.31,184.22,1199.42,78.39,15.31,VALID,2,0.2,0,1,-0.01,-0.21,0.27,"• Replaced small per‐iteration fill kernels with cudaMemcpyAsync (device→device) and cudaMemsetAsync  
+• Introduced a persistent “seed” buffer (d_weight_j_seed) to cache initialization values on the device  
+• Reduced kernel launches and global‐memory writes by moving initialization out of the hot loop",0,6,19.25
+24,10-21-2025_t01_29_10,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1247.3699467011572,81.57862537414965,15.290293216705322,1244.060276030777,81.41537809604904,15.277395963668823,VALID,-0.27,-0.2,-0.08,1177.98,77.04,15.29,VALID,4,0.2,0,3,-5.56,-5.56,0,"– Merged initialization of `weight_j` and zero‐init of `weight_i` into one kernel  
+– Flattened `jaccard_row_sum` from a warp‐level prefix scan to a single‐thread per‐row accumulation  
+– Applied `__ldg()` for read‐only CSR pointers, indices, and values  
+– Used fast‐math intrinsics (`__fdiv_rn`, `__fmul_rn`) for arithmetic  
+– Hoisted kernel‐launch parameter calculations out of the iteration loop  
+– Employed strided loops within kernels to boost occupancy and balance work",0,7,21.4
+25,10-21-2025_t01_52_32,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1252.4490804134969,81.96436892370572,15.286728143692017,1419.1774597808853,75.16669548622592,18.890519618988037,VALID,13.31,-8.29,23.57,1166,77.94,14.97,VALID,10,0.2,0,9,-6.9,-4.91,-2.07,"• Use of __ldg (read‐only cache) for all input loads  
+• Replaced warp‐shuffle prefix‐sum with a single‐thread sequential accumulate per row  
+• Removed per‐element atomicAdds in favor of one‐write thread‐local intersection sum  
+• Pinned host memory (cudaHostAlloc) for async transfers  
+• Stream‐based async launches and memsets (cudaMemsetAsync, cudaMemcpyAsync)  
+• Occupancy‐tuned block/grid selection via cudaOccupancyMaxPotentialBlockSize  
+• Minimized host–device synchronizations to reduce idle GPU/CPU",0,9,30.52
+26,10-21-2025_t02_24_58,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1228.8923880477817,80.52813939972714,15.264838933944702,NA,NA,NA,INVALID,NA,NA,NA,1191.9,78,15.28,VALID,2,0.2,0,1,-3.01,-3.14,0.1,"– Use cudaMemset for zero‐initialization instead of a custom kernel launch  
+– Removed one CUDA kernel invocation to reduce launch overhead and GPU utilization",1,6,15.8
+27,10-21-2025_t02_42_39,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1192.7412826172408,78.15922850545331,15.257151365280151,1477.8577497791166,71.28939312594079,20.745718479156494,VALID,23.9,-8.79,35.97,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.35
+28,10-21-2025_t03_00_41,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1247.663473555102,81.49119607,15.308266639709473,1508.436975188533,72.58940788288288,20.78136635,VALID,20.9,-10.92,35.75,1193.28,79.18,15.08,VALID,8,0.6,0,7,-4.36,-2.84,-1.49,"• Use of __ldg() for all read‐only global loads  
+• Replaced fill‐kernel zeroing with cudaMemsetAsync  
+• Eliminated atomicAdd by using a single-writer per element  
+• Swapped binary‐search for a two‐pointer merge intersection",2,11,32.43
+29,10-21-2025_t03_35_03,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1248.402409,81.64614893877551,15.291773796081543,1213.7951167576584,79.38281451530611,15.289169788360596,VALID,-2.77,-2.77,-0.02,1169.32,77.23,15.14,VALID,3,0.2,0,2,-6.33,-5.41,-0.99,"Precompute vertex weights on host and copy once (eliminate per‐iteration fill kernel)  
+Use cudaMemset to zero device arrays instead of running a fill kernel  
+Guard writes so only one thread updates each `work[row]` and each `weight_s[j]`, cutting redundant global‐memory writes  
+Replace host‐side timing + cudaDeviceSynchronize with CUDA events to reduce synchronization overhead  
+Remove extra fill kernels (fewer kernel launches)  
+Switch to CUDA Runtime API (`<cuda_runtime.h>`) for lighter header and standard usage",0,6,18.77
+30,10-21-2025_t03_55_53,exp0925_gpto4mini_jaccard_ee_NVIDIA,NVIDIA,jaccard-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jaccard_ee_NVIDIA,417,gpto4mini,gpto4mini,gpt41,1218.3498688088337,79.83733537491479,15.259779214859009,1213.2719535147558,79.08998018644067,15.337572574615479,VALID,-0.42,-0.94,0.51,1166.32,73.4,15.89,VALID,7,0.4,0,6,-4.27,-8.06,4.13,Kernel fusion; simplified sequential row‐sum in a single thread; elimination of atomic adds by doing local accumulation; combined initialization into one kernel; one‐time memory allocations; two‐pointer merge for intersection; grid‐stride loops and __restrict__; CUDA‐event–based timing instead of frequent synchronizations,0,6,19.76

@@ -1,0 +1,153 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-15-2025_t22_38_23,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,639.7086071255795,16.927956588971764,37.79352879524231,89.01041690071024,5.017477243043725,17.74254035949707,INVALID,-86.09,-70.36,-53.05,596.18,16.3,36.58,VALID,4,0.2,0,3,-6.8,-3.71,-3.21,"– Constant‐memory repeat counter  
+– Internal (fused) repeat loop in kernels to reduce kernel launches  
+– CUDA event based timing in place of repeated host/device synchronizations  
+– Hoisting of per‐block offset (“start”) computation out of inner loops  
+– Single launch per measurement (rather than many launches)",0,7,16.72
+2,09-15-2025_t22_57_09,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,639.7511754289986,16.947016241324075,37.75088691711426,NA,NA,NA,INVALID,NA,NA,NA,601.07,16.63,36.16,VALID,2,0.2,0,1,-6.05,-1.87,-4.21,"• Moved the host-side repeat loop into a single in-kernel `for (r = 0; r < repeat; ++r)` to collapse `repeat` launches into one.  
+• Cut down host–device synchronization calls by launching each kernel only once per configuration.  
+• Hoisted `offset[batch_idx]` into a local `start` variable to avoid repeated global memory reads.",0,6,13.43
+3,09-15-2025_t23_12_43,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,647.5531721116752,17.167335309829063,37.72153687477112,457.56564970666665,16.015556995768684,28.579359769821167,INVALID,-29.34,-6.71,-24.24,169.25,9.99,36.05,VALID,2,0.2,0,1,-73.86,-41.81,-4.43,"- Page‐locked (pinned) host memory via `cudaHostAlloc` / `cudaFreeHost`  
+- `__restrict__` qualifiers on kernel pointer arguments  
+- Precomputed `start = offset[batch_idx]` in kernels to eliminate redundant global loads",0,6,16.01
+4,09-15-2025_t23_30_54,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,632.9349289742477,16.726577212460064,37.84663939476013,438.83532965616826,15.002878368928698,29.25214648246765,INVALID,-30.67,-10.31,-22.71,623.82,17.26,36.14,VALID,2,0.2,0,1,-1.44,3.19,-4.51,Use of CUDA page‐locked (“pinned”) host memory via cudaMallocHost/cudaFreeHost to accelerate host–device transfers,0,6,16.04
+5,09-15-2025_t23_48_57,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,658.8107066266523,17.488966005885494,37.67646670341492,109.53281618926569,6.761253784,16.208472967147827,VALID,-83.37,-61.34,-56.98,100.91,6.23,16.21,VALID,4,0.2,0,3,-84.68,-64.38,-56.98,"Shared-memory caching of the dense vector  
+`__restrict__` pointer qualifiers  
+Use of `__ldg()` read-only cache loads  
+Flattened grid-stride loop instead of nested loops  
+Runtime block-size selection via `cudaOccupancyMaxPotentialBlockSize` and warp alignment",0,7,15.19
+6,09-16-2025_t00_06_08,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,658.1491676252658,17.36079861480202,37.91768956184387,373.7297213074878,15.106247037678209,24.747095346450806,VALID,-43.22,-12.99,-34.73,357.88,14.44,24.78,VALID,3,0.2,0,2,-45.62,-16.82,-34.65,"– Offsets in `__constant__` memory  
+– Single‐launch kernel with internal `repeat` loop  
+– `__restrict__` qualifiers on kernel pointers  
+– Flattened loop + modulo indexing instead of nested loops  
+– CUDA‐event timing (removes host-side syncs)",0,6,13.82
+7,09-16-2025_t00_22_03,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,651.9213284071735,17.34290980764075,37.59315633773804,233.18524257713975,11.578171466983497,20.14144515991211,VALID,-64.23,-33.24,-46.42,226.19,11.17,20.26,VALID,2,0.2,0,1,-65.3,-35.59,-46.11,"Use of __restrict__ pointers  
+Shared-memory caching of dense vector  
+Single combined loop for coalesced memory access  
+Dynamic shared-memory allocation per launch  
+Consolidation to one optimized kernel  
+Pinned host memory (cudaMallocHost)  
+One-time pre-allocation of buffers  
+Reusing CUDA events for timing  
+Block-size tuning for better occupancy",0,6,13.46
+8,09-16-2025_t00_37_33,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,618.3725084339025,16.367688882666666,37.779640436172485,369.6318762,15.343738311715478,24.092566967010498,VALID,-40.23,-6.26,-36.23,44.61,4.3,10.37,VALID,9,0.6,0,8,-92.79,-73.73,-72.55,"Use of __constant__ memory for repeat count  
+Single kernel with in‐kernel repeat loop (fewer launches)  
+__ldg() loads and __restrict__ pointers for read‐only caching  
+Unified Memory + cudaMemPrefetchAsync for selective data migration  
+CUDA stream overlap of prefetch, compute, and prefetch‐back  
+One‐time max‐sized buffer allocation and reuse  
+cudaEvent timing instead of host‐side synchronization",1,11,25.12
+9,09-16-2025_t01_04_45,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,634.7137389291913,16.862710661311915,37.646297454833984,62.66150243486685,7.522323651753327,8.335197448730469,INVALID,-90.13,-55.39,-77.86,123.48,8.21,15.04,VALID,10,0.2,0,9,-80.55,-51.31,-60.05,None,0,11,27.47
+10,09-16-2025_t01_34_22,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,644.6884891017972,17.15962736993832,37.575629472732544,NA,NA,NA,INVALID,NA,NA,NA,171.99,7.77,22.14,VALID,11,0.4,0,10,-73.32,-54.72,-41.08,"• Pinned host memory (cudaHostAlloc) for faster, zero-copy transfers  
+• Asynchronous cudaMemcpyAsync/cudaMemsetAsync on a dedicated stream  
+• Single-time host/device buffer allocation and reuse  
+• Auto-tuned block sizes via cudaOccupancyMaxPotentialBlockSize  
+• __ldg intrinsic for read-only cache loads  
+• Kernel pointer arithmetic (input+=start, output+=start) to minimize indexing overhead",0,11,23.83
+11,09-16-2025_t02_00_16,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,618.0279442681702,16.489506477822584,37.48366022109985,593.1797841640054,17.89916787,33.14552354812622,VALID,-4.02,8.55,-11.57,403.45,18.31,22.04,VALID,9,0.4,0,8,-34.72,11.04,-41.2,"• Pinned (page‐locked) host memory (cudaMallocHost)  
+• Asynchronous host–device copies with cudaMemcpyAsync + custom stream  
+• Overlap of H2D transfers with CPU reference computation  
+• Single pre‐allocated max‐size buffers instead of per‐loop allocation  
+• Fused kernel with dynamic shared memory staging of the “dense” vector  
+• __restrict__ pointer qualifiers  
+• Internal repeat-loop inside a single kernel launch (fewer kernel launches)  
+• Coalesced strided memory accesses in the kernel  
+• On-device checksum (XOR reduction) to avoid full D2H copies",1,11,29.42
+12,09-16-2025_t07_36_13,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,657.5953416595969,17.300553996819502,38.01558256149292,386.0360997311054,14.063206381240821,27.45027494430542,VALID,-41.3,-18.71,-27.79,368.28,13.48,27.32,VALID,2,0.2,0,1,-44,-22.08,-28.13,"• Folded host‐side repeat loop into an in‐kernel loop to reduce kernel‐launch overhead  
+• Allocated pinned host memory (`cudaMallocHost`) and used `cudaMemcpyAsync` for overlapped, high‐bandwidth transfers  
+• Marked device pointers `__restrict__` to remove aliasing and enable memory‐load optimizations  
+• Pre‐allocated single max‐size buffers for all embedding dimensions to avoid repeated alloc/free overhead  
+• Eliminated redundant `cudaMemset` calls by having kernels fully overwrite outputs  
+• Used CUDA event timing instead of host‐side clocks and fewer explicit synchronizations",0,6,14.81
+13,09-16-2025_t08_10_27,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,636.94,16.93985980707396,37.603601694107056,70.34232894101797,5.2221186387434555,13.472488403320312,INVALID,-88.96,-69.17,-64.17,92.68,6.25,14.84,VALID,11,0.2,0,10,-85.45,-63.1,-60.54,"• Pointer qualification with __restrict__  
+• Use of __ldg() for read‐only data caching  
+• Vectorized float4 loads/stores when embedding_dim % 4 == 0  
+• #pragma unroll on inner loops  
+• Pinned host memory allocation via cudaHostAlloc()  
+• Single, maximum‐sized host/device buffers rather than per‐dimension malloc/free  
+• Offloaded correctness check (check_kernel with atomicExch)  
+• Launch‐configuration tuning via cudaOccupancyMaxPotentialBlockSize()  
+• Timing via cudaEvent_t instead of std::chrono + cudaDeviceSynchronize()",2,11,30.05
+14,09-16-2025_t08_42_41,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,646.0559822430381,17.264956715131937,37.42297625541687,649.8816147812415,17.16535487293773,37.86384320259094,VALID,0.59,-0.58,1.18,604.63,17.8,33.97,VALID,7,0.6,0,6,-6.41,3.1,-9.23,None,0,10,26.67
+15,09-16-2025_t09_11_29,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,607.5632666,16.09009589338137,37.75963807106018,131.3055656,6.127163065350258,21.435046911239624,INVALID,-78.39,-61.92,-43.23,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,14.11
+16,09-16-2025_t09_27_28,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,625.0574490645854,16.69041899717514,37.457496881484985,161.58628710170777,15.200859203791465,10.632087469100952,VALID,-74.15,-8.92,-71.62,60.17,7.42,8.11,VALID,10,0.4,0,9,-90.37,-55.54,-78.35,"Use of __constant__ memory for offsets  
+Fused per‐element kernel replacing nested loops  
+__restrict__ pointer qualifiers  
+Fast‐math intrinsic (__fadd_rn)  
+Pinned (page‐locked) host memory with cudaHostAlloc  
+Asynchronous (overlapped) H2D/D2H copies on a dedicated stream  
+Single setup of CUDA events/streams and one‐time grid/block computation  
+Elimination of initial cudaMemset by having the kernel write every element exactly once",0,11,24.27
+17,09-16-2025_t09_53_46,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,623.2010090895303,16.600952616747183,37.54086494445801,550.9986660988593,15.98947911111111,34.46163558959961,VALID,-11.59,-3.68,-8.2,482.25,14.82,32.55,VALID,5,0.2,1,4,-22.62,-10.73,-13.29,"Pinned (page‐locked) host memory + asynchronous cudaMemcpyAsync  
+Max‐sized one-time buffer allocations (no per‐iteration cudaMalloc/free)  
+Single cudaMemsetAsync per dimension (moved out of the block-size loop)  
+Combined kernels into an inline __device__ implementation for code reuse & better I-cache  
+__restrict__ qualifiers on device pointers  
+Hoisted modulo arithmetic (precompute and replace “%” with subtract/branch)  
+Flattened nested loops into a single coalesced global‐memory access loop  
+CUDA events for timing (avoiding chrono and explicit device synchronizations)",1,8,21.01
+18,09-16-2025_t10_16_51,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,652.3044926875573,17.488020633441387,37.303276777267456,165.00723099998527,9.638229737,17.124839544296265,INVALID,-74.7,-44.89,-54.09,589.84,16.27,36.26,VALID,6,0.6,0,5,-9.58,-6.96,-2.8,"Pinned (page-locked) host memory allocations  
+Removal of redundant cudaMemset calls  
+Asynchronous timing via CUDA events (no cudaDeviceSynchronize/chrono)  
+Correctly sized/aligned offset buffer to eliminate wasted writes",0,9,22.18
+19,09-16-2025_t10_41_07,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,622.8299888627691,16.613196543267943,37.49075722694397,629.3704192415124,18.33825812830299,34.32418966293335,VALID,1.05,10.38,-8.45,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.03
+20,09-16-2025_t19_33_36,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,642.1084548866969,16.98246871002132,37.81761360168457,171.91085796530726,9.524105986878837,18.05150580406189,INVALID,-73.23,-43.92,-52.27,614.76,16.99,36.2,VALID,2,0.2,0,1,-4.26,0.04,-4.28,• Use of page-locked (pinned) host memory via cudaHostAlloc / cudaFreeHost,1,6,15.12
+21,09-16-2025_t19_50_43,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,633.9360007542782,16.97736255261738,37.34730648994446,672.4207162329463,18.01283968817495,37.33648157119751,VALID,6.07,6.1,-0.03,611.3,17.39,35.16,VALID,5,0.4,0,4,-3.57,2.43,-5.86,"- Pinned (page-locked) host memory allocations via cudaHostAlloc  
+- Single CUDA stream with cudaMemcpyAsync/cudaMemsetAsync for non-blocking data transfers  
+- Moving the repeat loop inside the device kernel to reduce kernel-launch overhead  
+- Replacing broad cudaDeviceSynchronize calls with targeted cudaStreamSynchronize  
+- Caching offset[batch_idx] into a local `start` variable to reduce repeated global memory loads",0,8,18.52
+22,09-16-2025_t20_11_27,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,641.8239249299811,17.147278444818305,37.43120884895325,168.54077214711594,9.405135667885263,17.921502113342285,INVALID,-73.74,-45.15,-52.12,377.14,16.7,22.58,VALID,8,0.4,0,7,-41.24,-2.61,-39.68,"- Pinned (page-locked) host memory via cudaMallocHost  
+- Single max-size buffer allocation and reuse (avoids repeated malloc/free)  
+- Copy only the “active” input/output bytes instead of full buffers  
+- __restrict__ qualifiers on kernel pointers to eliminate aliasing  
+- __ldg() intrinsic for dense loads through read-only cache  
+- Local caching of offset (“start”) in registers  
+- cudaEvent timing to minimize CPU busy-waiting",0,7,17.6
+23,09-16-2025_t20_31_12,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,623.7430602666576,16.62868060032232,37.51499962806702,543.7409348463281,17.455526034928845,31.162960290908813,VALID,-12.83,4.97,-16.93,512.69,16.54,31,VALID,3,0.2,0,2,-17.8,-0.53,-17.37,"• Pinned (page‐locked) host memory via cudaMallocHost()  
+• Single shared‐memory‐accelerated kernel replacing two separate kernels  
+• Cooperative loading of the dense embedding row into extern __shared__ memory  
+• __restrict__ qualifiers on kernel pointer parameters  
+• Dynamic shared memory allocation sized exactly to embedding_dim  
+• Strided single‐loop indexing with modulo in place of triple‐nested loops  
+• cudaEvent‐based timing and unified CUDA error‐checking helper",3,6,19.16
+24,09-16-2025_t20_52_25,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,623.7393752,16.606444031132586,37.56588578224182,NA,NA,NA,INVALID,NA,NA,NA,621.35,17.23,36.07,VALID,5,0.4,0,4,-0.38,3.75,-3.98,"__restrict__ qualifiers on device pointers  
+Local caching of offset[batch_idx] into a register  
+Use of pinned (page‐locked) host memory with cudaHostAlloc",0,8,18.1
+25,09-16-2025_t21_12_37,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,651.7040579969635,17.443860961953586,37.359771966934204,621.1049785306877,18.66296600242277,33.283814907073975,VALID,-4.7,6.99,-10.91,351.28,17.92,19.6,VALID,11,0.2,0,10,-46.1,2.73,-47.54,"Pinned (page‐locked) host memory allocations  
+One‐time host/device buffers instead of per‐loop alloc/free  
+Copy only the active output slice back to the host  
+Staging the dense vector in shared memory (extern __shared__)  
+__restrict__ qualifiers on pointer arguments  
+CUDA event–based timing plus sleep‐polling instead of busy‐waiting  
+Unified CUDA error‐checking macro",0,11,25.64
+26,09-16-2025_t21_40_27,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,649.1435606441382,17.310457713709678,37.502808809280396,202.12620476061065,9.864586582185042,20.499401807785034,INVALID,-68.86,-43.01,-45.34,209.25,8.66,24.18,VALID,9,0.4,0,8,-67.77,-49.97,-35.52,"__restrict__ qualifiers on kernel pointers  
+Use of __ldg() for read-only loads  
+Pinned (page-locked) host allocations via cudaHostAlloc  
+Asynchronous cudaMemcpyAsync with multiple streams  
+Event-based synchronization and overlap (cudaEvent + cudaStreamWaitEvent)  
+Occupancy API (`cudaOccupancyMaxPotentialBlockSize`) for block size tuning  
+Reusing a single device output buffer across kernels",0,8,19.8
+27,09-16-2025_t22_02_15,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,640.7523817571732,16.98703899839743,37.72126007080078,245.5940248,9.914947843775431,24.77009105682373,INVALID,-61.67,-41.63,-34.33,616.86,18.01,34.27,VALID,4,0.2,0,3,-3.73,6.02,-9.15,"• Single-time, max-size host/device buffer allocation and reuse  
+• Page-locked (pinned) host memory via cudaMallocHost  
+• Coalesced data transfers: one cudaMemcpy per dimension instead of per launch  
+• Reduced allocation/free overhead by reusing buffers across loops  
+• Hoisting offset[batch_idx] into a local variable inside the kernel  
+• Consistent use of size_t for memory‐size calculations",0,7,15.88
+28,09-16-2025_t22_20_12,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,634.3966485862034,16.827462699812884,37.706555128097534,160.1251584197952,9.036370778851618,17.722551345825195,INVALID,-74.76,-46.3,-53,597.61,17.56,34.03,VALID,4,0.2,0,3,-5.8,4.35,-9.75,"Use of pinned (cudaHostAlloc) host memory for faster transfers  
+Single, reusable cudaMalloc/cudaFree rather than per-dimension allocations  
+Copy only active sub-regions (input/dense/offset) to device to shrink transfer volume  
+Removed redundant cudaMemset calls before kernels  
+Hoisted offset lookup into a local variable (“start”) in kernels  
+Computed max embedding dimension once (std::max_element) so buffers can be sized once and reused",0,7,17.61
+29,09-16-2025_t22_57_12,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,611.6395412504369,16.310353859849506,37.499732971191406,365.4740833595797,14.654088129292928,24.948967933654785,VALID,-40.25,-10.15,-33.47,236.98,9.78,24.25,VALID,9,0.6,0,8,-61.25,-40.04,-35.33,"Merged repeat loop into a single in‐kernel loop via constant memory  
+__restrict__ qualifiers on device pointers  
+Pinned host memory allocations (cudaMallocHost)  
+Asynchronous CUDA memcpy/memset and kernel launch on one stream  
+Single allocation of max‐size buffers",0,11,23.95
+30,09-16-2025_t23_23_16,exp0925_gpto4mini_dense-embedding_ee,NVIDIA,dense-embedding-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_dense-embedding_ee,193,gpto4mini,gpto4mini,gpt41,632.6428766,16.754280313500537,37.76019287109375,265.6059504615821,10.688335075020275,24.857717990875244,INVALID,-58.02,-36.21,-34.17,171.12,12.17,36.05,VALID,7,0.4,0,6,-72.95,-27.36,-4.53,"__restrict__ pointer qualifiers  
+__ldg() read‐only cache loads  
+Pinned host memory (cudaMallocHost)  
+Dedicated CUDA stream usage  
+Asynchronous memsets and memcpy (cudaMemsetAsync / cudaMemcpyAsync)  
+Reduced explicit device‐wide synchronizations, favoring stream‐synchronization",0,10,23.57

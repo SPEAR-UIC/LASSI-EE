@@ -1,0 +1,184 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-08-2025_t12_53_34,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2316.893318509924,103.20202407540395,22.459148168563843,117.45131627329783,49.34752793432204,2.3888134956359863,VALID,-94.93,-52.18,-89.36,26.59,30.56,0.87,VALID,2,0.2,0,1,-98.85,-70.39,-96.13,"- Use of __constant__ memory for the color wheel (`d_cw`) and repeat (`d_repeat`) to reduce global‐memory traffic  
+- Single kernel launch with an internal loop over repetitions, avoiding repeated launch overhead  
+- Precompute and pass scaling factors (`fx_scale`, `inv_true`) to replace divisions with multiplications  
+- Force‐inline the device computeColor function to remove call overhead  
+- Replace costly modulus operation with a simple compare for array wrap-around  
+- Declare kernel pointer (`pix`) as __restrict__ to enable aliasing optimizations  
+- Precompute and normalize the color wheel on the host, copying once into constant memory",0,6,11.05
+2,09-08-2025_t13_06_15,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2308.3675078351152,102.82225651705566,22.456136465072632,11.37000880000001,23.20409959183674,0.4986422061920166,VALID,-99.51,-77.43,-97.78,2.7,6.58,0.41,VALID,6,0.6,0,5,-99.88,-93.6,-98.17,"– Use of CUDA constant memory for lookup tables and invariant scalars  
+– Precomputed normalization factors to replace divisions in-kernel  
+– Single kernel launch with in-kernel repeat loop instead of multiple launches  
+– Manual unrolling of channels and `__forceinline__` for computeColor on device  
+– Elimination of redundant cudaMemset by initializing outputs inside the kernel",1,9,18.04
+3,09-08-2025_t13_25_48,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2310.0934873700407,103.03680393884893,22.427654266357422,124.60946486788714,51.48973392708333,2.426421642303467,VALID,-94.61,-50.03,-89.18,0.66,1.78,0.38,VALID,11,0.8,0,10,-99.97,-98.27,-98.31,"__constant__ memory for color wheel & repeat  
+Host‐side wheel init + cudaMemcpyToSymbol  
+Precomputed reciprocals (inv_half_size, inv_true_range)  
+__forceinline__ computeColorMath returning uchar3  
+In‐kernel repeat loop instead of multiple launches  
+__restrict__ pointers  
+Occupancy‐driven block sizing via cudaOccupancyMaxPotentialBlockSize  
+On‐device reference + verify kernels with warp‐shuffle & atomicMax  
+cudaEvent timing instead of host sync + std::chrono  
+Pragma unroll in computeColorMath",1,11,23.53
+4,09-08-2025_t13_50_54,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2314.3413401827856,103.31845694331983,22.40689516067505,NA,NA,NA,INVALID,NA,NA,NA,27.06,31.46,0.86,VALID,10,0.2,0,9,-98.83,-69.55,-96.16,"• Constant‐memory color wheel  
+• Constant‐memory arithmetic parameters (scale, offset, inv_pi, inv255, repeat)  
+• Replace divides with reciprocal multiplies  
+• In-kernel repeat loop (single launch instead of many)  
+• Pinned host allocations + cudaMemcpyAsync on a stream  
+• CUDA events for fine‐grained timing and minimal sync  
+• Branch instead of modulo for index wrap",3,11,20.28
+5,09-08-2025_t14_12_47,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2311.3130502304316,103.18328676933453,22.399434328079224,121.49688878368649,50.83371583333333,2.3974499702453613,VALID,-94.74,-50.73,-89.3,36.26,42.16,0.86,VALID,8,0.2,0,7,-98.43,-59.14,-96.16,"Constant memory for lookup tables and invariants  
+Single-launch kernel with in-kernel repeat loop  
+Host-side pre-computation of scale/divisors (hoisted arithmetic)  
+uchar4 vectorized/coalesced writes  
+Pinned host memory (cudaHostAlloc)  
+__forceinline__ device functions  
+Removal of redundant cudaMemset  
+CUDA events for lower-overhead timing",1,11,23.73
+6,09-08-2025_t14_38_01,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2313.6475287892517,103.1033714245622,22.442522048950195,NA,NA,NA,INVALID,NA,NA,NA,123.87,50.35,2.47,VALID,10,0.8,0,9,-94.65,-51.17,-88.99,"• color wheel in constant memory  
+• precomputed reciprocals (division → multiplication) in constant memory  
+• __forceinline__ computeColor (no function‐call overhead)  
+• unrolled 3‐component color loop  
+• branchless axis masking  
+• offloaded reference image build to GPU",0,11,19.28
+7,09-08-2025_t14_58_51,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2295.801822571557,102.17151892376683,22.477909803390503,175.76868894642848,62.10750978647688,2.836487293243408,VALID,-92.34,-39.21,-87.38,9.94,19.11,0.53,VALID,3,0.2,0,2,-99.57,-81.3,-97.64,"• Host‐side precomputation and constant‐memory storage of the color wheel  
+• Inline and __restrict__ qualifiers for computeColor and pix pointer  
+• #pragma unroll for the inner color‐component loop  
+• Precomputed scaleInv/offset to eliminate divisions in the kernel  
+• Single‐launch kernel with inside‐kernel repeat loop, writing each pixel once",0,6,12.22
+8,09-08-2025_t15_12_34,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2306.585525,102.78866645150427,22.444480895996094,131.9742037815127,54.75917102510461,2.418677568435669,INVALID,-94.28,-46.73,-89.22,15.86,24.78,0.64,VALID,12,0.6,0,11,-99.31,-75.89,-97.15,"Constant memory for lookup tables and parameters  
+Shared‐memory staging of constant data  
+Precomputed conversion factors to avoid per‐thread division  
+Fused multi‐iteration loop inside one kernel launch  
+Fast‐math intrinsic (`__fsqrt_rn`) and single‐precision `CUDART_PI_F`  
+Loop unrolling via `#pragma unroll`  
+Pinned host memory allocation (`cudaHostAlloc`)  
+Asynchronous device‐to‐host copy (`cudaMemcpyAsync`)  
+Reduced kernel‐launch and synchronization overhead",2,11,21.95
+9,09-08-2025_t15_36_01,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2307.8264120474937,102.93570667977528,22.42568349838257,115.53358941176477,47.937577196652704,2.4121153354644775,INVALID,-94.99,-53.43,-89.24,48.62,45.87,1.07,VALID,11,0.8,0,10,-97.89,-55.44,-95.23,"- Precomputed color‐wheel in device `__constant__` memory (normalized floats)
+- Device constant for repeat count (`repeat_const`) and single‐launch repeat loop
+- Pinned host memory (`cudaMallocHost`) with asynchronous H2D/D2H transfers
+- Dedicated CUDA stream and events for overlapped copy + compute
+- Tuned block size (32×8 threads) for higher occupancy
+- Use of `__float2uint_rn` intrinsic for float→int conversion
+- Manual unrolling of 3‐channel color computation
+- Early exit for out‐of‐bounds threads
+- `cudaMemcpyToSymbol` for constant‐memory initialization",2,10,22.47
+10,09-08-2025_t16_00_11,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2304.2771263936766,102.68579698136507,22.44145703315735,190.89533485354687,65.37356531896552,2.9209635257720947,INVALID,-91.72,-36.34,-86.98,34.22,40.73,0.84,VALID,6,0.2,0,5,-98.51,-60.34,-96.26,"• Constant‐memory color wheel  
+• Constant‐memory reciprocals (avoid divisions)  
+• INV255 multiplication instead of division  
+• Fused kernel (internal repeat loop)  
+• Pinned host memory for buffers  
+• Asynchronous D2H transfers",1,9,17.58
+11,09-08-2025_t16_19_15,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2311.5309968692136,103.05497650494159,22.436294078826904,NA,NA,NA,INVALID,NA,NA,NA,120.4,48.94,2.46,VALID,7,0.4,1,6,-94.79,-52.51,-89.04,"• Use of `__constant__` memory for the color wheel and range‐invariants  
+• Precompute and upload inverses to replace divisions with multiplications  
+• Remove in‐kernel axis‐zeroing branch; use a separate `clearAxes` kernel  
+• Offload verification to a GPU `verifyKernel` with `atomicMax`  
+• Conditional host/device code paths (`#ifdef __CUDA_ARCH__`) in `computeColor`",7,10,19.25
+12,09-08-2025_t16_40_06,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2296.9406059465655,102.31326484515262,22.452813863754272,NA,NA,NA,INVALID,NA,NA,NA,0.63,1.7,0.37,VALID,7,0.2,0,6,-99.97,-98.34,-98.35,"- Use of `__constant__` memory for color wheel and repeat count  
+- Single kernel launch with an internal repeat loop (reduces launch overhead)  
+- Hoisting loop‐invariant arithmetic out of the inner loop  
+- Conditional `__CUDA_ARCH__` path to avoid rebuilding data on-device  
+- Register‐buffered intermediate writes to minimize global memory stores  
+- Pinned host memory (cudaMallocHost) for faster, asynchronous transfers  
+- Use of CUDA streams and `Async` memory ops to overlap compute and data movement  
+- Timing via CUDA events instead of host‐side clocks",0,10,19.5
+13,09-08-2025_t17_01_11,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2305.9394450964787,102.94337362235719,22.40507435798645,NA,NA,NA,INVALID,NA,NA,NA,179.67,62.6,2.88,VALID,3,0.2,0,2,-92.21,-39.19,-87.15,"•  Use of __constant__ memory for the color wheel  
+•  One‐time host build + cudaMemcpyToSymbol for cw_const  
+•  Conditional CPU/GPU path (avoid wheel rebuild on device)  
+•  Precompute reciprocals (invHalfSize, invTrueRange) to replace divisions with multiplications  
+•  Loop unrolling directive (#pragma unroll)",0,6,9.89
+14,09-08-2025_t17_14_24,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2295.4457507242582,102.38349351685393,22.420772552490234,120.19324131687252,48.857406557377054,2.4694275856018066,VALID,-94.76,-52.28,-88.99,112.86,46.44,2.44,VALID,8,0.4,0,7,-95.08,-54.64,-89.12,"Precompute and use 1/π (INV_PI) to replace divisions  
+Precompute and pass inverse ranges (invRangeHalf, invTrueRange) to avoid per‐thread divisions  
+Generate and normalize the color wheel once on host; store in device constant memory  
+Use page-locked host memory (cudaMallocHost) and asynchronous transfers (cudaMemcpyAsync) on a CUDA stream  
+Replace sqrtf with rsqrtf + multiply for magnitude computation  
+Mark device function as __forceinline__ and unroll small loops (#pragma unroll)",1,11,19.23
+15,09-08-2025_t17_35_12,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2295.5366229947017,102.38760867145422,22.422481298446655,122.39846359832639,50.786862500000005,2.4155325889587402,VALID,-94.67,-50.4,-89.23,116.2,47.43,2.45,VALID,9,0.6,0,8,-94.94,-53.68,-89.07,"• Color wheel stored in __constant__ memory  
+• Inlined color computation in kernel (no per-thread wheel)  
+• Predicated writes for center axes (branch flattening)  
+• Precomputed scale/inverse range (replaced divisions with multiplications)  
+• Removed initial cudaMemset (kernel writes all pixels)  
+• Used __float2int_rn for faster float→int conversion  
+• Pinned host memory (cudaHostAlloc)  
+• One-time host-side wheel initialization",5,11,20.54
+16,09-08-2025_t17_57_17,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2302.8519706366124,102.71383226179775,22.42896580696106,117.14210873504283,49.425267659574466,2.3773725032806396,VALID,-94.91,-51.88,-89.4,117.14,49.43,2.38,basellm_stage1_VALID,1,0.2,0,0,-94.91,-51.88,-89.39,"Precomputed normalized color wheel in __constant__ memory  
+Precomputed reciprocals and offsets to replace divide operations with multiplies  
+Use of __restrict__ on device pointer for alias‐free memory access  
+Elimination of per‐thread color‐wheel setup (moved to host once)  
+Streamlined in‐kernel arithmetic and reduced local arrays",0,6,10.72
+17,09-08-2025_t18_09_32,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2294.326691102158,102.28795701482478,22.436583518981934,NA,NA,NA,INVALID,NA,NA,NA,119.91,50.17,2.4,VALID,7,0.6,0,6,-94.77,-50.95,-89.3,"Use of __constant__ memory for the color wheel  
+Pre‐computed scale/offset to replace per‐thread divisions with multiplications  
+Pinned (page‐locked) host memory via cudaHostAlloc  
+Asynchronous memcpy (cudaMemcpyAsync) and kernel launches in a dedicated stream  
+Reduced global synchronizations by using cudaStreamSynchronize",0,10,16.12
+18,09-08-2025_t18_27_13,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2311.701661696806,103.1545637,22.416550397872925,33.40814454054879,39.765827439759036,0.849175215,VALID,-98.55,-61.45,-96.21,0.36,1.1,0.33,VALID,3,0.2,0,2,-99.98,-98.93,-98.53,"• Precompute the color‐wheel once on host and store in `__constant__` memory  
+• Single kernel launch with an internal loop over `repeat`  
+• Inline and hoist invariants (no per‐thread wheel construction or device‐function calls)  
+• Replace per‐thread divisions with host‐computed multiplication factors (`scaling`, `inv_true`)  
+• Use pinned host memory (`cudaHostAlloc`) for faster H2D/D2H transfers  
+• Use `cudaEvent` timing instead of host‐side `std::chrono` to avoid extra synchronizations",0,6,12.61
+19,09-08-2025_t18_41_22,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2311.077797862691,103.03479232936687,22.432183504104614,178.95746043034484,61.07619395189004,2.9368319511413574,VALID,-92.26,-40.72,-86.91,178.96,61.08,2.94,basellm_stage1_VALID,1,0.2,0,0,-92.26,-40.72,-86.89,"Use of __constant__ memory for the color wheel  
+Hoisting divisions out of the per-pixel loop (precompute scale, neg_range, inv_truerange)  
+Inlining color computation in the kernel (eliminate __host__ __device__ overhead)  
+__restrict__ qualifier on device pointer  
+Pinned host memory (cudaMallocHost) for faster transfers  
+cudaMemcpyToSymbol for one-time wheel upload  
+Early bounds check to reduce thread divergence  
+Calculation of fx, fy via multiply/add instead of divide/subtract",0,6,11.96
+20,09-08-2025_t18_54_49,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2314.2431792211555,103.22191298202246,22.425342321395874,113.18473938080166,47.15864989495799,2.402096987,INVALID,-95.11,-54.31,-89.29,121.44,51.02,2.38,VALID,3,0.2,0,2,-94.75,-50.57,-89.39,"• Color wheel in device constant memory (`__constant__`)  
+• Single host‐side wheel build + `cudaMemcpyToSymbol` instead of per‐thread initialization  
+• Host‐computed scale factors (`scale2`, `offset_norm`) to replace thread‐local divisions  
+• Division→multiplication by reciprocal (e.g. `/255.f` → `* (1.0f/255.0f)`, `/2` → `*0.5f`)  
+• Replace `%MAXCOLS` modulo with a simple conditional wrap",0,6,11.1
+21,09-08-2025_t19_07_28,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2311.4795309279107,103.05268199910154,22.431617498397827,132.8735431,51.30097883268483,2.591144085,VALID,-94.25,-50.22,-88.45,113.11,46.74,2.42,VALID,11,0.2,0,10,-95.11,-54.64,-89.21,"• Constant‐memory color wheel and 1/π  
+• __forceinline__ + fast‐math (`__fsqrt_rn`)  
+• Vectorized `uchar4` coalesced writes  
+• Pinned host memory (cudaMallocHost)  
+• Asynchronous memset/copy with streams  
+• Precomputed kernel parameters (avoiding per‐thread divides)  
+• CUDA event–based timing (reduced sync stalls)",2,11,21.3
+22,09-08-2025_t19_30_18,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2315.3633668997977,103.36408298020692,22.40167498588562,120.00544390847463,50.20970244725739,2.394303083,INVALID,-94.82,-51.42,-89.31,183.78,62.3,2.95,VALID,5,0.4,0,4,-92.06,-39.73,-86.83,"• Use of __constant__ memory for the precomputed color wheel  
+• Use of __constant__ memory for precomputed normalization factors (replacing divisions with multiplies)  
+• Removal of cudaMemset by explicitly zeroing only necessary pixels inside the kernel  
+• Conditional compilation to eliminate wheel‐building code on the device",0,8,14.22
+23,09-08-2025_t19_46_04,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2315.786837633195,103.29076459438201,22.427222967147827,NA,NA,NA,INVALID,NA,NA,NA,8.24,14.72,0.57,VALID,7,0.6,0,6,-99.64,-85.75,-97.46,"• Use of CUDA constant memory for the color wheel and repeat count  
+• Single‐kernel launch with in‐kernel repetition instead of host‐side loop  
+• Page‐locked (pinned) host memory via cudaMallocHost  
+• Host/device code path specialization with `__CUDA_ARCH__` guard  
+• Precompute and upload lookup tables once (cudaMemcpyToSymbol)",0,10,16.74
+24,09-08-2025_t20_04_26,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2323.853901834231,103.41993832959642,22.473402500152588,NA,NA,NA,INVALID,NA,NA,NA,35.69,40.1,0.9,VALID,10,0.2,0,9,-98.46,-61.23,-96,None,0,11,18.94
+25,09-08-2025_t20_24_54,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2309.5047101209475,103.10251581345634,22.401855945587158,NA,NA,NA,INVALID,NA,NA,NA,120.07,49.82,2.41,VALID,8,0.6,0,7,-94.8,-51.68,-89.24,"• Palette in __constant__ memory instead of per‐thread array  
+• Precomputed 1/half_size and 1/truerange in __constant__ (replace divides with multiplies)  
+• Hoisted axis‐check early exit to skip expensive work on those threads  
+• CUDA events for timing (reduces CPU–GPU sync overhead)  
+• Compile‐time branching (#ifdef __CUDA_ARCH__) to strip out host‐only code in device build",0,7,13.13
+26,09-08-2025_t20_39_33,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2319.4311630733514,103.22311039237668,22.47476100921631,NA,NA,NA,INVALID,NA,NA,NA,110.6,45.51,2.43,VALID,7,0.2,0,6,-95.23,-55.91,-89.19,"– Precompute and store color wheel in device constant memory  
+– Replace per-thread wheel reconstruction with constant memory lookup  
+– Precompute scale factor to replace divisions with multiplications  
+– Use __restrict__ on kernel pointers for memory optimization  
+– Apply loop unrolling to the color component loop  
+– Tune block dimensions to 32×8 for coalesced accesses and higher occupancy  
+– Employ CUDA Graph API to batch kernel launch overhead",1,10,16.52
+27,09-08-2025_t20_57_34,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2322.4103194867603,103.4477902254374,22.454389333724976,134.74478295774497,52.225072431640626,2.585428476333618,VALID,-94.2,-49.52,-88.49,134.74,52.23,2.59,basellm_stage1_VALID,1,0.2,0,0,-94.2,-49.51,-88.47,"Use of __constant__ memory for the color wheel  
+One‐time host‐side precomputation of the color wheel  
+cudaMemcpyToSymbol to load constants once  
+Elimination of per‐thread wheel construction  
+__forceinline__ computeColor to remove call overhead  
+Early thread exit on axes to skip unnecessary work",0,6,9.57
+28,09-08-2025_t21_08_39,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2317.0530353000445,103.39335691546762,22.41492533683777,NA,NA,NA,INVALID,NA,NA,NA,163.73,56.26,2.91,VALID,10,0.4,0,9,-92.93,-45.59,-87.02,"constant‐memory for read‐only color wheel  
+precomputed inverse factors to replace divisions  
+vectorized/coalesced 32‐bit uchar4 stores  
+branch elimination via predicated writes  
+one‐time host initialization of wheel and constants",6,9,14.97
+29,09-08-2025_t23_15_17,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2321.354260982983,103.12511816920322,22.511629581451416,121.63384507499993,51.10483013771187,2.385958671569824,INVALID,-94.76,-50.44,-89.4,126.54,51.23,2.48,VALID,5,0.4,0,4,-94.55,-50.32,-88.98,"• Use of GPU constant memory for the static color wheel  
+• Precomputing and uploading scale = range/half_size  
+• Precomputing and uploading invTrueRange = 1/truerange  
+• Replacing in‐kernel divisions with multiplies by precomputed inverses  
+• Conditional host/device code to avoid rebuilding the wheel on the device  
+• Allocation of pinned host memory for faster host–device transfers",0,8,14.74
+30,09-09-2025_t00_17_48,exp0925_gpto4mini_colorwheel_ee,NVIDIA,colorwheel-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_colorwheel_ee,154,gpto4mini,gpto4mini,gpt41,2313.0116538690313,103.16698340337079,22.42054319381714,NA,NA,NA,INVALID,NA,NA,NA,129.4,52.6,2.46,VALID,4,0.2,0,3,-94.41,-49.01,-89.03,"• Use of __constant__ memory for lookup tables and scalars  
+• Host‐side precomputation of color wheel and reciprocals  
+• Replacement of per‐thread divisions with constant‐memory multiplications  
+• Elimination of per‐thread wheel‐building loops",1,7,12.61

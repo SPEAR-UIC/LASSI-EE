@@ -1,0 +1,164 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min,,
+1,09-17-2025_t14_51_31,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1265.5816275112784,157.2136406132666,8.05572772,1780.6927507366788,57.20168620711974,31.135674476623535,VALID,40.7,-63.62,286.5,897.83,150.64,5.97,VALID,2,0.2,0,1,-29.06,-4.18,-25.89,"Pinned host memory (cudaMallocHost)  
+Host‐side pointer swap instead of swap_data kernel  
+Inline warp‐level reduction helper (warpReduceSum)  
+Two‐stage warp/shared‐memory block reduction (warp_sums)  
+Dynamic blockDim-based halo indexing",1,6,15.17,,
+2,09-17-2025_t15_07_51,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1233.1655659037594,153.18683827284104,8.051303864,929.4233580994951,155.1607528487395,6.002222061157227,VALID,-24.63,1.29,-25.45,863.99,150.26,5.76,VALID,4,0.2,0,3,-29.94,-1.91,-28.46,"Pinned host memory (cudaMallocHost)
+Kernel fusion (Jacobi + swap + reduction in one kernel)
+Dynamic shared memory partitioning
+Warp‐shuffle based reductions
+Single atomicAdd per block
+Tuned block shape (32×8)
+cudaFuncSetCacheConfig to favor shared memory
+Pointer‐swap for f/f_old instead of swap kernel
+Branchless check via bitwise AND for printing",0,7,16.54,,
+3,09-17-2025_t15_25_33,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1209.180704601504,150.20738022528158,8.057480335235596,1216.882230802889,160.11440430039787,7.6034979820251465,VALID,0.64,6.6,-5.63,676.37,133.93,5.05,VALID,9,0.8,0,8,-44.06,-10.84,-37.33,"• Block size increased from 16×16 → 32×32 for higher occupancy and fewer blocks  
+• Eliminated per-iteration `swap_data` kernel by swapping pointers on the host  
+• Migrated N×N arrays to Unified Memory (cudaMallocManaged)  
+• Used cudaMemAdvise + cudaMemPrefetchAsync to prefetch arrays to GPU and avoid page faults  
+• Only transferred the single‐float error back each iteration, not the full grid  
+• Tuned warp‐level reduction to 32-lane warps and resized shared‐memory reduction array",7,11,30.4,,
+4,09-17-2025_t15_57_02,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1211.9771235650815,150.3679692,8.079125165939331,7357.564285864517,111.51190920891875,65.98378968,INVALID,507.07,-25.84,716.72,803.14,147.09,5.47,VALID,2,0.2,0,1,-33.73,-2.18,-32.29,"Eliminated swap_data kernel by swapping device pointers (std::swap)  
+Reduced global‐memory traffic in the Jacobi kernel via a register‐held newv  
+Parameterized halo indexing with blockDim rather than hard‐coded constants  
+Combined shared‐memory arrays to streamline on‐chip memory usage  
+Used sizeof(float) in cudaMemset for type safety and consistent byte counts",2,6,15.58,,
+5,09-17-2025_t16_13_39,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1217.906791906995,151.47952589285717,8.043056964874268,NA,NA,NA,INVALID,NA,NA,NA,185.51,144.92,1.29,VALID,12,0.8,0,11,-84.77,-4.33,-83.96,"GPU‐side data initialization kernel  
+Pointer swap in place of swap_data kernel  
+Use of __ldg() intrinsic for f_old reads  
+Warp‐level shuffle‐down reduction + 1 atomicAdd  
+Elimination of per‐iteration large cudaMemcpy’s",1,11,18.99,,
+6,09-17-2025_t16_33_47,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1212.5596843005019,150.8144689849624,8.047884225845337,6.4362559746835455,3.9973602358490563,1.6131446361541748,INVALID,-99.47,-97.35,-79.96,830.95,144.26,5.77,VALID,6,0.4,0,5,-31.47,-4.35,-28.3,"Use of pinned host memory (cudaHostAlloc)  
+Asynchronous initial copies (cudaMemcpyAsync)  
+Host-side pointer swap via std::swap in place of a swap_data kernel  
+Warp-level reduction with __shfl_down_sync plus #pragma unroll  
+Reducing shared‐memory array to WARPS_PER_BLOCK (actual warp count)",2,9,19.28,,
+7,09-17-2025_t16_54_11,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1207.8127196799123,149.85129860625003,8.064872741699219,0,0,1.7627999782562256,INVALID,-100,-100,-78.14,781.49,142.87,5.48,VALID,2,0.2,0,1,-35.3,-4.66,-32.05,"– Host‐side pointer swap to avoid the swap_data kernel and extra global‐memory copies  
+– Register reuse of `new_val` to remove a second global‐memory read for error computation  
+– Combined boundary tests into a single branch to lower branch divergence",0,6,11.24,,
+8,09-17-2025_t17_06_29,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1212.746894689612,150.4634734,8.064417362213135,NA,NA,NA,INVALID,NA,NA,NA,830.28,149.87,5.56,VALID,2,0.2,0,1,-31.54,-0.39,-31.06,"• Kernel‐launch reduction via pointer swap (eliminate swap_data kernel)  
+• Fused Jacobi update + error reduction in one kernel  
+• Host‐side std::swap of device pointers  
+• Dynamic blockDim‐based boundary/halo checks  
+• Consolidated branch conditions to reduce warp divergence  
+• Use of '\n' instead of std::endl to avoid flush overhead  
+• Warp reduction offsets based on blockDim.x",0,6,11.3,,
+9,09-17-2025_t17_18_49,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1204.4234616765002,149.24563423220974,8.079005002975464,1204.943439786858,59.35649917953187,20.305203437805176,VALID,0.04,-60.23,151.33,847.2,187.85,4.52,VALID,9,0.8,1,8,-29.66,25.87,-44.05,"– Offload boundary initialization to the GPU (init_boundaries kernel)  
+– Zeroing full device arrays via cudaMemset instead of host loops  
+– Per‐block error buffering (block_sums) plus a dedicated reduction kernel to slash atomic‐add contention  
+– Pointer swap for f/f_old rather than a swap_data kernel  
+– Tuned warp‐level reductions with shared memory and __shfl_down_sync",8,11,74.81,,
+10,09-17-2025_t18_34_41,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1195.611774608886,148.33754781250002,8.064344406,772.3060020097558,155.39101983772818,4.973104476928711,VALID,-35.4,4.76,-38.33,664.78,174.48,3.82,VALID,4,0.2,0,3,-44.4,17.62,-52.63,"- GPU‐side combined initialization kernel (eliminate host loops + cudaMemcpy)
+- Fast‐math intrinsic `__sinf` for sine computation
+- Larger thread blocks (32×16) to improve occupancy
+- Expanded shared‐memory tile to match new block width
+- Removal of separate swap kernel; pointer swap in host
+- Precomputed constants (`angle_scale`, `invCount`) on host
+- Single kernel launch per iteration (only `jacobi_step`)
+- Warp‐level reduction tuned to 32-wide warps",0,7,15.29,,
+11,09-17-2025_t18_51_04,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1212.4963184405506,150.4323849,8.060751438,NA,NA,NA,INVALID,NA,NA,NA,554.79,128.72,4.32,VALID,11,0.2,0,10,-54.24,-14.43,-46.41,"Pinned host memory via cudaHostAlloc  
+Asynchronous copies (cudaMemcpyAsync, cudaMemsetAsync) on dedicated streams  
+Event‐based host–device synchronization (cudaEventRecord/Wait/Synchronize)  
+Pointer swap instead of swap_data kernel  
+In‐kernel block‐level reduction in shared memory  
+Dynamic extern‐shared memory for the tile  
+Overlapped compute and copy pipelines using two streams",7,10,23.24,,
+12,09-17-2025_t19_15_21,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1211.2744232676694,150.46746707133917,8.058473348617554,NA,NA,NA,INVALID,NA,NA,NA,902.37,193.23,4.68,VALID,10,0.6,0,9,-25.5,28.42,-41.92,"• On‐GPU initialization kernel (removes host loops and memcopies)  
+• Pointer swap on host instead of array‐copy swap kernel  
+• Warp‐level shuffle + single atomicAdd per block for error reduction  
+• Fast‐math device intrinsic (__sinf)  
+• Reduced index‐arithmetic and conditional magic numbers via `blockDim` and `warpSize`",4,9,34.89,,
+13,09-17-2025_t19_51_15,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1219.6665742181644,150.94743407107234,8.083224296569824,14061.755964746633,73.13543626048218,192.2725875377655,INVALID,1052.92,-51.55,2278.66,48.49,24.74,1.96,VALID,8,0.8,3,7,-96.02,-83.61,-75.75,"Pinned (page‐locked) host memory via cudaMallocHost  
+Single host→device copy plus device→device memcpy for initialization  
+Pointer‐swap of device buffers in place of a swap_data kernel  
+Larger thread‐block (32×16) to boost occupancy and lower launch overhead  
+Clamped neighbor indices to avoid boundary‐check branches inside the kernel  
+Streamlined warp‐level + block‐level reduction with __shfl_down_sync and a small shared “warp_sums” array  
+Fewer kernel launches and cudaMemcpy calls inside the iteration loop",6,11,35.93,,
+14,09-17-2025_t20_28_19,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1197.4762753986624,148.38123680979643,8.074500799179077,NA,NA,NA,INVALID,NA,NA,NA,769.1,136.12,5.66,VALID,2,0.2,2,1,-35.77,-8.26,-29.9,"– Swap device pointers (`std::swap(d_f, d_f_old)`) instead of launching a full swap_data kernel  
+– Combine boundary checks in one compound `if` to reduce branch divergence  
+– Use `sizeof(float)` in `cudaMemset` for safer, clearer code",3,6,17.81,,
+15,09-17-2025_t20_47_13,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1223.3354228270678,151.96571389236544,8.052087545394897,NA,NA,NA,INVALID,NA,NA,NA,1041.36,146.05,7.13,VALID,4,0.2,0,3,-14.88,-3.89,-11.45,"· cudaHostAlloc for pinned (page‐locked) host memory  
+· Removal of the swap_data kernel in favor of a host‐side pointer swap  
+· Precomputed float constants (two_pi, inv_nm1) to avoid double‐precision/cast overhead  
+· Single shared‐memory tree‐reduction instead of warp‐shuffles + multi‐stage reduction  
+· Use of blockDim.x/blockDim.y for halo loads (generic boundary checks)",2,7,61.73,,
+16,09-17-2025_t21_50_02,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1242.853313,154.00765330836452,8.070320368,4970.174706706044,52.27356782978386,95.08498644828796,INVALID,299.9,-66.06,1078.21,147.2,44.88,3.28,VALID,10,0.2,0,9,-88.16,-70.86,-59.36,"• Replace swap_data kernel with host‐side pointer swap  
+• Use CUB DeviceReduce for block‐level partial sums + final reduction  
+• Eliminate in-kernel atomicAdd and custom shared‐memory reduction  
+• Allocate host arrays as pinned write‐combined memory  
+• Launch compute and memcopies asynchronously on a dedicated CUDA stream  
+• Preallocate and reuse CUB reduction workspace",0,11,24.05,,
+17,09-17-2025_t22_15_13,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1208.4270534652446,150.3004649874687,8.044756889343262,817.6652228776979,145.74950754039497,5.614936590194702,VALID,-32.34,-3.03,-30.2,766.74,126.11,6.08,VALID,2,0.2,2,1,-36.55,-16.09,-24.42,"– Warp‐aligned block dimensions (32×8)  
+– __ldg()–based read‐only caching  
+– Pointer‐swap in place of a swap_data kernel  
+– Pinned host memory with cudaMallocHost  
+– cudaMemcpyAsync / cudaMemsetAsync on a non‐blocking stream  
+– Single‐warp shuffle reduction + one‐thread final sum  
+– Bitwise iteration‐check (iter & 0x3FF)",4,6,17.03,,
+18,09-17-2025_t22_33_30,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1209.490924,149.87356669163543,8.071759700775146,4893.316214,51.49229077493904,95.03712201118469,VALID,304.58,-65.64,1077.4,789.27,140.44,5.63,VALID,3,0.2,0,2,-34.74,-6.29,-30.25,"Use of page-locked (pinned) host memory for faster H2D transfers  
+Elimination of the per-iteration swap_data kernel via host-side pointer swap  
+Combined boundary checks to reduce branching overhead  
+Use of bit-shifts for reduction offsets instead of division  
+Local register reuse of the computed stencil value",0,6,13.58,,
+19,09-17-2025_t22_48_06,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1209.7878878195488,150.28280600750938,8.051968574523926,NA,NA,NA,INVALID,NA,NA,NA,122.13,112.05,1.09,VALID,7,0.4,0,6,-89.9,-25.44,-86.46,"• GPU‐side data initialization kernel (eliminates large host→device copies)  
+• Pinned host memory for asynchronous error transfer  
+• Two CUDA streams (compute vs. copy) for overlapping compute+memcpy  
+• cudaMemsetAsync / cudaMemcpyAsync instead of blocking calls  
+• Host‐side pointer swap instead of swap_data kernel  
+• Minimized global synchronization (use stream sync only when needed)",4,10,20.5,,
+20,09-17-2025_t23_09_40,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1195.8872423845864,148.55603388297874,8.062029361724854,8.267274476519344,4.492814148351655,1.8490848541259766,INVALID,-99.31,-96.98,-77.06,895.04,157.02,5.7,VALID,3,0.2,0,2,-25.16,5.7,-29.3,"– Pointer swap instead of launching a swap_data kernel  
+– Merged boundary checks to reduce divergence  
+– Parameterized halo loads with blockDim.x/y instead of fixed constants  
+– Reduced synchronizations in reduction and used warpSize‐based shuffles  
+– Single‐thread final reduction instead of a two‐warp scheme",2,6,13.31,,
+21,09-17-2025_t23_24_05,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1199.7417606132665,148.84994824999998,8.066190004348755,NA,NA,NA,INVALID,NA,NA,NA,792.49,145.14,5.47,VALID,7,0.4,0,6,-33.94,-2.49,-32.19,None,1,10,22.78,,
+22,09-17-2025_t23_47_53,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1208.2774199663854,149.5378983447631,8.082090854644775,21.71908050656781,9.087159166666664,2.3957901000976562,INVALID,-98.2,-93.92,-70.36,779.86,142.31,5.48,VALID,2,0.2,0,1,-35.46,-4.83,-32.2,"• Pointer swap instead of swap_data kernel  
+• Register‐cached stencil result to avoid redundant global loads  
+• Merged boundary‐check branches to reduce divergence  
+• Used `sizeof(float)` in `cudaMemset` for clarity (minor)",0,6,11.97,,
+23,09-18-2025_t00_00_53,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1210.4112199588546,150.1736902,8.065853357315063,NA,NA,NA,INVALID,NA,NA,NA,641.31,177.15,3.63,VALID,6,0.2,0,5,-47.02,17.96,-55,"• GPU‐side data initialization via two small kernels (avoids host→device memcopies)  
+• Usage of fast‐math intrinsic (`__sinf`)  
+• Use of `__ldg()` for read‐only global loads (eliminates shared‐memory tiling & sync)  
+• Increased block size (32×16) for higher kernel occupancy  
+• Eliminated swap kernel; use host `std::swap` to swap device pointers  
+• Shuffle‐based warp/block reduction (reduced shared‐memory and sync)  
+• Bitwise modulo for periodic prints instead of integer `%`",2,9,17.82,,
+24,09-18-2025_t00_20_05,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1206.202840207895,149.83746263767208,8.058054924,0.8858510451388907,2.3294841216216198,0.38176560401916504,INVALID,-99.93,-98.45,-95.26,8.96,5.27,1.71,VALID,6,0.2,0,5,-99.26,-96.48,-78.78,"Precompute constant denominator to avoid runtime divisions  
+Use pinned (page-locked) host memory for faster, asynchronous transfers  
+Overlap compute and data transfer via two CUDA streams  
+Coordinate streams with a CUDA event for nonblocking synchronization  
+Remove the per-iteration swap_data kernel by swapping device pointers  
+Use cudaMemsetAsync to zero buffers without stalling the GPU",1,9,20.62,,
+25,09-18-2025_t00_41_43,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1208.0385631578947,149.87908385481853,8.066159009933472,NA,NA,NA,INVALID,NA,NA,NA,211.91,76.5,2.78,VALID,10,0.6,3,9,-82.46,-48.96,-65.54,"Pinned (page‐locked) host memory for faster DMA transfers  
+Elimination of the swap_data kernel via device pointer swap  
+Reduced grid size to only the valid interior region and early thread‐exit  
+Streamlined warp‐level reduction with __shfl_down_sync across 32 lanes  
+Smaller shared‐memory reduction array (one entry per warp) and fewer __syncthreads",6,11,28.07,,
+26,09-18-2025_t01_10_48,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1304.5710710636733,161.85594499687502,8.069406509399414,2941.6450281156285,143.21492148357035,20.547828674316406,VALID,125.49,-11.52,154.64,743.76,125,5.96,VALID,10,0.6,0,9,-42.99,-22.77,-26.14,"__ldg() read-only cache loads instead of shared-memory tiling  
+Pointer swapping in host code in place of a swap_data kernel  
+Page-locked (pinned) host allocations via cudaHostAlloc  
+Asynchronous memset (cudaMemsetAsync) and single-stream execution  
+Merged boundary conditions to reduce branch divergence",1,11,26.11,,
+27,09-18-2025_t01_37_55,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1214.1012987536876,150.44485940387017,8.074587822,150.14846476049382,61.28405827868851,8.306477785110474,VALID,-87.63,-59.26,2.87,150.15,61.28,8.31,basellm_stage1_VALID,1,0.2,0,0,-87.63,-59.27,2.92,"Pinned (page-locked) host allocations (cudaHostAllocMapped) for all host arrays  
+Asynchronous memory copies for error zeroing and occasional error retrieval (cudaMemcpyAsync on a stream)  
+Reduced sync frequency (only copy back/check error every 100 iters instead of every iteration)  
+Removed the separate swap_data kernel—pointer swap on host instead  
+Use of a dedicated CUDA stream for all async work to permit overlap  
+Elimination of per-iteration cudaDeviceSynchronize calls",0,6,10.78,,
+28,09-18-2025_t01_49_52,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1217.0956477734078,150.62925305486286,8.083524942398071,NA,NA,NA,INVALID,NA,NA,NA,778.05,142.5,5.47,VALID,2,0.2,0,1,-36.07,-5.4,-32.33,"– Swap “new” and “old” arrays on the host via pointer swap instead of launching a swap_data kernel  
+– Use a register variable (`val`) for the stencil result to avoid re‐reading global memory  
+– Combine boundary‐check conditions into one compound branch to reduce divergence  
+– (Minor) Use `sizeof(float)` in `cudaMemset` for clarity and correctness",0,6,10.85,,
+29,09-18-2025_t02_01_50,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1207.9870698796994,150.05910400500625,8.055186033248901,NA,NA,NA,INVALID,NA,NA,NA,779.11,143.22,5.44,VALID,2,0.2,0,1,-35.5,-4.56,-32.47,"• Host‐side pointer swap in place of a dedicated swap_data kernel  
+• Removal of one kernel launch per iteration (swap_data)  
+• Elimination of redundant global‐memory writes (no copy to f_old via kernel)  
+• Consolidated shared‐memory declarations for better occupancy management  
+• Use of bitwise shift for reduction strides",0,6,10.67,,
+30,09-18-2025_t02_13_32,exp0925_gpto4mini_jacobi_ee,NVIDIA,jacobi-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_jacobi_ee,235,gpto4mini,gpto4mini,gpt41,1211.4786209164367,150.68000962406015,8.043623685836792,4341.333295614493,195.73124738873753,22.185769081115723,INVALID,258.35,29.9,175.82,785.29,139.98,5.62,VALID,4,0.2,0,3,-35.18,-7.1,-30.13,"- Single boundary initialization + std::memcpy for f_old (avoid double sinf passes)
+- Ping–pong buffer pointer swap instead of swap_data kernel (remove full‐grid copy and kernel launch)
+- Bit-shift reduction in warp‐sum loop (off >>= 1)
+- Bit-mask print condition instead of modulo (num_iters & 0x3FF)
+- Using sizeof(float) for cudaMemset
+- Local variable newVal to minimize redundant memory indexing",0,7,15.49,665.83,22.19433333

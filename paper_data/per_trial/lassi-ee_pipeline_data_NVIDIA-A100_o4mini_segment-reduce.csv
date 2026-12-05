@@ -1,0 +1,181 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-21-2025_t10_26_36,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,579.4893601711432,35.90375892634208,16.144495248794556,NA,NA,NA,INVALID,NA,NA,NA,388.6,88.12,4.42,VALID,7,0.2,0,6,-32.94,145.43,-72.62,"Offload key generation to a GPU kernel instead of host loop + memcpy  
+Pre‐allocate and reuse device output buffers (d_out, d_keys_out) across all segment sizes  
+Copy input array (d_in) only once instead of per‐iteration  
+Replace O(segment_size) CPU sum with closed‐form calculation  
+Remove host‐side key buffer entirely",0,10,14.56
+2,09-21-2025_t10_42_32,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,607.4847030065996,37.87293307160804,16.042321920394897,NA,NA,NA,INVALID,NA,NA,NA,286.53,86.56,3.31,VALID,11,0.8,0,10,-52.83,128.55,-79.37,"– Pre‐allocate and reuse device buffers instead of per‐iteration `cudaMalloc`/`cudaFree`  
+– Generate keys on the GPU via Thrust `counting_iterator` + `transform_iterator` rather than host arrays + `cudaMemcpy`  
+– Initialize input with `thrust::fill_n` directly on the device  
+– Validate results with a compact GPU kernel and copy back only a single error count  
+– Use CUDA events for asynchronous, low‐overhead timing instead of CPU `std::chrono` + `cudaDeviceSynchronize`",1,10,15.01
+3,09-21-2025_t10_58_57,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,618.6451247099811,38.52068636135509,16.060668468475342,NA,NA,NA,INVALID,NA,NA,NA,385.97,82.3,4.69,VALID,2,0.2,0,1,-37.61,113.65,-70.8,"- On-the-fly key generation using `thrust::make_counting_iterator` + `thrust::make_transform_iterator` with a `KeyGetter` functor  
+- Removal of the host key array (`h_keys`) and elimination of `cudaMemcpy`/`cudaMalloc` for `d_keys`  
+- Reduced device memory allocations and host-device bandwidth by generating keys entirely on the GPU",0,6,8.87
+4,09-21-2025_t11_09_14,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,619.6910682,38.56178725846925,16.06997323036194,397.4016542054053,88.50638767,4.490783214569092,VALID,-35.87,129.52,-72.05,397.4,88.51,4.49,basellm_stage1_VALID,1,0.2,0,0,-35.87,129.53,-72.06,"• On‐device key‐generation kernel to avoid H→D transfers  
+• Pinned host memory (cudaHostAlloc) for faster async transfers and reduced CPU wake‐ups  
+• Single bulk allocation/reuse of device buffers (no per‐iteration malloc/free)  
+• Dedicated CUDA stream with asynchronous memcpy (cudaMemcpyAsync)  
+• Timing via CUDA events (cudaEventRecord/ElapsedTime) instead of host chrono  
+• Using thrust’s CUDA execution policy on a stream (thrust::cuda::par.on(stream))",0,6,10.52
+5,09-21-2025_t11_21_07,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,613.3962101660379,38.26533513513513,16.03477407,NA,NA,NA,INVALID,NA,NA,NA,333.17,81.06,4.12,VALID,2,0.2,0,1,-45.68,111.84,-74.31,"- On-the-fly key generation using thrust::counting_iterator + transform_iterator
+- Device functor (`__host__ __device__`) for key calculation to avoid host-side loops and copies
+- Elimination of host key buffers and their `cudaMemcpy` calls",0,6,9.02
+6,09-21-2025_t11_31_44,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,607.6573643569814,37.90733021998743,16.033632516860962,266.72414942073175,80.33638601823706,3.32727313,VALID,-56.11,111.93,-79.25,46.21,39.49,1.18,VALID,12,0.2,0,11,-92.4,4.18,-92.64,"Kernel fusion to eliminate intermediate memory traffic  
+Register‐resident accumulation for repeated adds  
+Shared‐memory tree‐style reduction  
+Pre‐allocation of device buffers outside the loop  
+Device‐side validation with atomicAdd  
+Warp‐aligned, occupancy-tuned block sizing  
+GPU timing via cudaEvents",2,11,18.26
+7,09-21-2025_t11_51_20,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,615.2116254,38.47459126654065,15.995771408081055,393.15538008968633,87.17240841163309,4.513265371322632,VALID,-36.09,126.57,-71.78,252.36,69.9,3.62,VALID,11,0.2,0,10,-58.98,81.68,-77.37,"- On-the-fly input via thrust::constant_iterator (eliminate input buffer & host-to-device copy)
+- On-the-fly key computation via thrust::transform_iterator (remove key buffers & kernel)
+- thrust::discard_iterator to skip unneeded output keys
+- Single, upfront allocation of max‐size device and pinned host buffers
+- Use of pinned host memory (`cudaHostAlloc`)
+- Dedicated CUDA stream with thrust::cuda::par.on(stream) and cudaMemcpyAsync for overlap
+- CUDA events for low-overhead timing instead of host synchronizations",2,11,18.31
+8,09-21-2025_t12_11_01,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,609.3994251208464,37.89779688283208,16.085712909698486,398.8241925755036,88.42976888950894,4.517703533172607,VALID,-34.55,133.34,-71.91,398.54,88.56,4.5,VALID,3,0.2,0,2,-34.6,133.68,-72.02,"– Pinned host buffers (cudaHostAlloc)  
+– GPU‐side key generation kernel (avoids host loops + memcpy)  
+– Single‐time allocation and reuse of device and host buffers  
+– Asynchronous streams/events for overlap and fine‐grained timing  
+– Thrust stream‐aware execution policy (`thrust::cuda::par.on(stream)`)  
+– Bit‐shift instead of division for key indices  
+– cudaMemcpyAsync to overlap copy with computation",0,6,10.18
+9,09-21-2025_t12_22_35,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,609.5540816876575,38.07315456733795,16.009931325912476,NA,NA,NA,INVALID,NA,NA,NA,277.11,79.17,3.5,VALID,6,0.4,0,5,-54.54,107.94,-78.14,"– On‐the‐fly key generation using thrust transform/counting iterators  
+– Hoisting of output‐buffer cudaMalloc/cudaFree outside inner loop  
+– GPU‐side timing via CUDA events instead of host chrono & cudaDeviceSynchronize  
+– Removal of redundant cudaDeviceSynchronize calls  
+– Host precomputation of log₂(segment_size) for simpler device functor",0,9,13.14
+10,09-21-2025_t12_37_07,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,636.2456881152875,39.86482870580809,15.963788747787476,410.9481426246049,91.93331474099098,4.479138135910034,VALID,-35.41,130.61,-71.94,384.47,103.91,3.7,VALID,3,0.2,1,2,-39.57,160.66,-76.82,"• On-device initialization with thrust::fill  
+• On-device key generation kernel  
+• Pre-allocation of output buffers (avoid per-iteration cudaMalloc/free)  
+• GPU-side validation kernel (minimize host↔device copies)  
+• CUDA event timing (avoid std::chrono + cudaDeviceSynchronize)  
+• Elimination of host‐side buffers and loops for input/output data",1,6,12.36
+11,09-21-2025_t12_50_54,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,635.0974078082174,39.817829936828815,15.955245018005371,NA,NA,NA,INVALID,NA,NA,NA,286.36,87.3,3.28,VALID,7,0.2,0,6,-54.91,119.25,-79.44,"Device-side fill instead of host→device memcpy  
+On-the-fly key generation with counting & transform iterators  
+Precomputed bit-shift (`__builtin_ctz`) in DivideBy functor  
+Discard iterator to avoid unused key outputs  
+Pre-allocation and reuse of output buffers (avoid per-iteration malloc/free)",0,6,9.8
+12,09-21-2025_t13_02_07,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,616.4491615626184,38.57611019861286,15.983166694641113,421.51641254898425,94.08658864864866,4.480229139328003,VALID,-31.62,143.9,-71.97,404.83,89.56,4.52,VALID,4,0.2,0,3,-34.33,132.16,-71.72,"– Pinned (page-locked) host memory allocation for h_in and h_out  
+– On-device key initialization kernel (init_keys)  
+– Division replaced with bit-shift via __ffsll  
+– Single-time allocation and reuse of device buffers (no per-iteration cudaMalloc/cudaFree)  
+– Timing via CUDA events (cudaEventRecord/ElapsedTime) instead of host chrono + cudaDeviceSynchronize",1,7,13.35
+13,09-21-2025_t13_16_49,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,678.5662673540465,42.22545665987461,16.07326388,NA,NA,NA,INVALID,NA,NA,NA,284.84,72.66,3.93,VALID,4,0.2,0,3,-58.02,72.08,-75.55,"Pinned host memory (cudaMallocHost) for faster transfers  
+Preallocating and reusing device/host buffers to avoid repeated cudaMalloc/cudaFree  
+On-the-fly GPU key generation using thrust counting_iterator + transform_iterator  
+Dropping unwanted output with thrust::make_discard_iterator  
+Replacing division with bit-shift (key_functor + __builtin_ctz)",0,7,10.79
+14,09-21-2025_t13_29_15,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,620.3601132050189,38.60343541065831,16.076546907424927,209.60845286524832,73.54499540636044,2.8540194034576416,VALID,-66.21,90.51,-82.25,158.48,57.63,2.75,VALID,6,0.4,0,5,-74.45,49.29,-82.89,"On‐the‐fly key/value generation with Thrust iterators  
+Use of thrust::discard_iterator to drop unused outputs  
+Single, pre‐allocated device and pinned host output buffers  
+Elimination of repeated cudaMalloc/cudaFree and host↔device memcpy for inputs  
+Pinned host memory (cudaHostAlloc) for faster D2H transfers  
+CUDA event‐based timing instead of cudaDeviceSynchronize + std::chrono  
+Bit‐shift key computation using __builtin_ctz instead of division  
+Use of thrust::cuda::par execution policy",3,9,14.55
+15,09-21-2025_t13_45_15,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,623.8346749593809,39.06270926925505,15.973207950592041,396.9367444013671,102.30122477272725,3.888366699,VALID,-36.37,161.89,-75.66,266.38,89.69,2.97,VALID,3,0.2,0,2,-57.3,129.61,-81.41,"• Device‐side initialization with thrust::fill_n  
+• On‐the‐fly key generation via transform_iterator + counting_iterator functor  
+• Single, pre‐allocated output buffers (d_out, d_keys_out) reused across iterations  
+• Use of bit‐shift (ctz) instead of repeated division for key computation  
+• GPU timing via CUDA events, eliminating extra cudaDeviceSynchronize and host timer overhead",0,6,10.98
+16,09-21-2025_t13_57_37,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,627.2267870783697,38.98220073621553,16.093473196029663,409.5569059,91.01128534675614,4.5032477378845215,VALID,-34.7,133.47,-72.02,271.78,92.13,2.96,VALID,3,0.2,0,2,-56.67,136.34,-81.61,"– GPU kernel for input initialization  
+– On‐the‐fly key generation with thrust transform_iterator  
+– Pre‐allocation of max‐sized device buffers outside the loop  
+– Pinned host memory (cudaHostAlloc) for faster D2H transfer  
+– CUDA events for timing (avoiding global synchronizations)",0,6,11.63
+17,09-21-2025_t14_10_38,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,648.6582061712846,40.515624268407805,16.011540412902832,390.9848877792208,100.50824060880828,3.8966612815856934,VALID,-39.72,148.07,-75.66,297.41,66.53,4.48,VALID,10,0.2,0,9,-54.15,64.21,-72.02,"Custom segmented_sum_kernel replacing Thrust  
+__restrict__ qualifiers on device pointers  
+#pragma unroll on inner loops  
+One‐time device data init via cudaMemset + fill_kernel  
+Pre-allocated, reusable device buffers  
+Pinned host memory (cudaHostAlloc) for output  
+Asynchronous memcpy (cudaMemcpyAsync + stream sync)  
+CUDA‐event timing (cudaEventRecord)  
+Elimination of repeated host ↔ device memcpy for keys  
+Fixed, optimized block/grid sizing",2,11,17.49
+18,09-21-2025_t14_29_30,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,625.1561733474575,38.92610467377666,16.059815168380737,393.6548693917738,100.16466783974357,3.9345858097076416,VALID,-37.03,157.32,-75.5,165.28,64.06,2.58,VALID,3,0.2,0,2,-73.56,64.57,-83.94,"• On-the-fly constant input generation with thrust::constant_iterator  
+• On-the-fly key generation via thrust::transform_iterator + counting_iterator (no host→device copies)  
+• Single upfront allocation of device output buffers (avoiding repeated cudaMalloc/free)  
+• Reduced host allocations (std::vector) instead of new/delete in loop  
+• Use of CUDA events for timing instead of cudaDeviceSynchronize + std::chrono  
+• One warm-up reduction to amortize first-call overhead  
+• Bit-shift key computation using __builtin_ctz instead of division",0,6,12.3
+19,09-21-2025_t14_43_11,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,595.9640678072592,36.993252007504694,16.116272687911987,NA,NA,NA,INVALID,NA,NA,NA,259.92,81.22,3.21,VALID,5,0.4,0,4,-56.39,119.55,-80.08,"Device-side initialization with thrust::fill  
+On-the-fly key generation with counting+transform iterators  
+Discard iterator to skip key outputs  
+Single preallocated device buffer for reductions  
+Pinned host memory for output transfers  
+Simplified host reference computation",1,8,12.26
+20,09-21-2025_t14_56_48,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,636.1928537655302,39.83655828706624,15.976515769958496,399.31907620089106,88.1486063,4.531003475189209,VALID,-37.23,121.28,-71.64,387.49,99.1,3.92,VALID,4,0.2,0,3,-39.09,148.77,-75.46,"Device‐side key generation (custom CUDA kernel)
+In‐place initialization of `d_in` via thrust::fill_n
+Single allocation of reduction output buffers outside loop
+Fast log₂ computation with __builtin_ctz
+GPU‐side timing using CUDA events and cudaStreamSynchronize
+Explicit thrust CUDA stream policy (thrust::cuda::par.on(0))",1,7,12.62
+21,09-21-2025_t15_10_48,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,629.2867854380834,39.35483475740391,15.995610475540161,391.81111618953474,100.46305751288658,3.907536029815674,VALID,-37.74,155.28,-75.57,388.92,99.72,3.9,VALID,3,0.2,0,2,-38.2,153.39,-75.62,"On‐device key generation kernel (bit‐shift)  
+Thrust device‐side fill for input initialization  
+Single, hoisted cudaMalloc/cudaFree for buffers  
+Reuse of host and device buffers across iterations  
+CUDA event timing instead of host-side timing + full sync  
+Kernel launch with tuned block/thread configuration  
+Precomputation of shift instead of integer division",0,6,10
+22,09-21-2025_t15_22_08,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,636.2081327193973,39.61426828105395,16.065580368041992,411.59086087567556,91.66650393,4.492792606,VALID,-35.31,131.4,-72.03,270.41,70.79,3.82,VALID,4,0.2,2,3,-57.5,78.7,-76.22,"• Pinned host memory (cudaHostAlloc)  
+• On‐the‐fly key generation via thrust::transform_iterator + counting_iterator  
+• thrust::make_discard_iterator to drop unneeded key outputs  
+• Single preallocated device output buffer (no per‐iteration cudaMalloc/free)  
+• Dual CUDA streams with cudaMemcpyAsync for overlap of compute and data transfer  
+• thrust::cuda::par.on(stream) execution policy  
+• Reuse of CUDA events instead of per‐loop event creation",6,7,19.47
+23,09-21-2025_t15_43_00,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,612.1696815,38.236526677155446,16.01065754890442,404.65623139815233,92.38531894009216,4.384576797485352,INVALID,-33.9,141.62,-72.61,390.89,100.49,3.91,VALID,9,0.2,0,8,-36.15,162.81,-75.58,"On‐device key generation via custom CUDA kernel  
+Device‐side initialization of input data with thrust::fill  
+Pre‐allocation and reuse of device output buffers  
+Use of pinned (page‐locked) host memory for faster transfers  
+Fine‐grained GPU timing with CUDA events instead of global synchronizations  
+Explicit thrust::cuda::par execution policy",2,8,13.68
+24,09-21-2025_t17_39_39,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,616.2065993661618,38.17867024500624,16.148988962173462,NA,NA,NA,INVALID,NA,NA,NA,619.88,38.17,16.24,VALID,4,0.2,0,3,0.6,-0.02,0.56,None,0,6,9.58
+25,09-21-2025_t17_50_28,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,632.9085708060454,39.53189153713028,16.010106801986694,398.7236800830987,92.72491864168619,4.303142786026001,VALID,-37,134.56,-73.12,398.72,92.72,4.3,basellm_stage1_VALID,1,0.2,1,0,-37,134.54,-73.14,"On‐device data initialization with thrust::fill  
+Device‐side key generation kernel  
+Pre‐allocation and reuse of all device buffers  
+Single, reusable host scratch buffer  
+Blocking‐sync CPU scheduling (cudaDeviceScheduleBlockingSync)  
+Timing with CUDA events in place of host chrono + extra synchronizations  
+Analytic computation of reference sum",5,6,10.79
+26,09-21-2025_t18_02_42,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,605.5868655805766,37.84900022827456,16.00875735282898,411.64893953590274,82.65908291497976,4.979968547821045,VALID,-32.02,118.39,-68.89,4.86,4.3,1.14,VALID,6,0.6,0,5,-99.2,-88.64,-92.88,"• Pinned host memory (cudaMallocHost) for faster async transfers  
+• Double‐buffered output with two host/device buffers  
+• Asynchronous cudaMemcpyAsync on multiple CUDA streams  
+• Overlapped compute and transfer via two streams  
+• On‐the‐fly key generation using thrust counting+transform iterators  
+• Discard iterator to skip writing output keys  
+• Single allocation and reuse of device buffers  
+• Stream‐based timing with cudaEvents to avoid global synchronizations",7,9,16.21
+27,09-21-2025_t18_20_25,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,627.3254407216982,39.13427867693275,16.034310817718506,NA,NA,NA,INVALID,NA,NA,NA,288.74,75.59,3.83,VALID,7,0.4,0,6,-53.97,93.16,-76.11,"- On‐the‐fly key generation via thrust::counting_iterator + transform_iterator (KeyFunctor)
+- Use of thrust::make_discard_iterator to skip unnecessary key outputs
+- Single pre‐allocation and reuse of device buffers (d_in, d_out) instead of per‐iteration cudaMalloc/cudaFree
+- Pinned host memory (cudaHostAlloc) for faster device‐to‐host transfers
+- One‐time H2D transfer for input and elimination of per‐segment H2D of keys
+- Fast log2(segment_size) via __builtin_ctz for shift computation",1,10,16.96
+28,09-21-2025_t18_38_51,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,614.2086273139918,38.244427418392966,16.062910556793213,615.1363095582376,38.9571453,15.797248840332031,VALID,0.15,1.86,-1.65,275.14,82.37,3.35,VALID,8,0.2,0,7,-55.2,115.38,-79.14,"- In-GPU initialization via thrust::fill_n (removes host→device copies)
+- On-the-fly key generation with counting_iterator + transform_iterator (eliminates key buffers and transfers)
+- Discard iterator for unused key outputs (avoids unnecessary writes)
+- Single pre-allocation of d_out and pinned host memory (reduces malloc/free overhead)
+- CUDA event–based timing instead of host synchronization (cuts sync overhead)
+- Bit-shift based key computation instead of division
+- Warm-up iteration to stabilize performance",1,11,18.46
+29,09-21-2025_t18_58_41,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,628.1630132749999,39.33375287697161,15.970975160598755,387.9244920046874,99.97852607792207,3.8855910301208496,VALID,-38.24,154.18,-75.67,378.52,102.3,3.7,VALID,3,0.2,0,2,-39.74,160.08,-76.83,"Device‐side data initialization kernels instead of host loops + cudaMemcpy  
+Pre‐allocation and reuse of the maximum‐size device buffers (no per‐iteration malloc/free)  
+Key computation via bit‐shift (strength reduction) and __builtin_ctz  
+On‐device validation kernel with atomicAdd (minimal host–device data transfer)  
+Use of CUDA events for timing (reduced sync overhead)  
+Centralized CUDA_CHECK error‐handling macro",0,6,12.45
+30,09-21-2025_t19_12_34,exp0925_gpto4mini_segment-reduce_ee,NVIDIA,segment-reduce-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_segment-reduce_ee,95,gpto4mini,gpto4mini,gpt41,633.2604095880682,39.65293710567824,15.974634408950806,403.25297223281245,103.92908576623375,3.8888649940490723,VALID,-36.32,162.1,-75.66,292.13,86.17,3.39,VALID,7,0.8,1,6,-53.87,117.31,-78.78,"Pinned (page-locked) host memory for faster DMA transfers  
+Pre-allocating and reusing device buffers to avoid repeated cudaMalloc/cudaFree  
+GPU‐side initialization kernel for input array instead of host memcpys  
+Generating keys on the fly with thrust counting/transform iterators (no host→device key transfer)  
+Asynchronous data transfers (cudaMemcpyAsync) and single CUDA stream for overlap  
+Using CUDA events for precise timing and fewer cudaDeviceSynchronize calls  
+Warm-up invocation to avoid JIT overhead in timed loop  
+Bitwise __builtin_ctzll instead of division for segment_id computation  
+Thrust execution policy bound to a CUDA stream for better pipelining",3,10,19.56

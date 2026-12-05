@@ -1,0 +1,130 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-08-2025_t08_50_44,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1689.809941,53.98743824,31.30008221,NA,NA,NA,INVALID,NA,NA,NA,1694.61,53.22,31.84,VALID,3,0.2,1,2,0.28,-1.42,1.72,None,6,6,17.06
+2,09-08-2025_t09_09_27,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1735.620966,55.43330765,31.31033731,4805.846624,64.63808751,74.3587966,VALID,176.89,16.61,137.49,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,6,6,17.94
+3,09-08-2025_t09_29_03,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1742.555765,55.6370258,31.31960797,NA,NA,NA,INVALID,NA,NA,NA,1682.55,57.74,29.14,VALID,2,0.2,0,1,-3.44,3.78,-6.96,"- Use of `__constant__` memory (and `cudaMemcpyToSymbol`) for the log-table
+- `#pragma unroll` directives on small, fixed?size loops
+- Casting `char` data to `unsigned char` to streamline indexing",1,6,13.33
+4,09-08-2025_t09_44_14,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1719.479434,54.93531522,31.30705929,NA,NA,NA,INVALID,NA,NA,NA,1578.81,76.34,30.65,VALID,7,0.8,0,6,-8.18,38.96,-2.1,"Shared?memory tiling with halo  
+Constant?memory promotion of lookup table  
+Removed redundant global?memory table copy  
+Out?of?bounds early?exit  
+Loop unrolling via `#pragma unroll`  
+Compile?time tile/radius constants",1,10,22.76
+5,09-08-2025_t10_08_53,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1719.805232,54.96328412,31.28979182,NA,NA,NA,INVALID,NA,NA,NA,1681.08,55.59,30.25,VALID,2,0.2,0,1,-2.25,1.14,-3.32,"Use of constant memory for log?table  
+Loop unrolling via `#pragma unroll`  
+Faster division with `__fdividef`  
+Removal of redundant global?memory allocations (no more `d_logTable`)",1,6,14.45
+6,09-08-2025_t10_25_09,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1750.353105,55.79690733,31.3728497,NA,NA,NA,INVALID,NA,NA,NA,1698.63,56.1,30.28,VALID,2,0.2,0,1,-2.96,0.54,-3.48,"• Use of __constant__ memory for read?only lookup table  
+• Loop unrolling via #pragma unroll on critical small loops  
+• Eliminating global?memory traffic for the log table (using constant instead of global memory)  
+• Removing unnecessary device allocation/copy for d_logTable  
+• Casting to unsigned char to simplify indexing and avoid sign extension costs",1,6,13.76
+7,09-08-2025_t10_40_41,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1712.600932,54.64571518,31.34120965,NA,NA,NA,INVALID,NA,NA,NA,1706.47,58.8,29.03,VALID,3,0.2,0,2,-0.36,7.6,-7.37,"– Placing lookup table in constant memory (cached on chip)  
+– Using `cudaMemcpyToSymbol` to preload that constant data  
+– Skipping `log2f` when the probability is zero  
+– Removing global?memory log?table fetch inside the optimized kernel",2,6,18.44
+8,09-08-2025_t11_01_10,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1732.682057,55.30411063,31.33623815,NA,NA,NA,INVALID,NA,NA,NA,1670.89,53.25,31.39,VALID,2,0.2,0,1,-3.57,-3.71,0.17,"• Use of CUDA constant memory for small, read?only lookup table  
+• Initialization via cudaMemcpyToSymbol instead of cudaMalloc/cudaMemcpy  
+• Retrieval of a device pointer to constant memory with cudaGetSymbolAddress  
+• Safe unsigned?char casting on table lookups to prevent misindexed loads (improving memory correctness/bandwidth)",1,6,15.24
+9,09-08-2025_t11_18_31,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1701.969604,54.3064961,31.34332728,NA,NA,NA,INVALID,NA,NA,NA,1668.55,55.03,30.33,VALID,2,0.2,0,1,-1.96,1.33,-3.23,"Early?exit boundary checks  
+Loop unrolling (#pragma unroll)  
+Use of __fdividef intrinsic  
+`__restrict__` qualifiers on pointers  
+Dynamic (extern) shared memory with flattened indexing  
+CUDA?event–based timing to cut host–device sync overhead",1,6,15.2
+10,09-08-2025_t11_35_40,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1715.639281,54.83013875,31.2928195,NA,NA,NA,INVALID,NA,NA,NA,1656.34,57.85,28.63,VALID,2,0.2,0,1,-3.46,5.51,-8.51,"- Thread?level early exit boundary checks to eliminate out?of?bounds work  
+- Removal of end?of?kernel conditional store by front?loading bounds check  
+- Casting input bytes to unsigned char to avoid sign?extension costs  
+- Inlined CPU reference to reduce overhead of external calls",1,6,12.89
+11,09-08-2025_t11_50_26,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1721.468428,54.91114412,31.36288738,2391.464987,51.41821302,46.5172081,INVALID,38.92,-6.36,48.32,1710.96,59.99,28.53,VALID,3,0.2,0,2,-0.61,9.25,-9.03,"Pinned host allocations via cudaHostAlloc  
+Early return boundary checks in kernels  
+#pragma unroll on fixed?size loops  
+__restrict__ (and const) qualifiers on GPU pointers  
+Promoting small accumulators to 32-bit int",2,6,16.26
+12,09-08-2025_t12_08_33,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1728.121358,55.10577508,31.36178803,NA,NA,NA,INVALID,NA,NA,NA,1407.04,75.2,64.82,VALID,6,0.6,0,5,-18.58,36.46,106.68,"Early thread?bounds exit  
+Loop unrolling via `#pragma unroll`  
+Register?resident per?thread histograms (no shared memory)  
+Unsigned?char value loads  
+Skip-zero?probability log calls  
+Use of `__fdividef`",1,9,23.34
+13,09-08-2025_t12_33_40,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1764.299858,56.29532586,31.34059453,NA,NA,NA,INVALID,NA,NA,NA,1721.9,56.47,30.5,VALID,2,0.2,0,1,-2.4,0.31,-2.68,"• Placed the precomputed log?table in __constant__ memory  
+• Replaced global?memory lookups of the log?table with constant?cache reads  
+• Added #pragma unroll on small fixed?size loops to eliminate loop?control overhead  
+• Removed device allocation and memcpy for the log?table, reducing host–device transfers",2,6,14.21
+14,09-08-2025_t12_49_42,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1732.561521,55.33559325,31.31480241,NA,NA,NA,INVALID,NA,NA,NA,1698.74,56.99,29.82,VALID,2,0.2,0,1,-1.95,2.99,-4.77,"Pinned (page?locked) host memory for faster transfers  
+Read-only data cache loads via __ldg  
+Loop unrolling via #pragma unroll  
+Use of fast divide intrinsics and early float casts  
+Use of size_t for buffer sizes (streamlined host math)",1,6,14.27
+15,09-08-2025_t13_05_46,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1728.745723,55.1432685,31.35773444,NA,NA,NA,INVALID,NA,NA,NA,1698.94,53.58,31.72,VALID,2,0.2,0,1,-1.72,-2.83,1.16,"– Use of __constant__ memory for the log?table instead of global memory  
+– cudaMemcpyToSymbol to preload constant?memory data  
+– #pragma unroll on the 16?entry entropy accumulation loop",1,6,13.9
+16,09-08-2025_t13_21_33,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1737.737082,55.51862527,31.30708194,NA,NA,NA,INVALID,NA,NA,NA,1686.84,53.21,31.71,VALID,3,0.2,0,2,-2.93,-4.16,1.29,"Pinned (page?locked) host memory via cudaMallocHost  
+Asynchronous host?device transfer with cudaMemcpyAsync in a CUDA stream  
+Loop unrolling (#pragma unroll) of fixed?size loops in the kernels  
+Dedicated CUDA stream creation for overlapped transfers and kernels",2,6,14.13
+17,09-08-2025_t13_37_26,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1712.574194,54.66230362,31.3348546,NA,NA,NA,INVALID,NA,NA,NA,1696.56,56.08,30.25,VALID,6,0.6,1,5,-0.94,2.59,-3.46,"Promotion of logTable to __constant__ memory  
+Elimination of d_logTable global allocation/copy/frees  
+Use of cudaMemcpyToSymbol for one?time constant upload  
+Insertion of #pragma unroll on fixed loops  
+Replacement of normal division with __fdividef intrinsic",2,9,21.11
+18,09-08-2025_t14_00_29,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1718.334084,54.86366049,31.31998515,NA,NA,NA,INVALID,NA,NA,NA,1653.98,53.6,30.86,VALID,6,0.2,0,5,-3.75,-2.3,-1.47,None,1,5,14.28
+19,09-08-2025_t14_16_34,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1698.44586,54.17676808,31.35137296,NA,NA,NA,INVALID,NA,NA,NA,1689.3,57.87,29.19,VALID,4,0.2,0,3,-0.54,6.82,-6.89,"Use of __constant__ memory for the log table  
+#pragma unroll on small fixed-size loops  
+Replacement of runtime log2f calls with constant-memory table lookups  
+Explicit unsigned?char casts for indexing  
+CUDA Event timers for lower overhead timing",2,7,16.64
+20,09-08-2025_t14_35_03,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1724.795642,54.99973708,31.3622787,NA,NA,NA,INVALID,NA,NA,NA,1681.51,57.27,29.36,VALID,2,0.2,0,1,-2.51,4.13,-6.38,"• Placing logTable in __constant__ memory  
+• Using cudaMemcpyToSymbol to initialize constant memory  
+• Eliminating global?memory allocation/access for d_logTable",1,6,13.75
+21,09-08-2025_t14_50_34,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1728.598923,55.20903341,31.3141377,NA,NA,NA,INVALID,NA,NA,NA,1692.97,58.06,29.17,VALID,6,0.4,0,5,-2.06,5.16,-6.85,"– Moved log?table lookup to __constant__ memory  
+– Eliminated global?memory allocation/copy of d_logTable  
+– Single cudaMemcpyToSymbol for logTable  
+– Gated log2f calls with `if (p > 0.0f)`  
+– Used `__fdividef` intrinsic for faster division  
+– Loaded pixel values as `unsigned char` to reduce sign?conversion overhead",3,9,21.25
+22,09-08-2025_t15_13_41,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1706.006604,54.53972386,31.28884983,NA,NA,NA,INVALID,NA,NA,NA,1694.36,55.52,30.53,VALID,2,0.2,0,1,-0.68,1.8,-2.43,"– Use of CUDA constant memory for the precomputed log table (c_logTable) with cudaMemcpyToSymbol  
+– Branching to skip log2f(p) when p==0 in the baseline kernel  
+– Switching the optimized kernel to read from constant memory instead of global memory for log?table lookups",1,6,16.06
+23,09-08-2025_t15_31_47,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1706.865218,54.53230041,31.30452633,NA,NA,NA,INVALID,NA,NA,NA,1522.65,50.74,30.02,VALID,5,0.2,0,4,-10.79,-6.95,-4.1,"– Moved logTable into __constant__ memory  
+– Used __ldg() to fetch lookup values via the read?only cache  
+– Early-thread exit for out?of?bounds indices  
+– #pragma unroll on small fixed?size loops  
+– Single?cycle math intrinsics (__fdividef, __log2f)  
+– Pinned host memory (cudaMallocHost) for faster DMA  
+– cudaMemcpyToSymbol for constant?memory initialization  
+– CUDA events for asynchronous timing and fewer synchronizations",3,8,18.76
+24,09-08-2025_t15_52_26,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1690.782369,53.96674759,31.33249402,NA,NA,NA,INVALID,NA,NA,NA,1658.01,55.21,30.03,VALID,2,0.2,0,1,-1.94,2.3,-4.16,"– Shared?memory tiling of the input patch (including 2?pixel halo)  
+– Cooperative strided preload into shared memory  
+– Use of `__ldg` to exploit the read?only cache  
+– Storing tile data as `char` to reduce shared?memory footprint  
+– Use of the faster intrinsic `__fdividef` for divisions  
+– Branching to skip `log2f` when probability is zero  
+– Reordered entropy computation via a precomputed lookup table and single final normalization",1,6,15.4
+25,09-08-2025_t16_09_43,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1738.330617,55.53758801,31.30551934,NA,NA,NA,INVALID,NA,NA,NA,1648.25,54.67,30.16,VALID,2,0.2,0,1,-5.18,-1.56,-3.66,"Shared?memory tiling with halo region  
+Cooperative loading of input tile into shared memory  
+Loop unrolling of small fixed-size loops  
+Conditional skipping of `log2f(0)`  
+Casting to `unsigned char` for correct and cheaper indexing",1,6,14.98
+26,09-08-2025_t16_26_33,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1731.8776,55.20794842,31.37296724,NA,NA,NA,INVALID,NA,NA,NA,1721.22,58.89,29.23,VALID,2,0.2,1,1,-0.62,6.67,-6.83,"1. Use of __constant__ memory for the log?table  
+2. #pragma unroll to unroll small fixed loops  
+3. Conditional skip of p*log2f(p) when count == 0  
+4. Casting d_val to unsigned char for indexing",2,6,13.93
+27,09-08-2025_t16_42_18,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1732.505505,55.36917237,31.297508,NA,NA,NA,INVALID,NA,NA,NA,1692.7,61.26,30.71,VALID,2,0.2,0,1,-2.3,10.64,-1.88,"- Use of constant memory for small lookup table (`c_logTable`)
+- Removal of global?memory logTable pointer in the kernel
+- Loop unrolling directives (`#pragma unroll`)
+- Conditional skip of `log2f(p)` when `p == 0.0f`
+- Fast intrinsic division (`__fdividef`)
+- Avoidance of extra device allocations for `d_logTable`",1,6,13.48
+28,09-08-2025_t16_57_38,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1735.552297,55.39572355,31.33419514,NA,NA,NA,INVALID,NA,NA,NA,1434.9,63.24,22.7,VALID,6,0.6,0,5,-17.32,14.16,-27.56,"Early?exit for out?of?bounds threads  
+Lookup table in GPU constant memory instead of global memory  
+Skip log2f computation on zero?count bins  
+Stack?initialize histogram array to leverage compiler zeroing  
+Eliminate global memory allocation/copy for log table  
+Use 32-bit integer counters for the histogram",1,9,19.97
+29,09-08-2025_t17_19_42,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1550.14658,79.49438022,31.32823324,NA,NA,NA,INVALID,NA,NA,NA,1744.22,59.67,29.23,VALID,2,0.2,2,1,12.52,-24.94,-6.7,None,7,6,16.21
+30,09-08-2025_t17_37_34,exp0925_gpto4mini_entropy_ee,NVIDIA,entropy-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_entropy_ee,171,gpto4mini,gpto4mini,gpt41,1736.90353,55.36816257,31.3698647,NA,NA,NA,INVALID,NA,NA,NA,1736.42,54.98,31.58,VALID,4,0.2,0,3,-0.03,-0.7,0.67,"Move log?table into constant memory  
+Loop unrolling with `#pragma unroll`  
+Thread?guard boundary checks (early return)  
+Use of the `__fdividef` intrinsic",4,7,16.2

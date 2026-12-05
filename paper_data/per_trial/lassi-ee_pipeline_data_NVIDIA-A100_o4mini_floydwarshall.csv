@@ -1,0 +1,108 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-22-2025_t21_52_59,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,792.1228785670454,49.60044589589905,15.971709489822388,945.189161,54.761587644483356,17.26811909675598,VALID,19.32,10.41,8.12,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,12.21
+2,09-22-2025_t22_06_21,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,793.6807679658876,49.72913522727272,15.96740723,17.902602310921026,2.3340831865965797,7.670518636703491,INVALID,-97.74,-95.31,-51.96,813.42,46.94,17.34,VALID,7,0.8,0,6,2.49,-5.61,8.6,None,1,6,11.44
+3,09-22-2025_t22_18_56,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,811.3479279,50.93183048703352,15.933304071426392,946.2085036396221,49.95801380053192,18.94435954093933,VALID,16.62,-1.91,18.9,809.35,51.26,15.79,VALID,2,0.2,0,1,-0.25,0.64,-0.9,"Pinned (page-locked) host allocations via cudaHostAlloc  
+Removal of redundant cudaDeviceSynchronize before timing  
+Scoped kernel timing to exclude unnecessary operations  
+Accurate block‐size limit check using both thread dimensions",0,6,11.98
+4,09-22-2025_t22_32_12,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,819.4187053051679,51.53552099176172,15.906440258026123,1110.4829744385067,58.38480306511383,19.020567893981934,VALID,35.52,13.29,19.58,801.15,50.83,15.76,VALID,3,0.2,0,2,-2.23,-1.37,-0.92,"Device-to-device memcpy for resetting per-iteration data (eliminating repetitive host↔device transfers)  
+Single host-to-device copy of original matrix, outside timed loop  
+Warm-up cudaDeviceSynchronize() to exclude cold-start overhead  
+Pre-computed global index in kernel (one multiplication instead of three)  
+Enforced upper bound on block size for consistent occupancy",0,6,11.63
+5,09-22-2025_t22_45_12,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,822.9267345091312,51.75615070342205,15.905510187149048,24.675448561548617,2.586504944561773,9.540958881378174,INVALID,-97,-95,-40.01,748.78,48.97,15.3,VALID,2,0.2,0,1,-9.01,-5.38,-3.81,"– One‐time host→device memory copy (moved out of the iteration loop)  
+– Fewer cudaDeviceSynchronize calls (removed pre‐kernel sync inside loop)  
+– Tightened timing window around kernel launches only",0,6,12.9
+6,09-22-2025_t22_59_23,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,814.8089202810127,51.14909199873499,15.931964874267578,19.49747516949937,2.3893747499999987,8.165007591247559,INVALID,-97.61,-95.33,-48.75,807.53,51.14,15.79,VALID,3,0.2,1,2,-0.89,-0.02,-0.89,"Pinned (page-locked) host memory allocation via cudaHostAlloc  
+One-time host→device copy to initialize a backup buffer on the GPU  
+Per-iteration device→device memcpy to reset the working buffer (avoiding repeated host→device transfers)",1,6,12.68
+7,09-22-2025_t23_13_25,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,818.7383555692601,51.36351675094817,15.947079181671143,57.66137767737973,5.853904391615541,9.856615781784058,INVALID,-92.96,-88.6,-38.19,797.96,50.63,15.76,VALID,3,0.2,0,2,-2.54,-1.43,-1.17,"• Use a one-time host→device copy for immutable data and then device→device memcpy each iteration  
+• Eliminate redundant cudaDeviceSynchronize calls by synchronizing only once after kernel launches  
+• Precompute and reuse the combined index (`idxYX`) in the kernel to reduce arithmetic  
+• Allocate and reuse device buffers across all iterations (no per-iteration alloc/free)  
+• Simplify block-size setup to reduce branching/setup overhead",0,6,13.7
+8,09-22-2025_t23_28_28,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,832.6815287863463,52.205490208464944,15.958565711975098,NA,NA,NA,INVALID,NA,NA,NA,794.09,46.09,17.23,VALID,6,0.6,0,5,-4.63,-11.71,7.97,"Replace repeated host→device copies with one initial HostToDevice plus per‐iteration DeviceToDevice copies  
+Use a dedicated “original” device buffer to avoid reuploading constant data each iteration  
+Limit threads‐per‐block to ≤256 to match hardware‐optimal occupancy  
+Use size_t for memory‐size calculations to avoid redundant casts and potential overflow",0,9,15.55
+9,09-22-2025_t23_45_17,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,826.2461999423688,51.89963918,15.921860218048096,NA,NA,NA,INVALID,NA,NA,NA,780.35,49.83,15.66,VALID,4,0.2,0,3,-5.55,-3.99,-1.64,"Pinned host memory (cudaHostAlloc)  
+Asynchronous H2D transfer (cudaMemcpyAsync + stream)  
+Removal of dead device buffer and writes  
+Reduced use of cudaDeviceSynchronize (fewer global syncs)  
+Index precomputation in kernel",0,7,14.28
+10,09-23-2025_t00_00_50,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,823.4654945025917,51.627685164245115,15.95111870765686,NA,NA,NA,INVALID,NA,NA,NA,214.94,22.51,9.56,VALID,11,0.6,0,10,-73.9,-56.4,-40.07,"- K‐tiling in a single kernel launch (processing multiple k‐values per call)
+- Flatten-once index and register caching of distance to minimize global loads/writes
+- Removal of unnecessary predecessor (`pathBuffer`) writes
+- Pinned (page-locked) host memory via `cudaHostAlloc`
+- Asynchronous `cudaMemcpyAsync` on a dedicated stream
+- Device-side snapshot buffer + device↔device restore
+- Occupancy-based block‐size selection via `cudaOccupancyMaxPotentialBlockSize`
+- Kernel timing with CUDA events instead of full device synchronizations",3,11,26.6
+11,09-23-2025_t00_28_51,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,809.9481716356329,50.812044598355484,15.945533514022827,17.879899833962234,2.2293929648241173,8.026913881,INVALID,-97.79,-95.61,-49.66,782.58,50.65,15.47,VALID,6,0.4,0,5,-3.38,-0.32,-2.98,"- Eliminated unused global‐memory writes in the kernel (dropped `pathBuffer` update)  
+- Prefetched the original distance matrix to a dedicated device buffer and used `cudaMemcpyDeviceToDevice` for in-loop resets  
+- Reduced host↔device PCIe transfers by moving the working-matrix reset onto the GPU  
+- Cached the flat index (`idxYX`) in the kernel to avoid redundant multiplications  
+- Minimized unnecessary `cudaDeviceSynchronize()` calls for more efficient GPU utilization",1,9,22.31
+12,09-23-2025_t00_52_36,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,831.1197173403041,52.23857604179861,15.91672420501709,24.255057847071118,2.5186811807732483,9.632573127746582,INVALID,-97.08,-95.18,-39.48,758.97,49.22,15.42,VALID,3,0.2,0,2,-8.68,-5.78,-3.12,"One‐time host→device copies for both distance and path buffers  
+CUDA event–based timing and synchronization (instead of std::chrono + cudaDeviceSynchronize)  
+Elimination of per‐iteration cudaDeviceSynchronize calls  
+Hoisting of block‐size validity check out of the main loop  
+Consolidation/reduction of CUDA API calls",0,6,15.96
+13,09-23-2025_t01_09_52,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,826.7107879206701,51.83115086860393,15.95520806312561,1016.4452592151106,52.912096444677516,19.21208691596985,VALID,22.95,2.09,20.41,646.87,42,15.4,VALID,7,0.2,0,6,-21.75,-18.97,-3.48,"- Removal of unused global‐memory writes (to `pathBuffer`)  
+- Kernel‐side bounds checking to kill off stray threads  
+- Consolidated address calculation (`idxYX`) to less arithmetic  
+- Use of CUDA events in place of host-side `std::chrono` + `cudaDeviceSynchronize()`  
+- Expanded block‐size limit to hardware max and use of ceiling‐division grid sizing",0,10,19.15
+14,09-23-2025_t01_30_26,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,824.5266015988601,51.791624721518986,15.922186613082886,19.533085881521757,2.628919457259161,7.431943893432617,INVALID,-97.63,-94.92,-53.32,818.85,52.02,15.74,VALID,3,0.2,0,2,-0.69,0.44,-1.14,"Pinned host memory allocation (cudaHostAlloc)  
+One-time host-to-device copy into “orig” buffers  
+Device-to-device memcpy resets (cudaMemcpyDeviceToDevice) inside loop  
+Removal of repeated host-to-device transfers from timed region",0,6,13.05
+15,09-23-2025_t01_44_47,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,822.8120390252848,51.61907911346397,15.942822694778442,23.320606070763176,2.434282536803367,9.588728189468384,INVALID,-97.17,-95.28,-39.86,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,11.86
+16,09-23-2025_t01_57_47,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,812.3272839797468,50.99330891840608,15.933791399002075,17.598048099339465,2.303385540897093,7.6490137577056885,INVALID,-97.83,-95.48,-52,763.3,45.43,16.8,VALID,2,0.2,0,1,-6.04,-10.91,5.44,#NAME?,0,6,14.71
+17,09-23-2025_t02_13_46,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,830.7182741316658,52.180547018987355,15.924921035766602,21.296485458487126,2.597108998771504,8.199765444,INVALID,-97.44,-95.02,-48.51,776.07,50.17,15.48,VALID,11,0.8,8,10,-6.58,-3.85,-2.79,"Pinned host memory (cudaMallocHost)  
+Asynchronous H2D and D2D copies (cudaMemcpyAsync)  
+One-time H2D copy of original matrix  
+Device-to-device buffer reset per iteration  
+Stream-based minimal synchronization (cudaStreamSynchronize vs cudaDeviceSynchronize)  
+CUDA event timing (cudaEventRecord/ElapsedTime)  
+Dead-write elimination in kernel (removing unused pathBuffer writes)  
+Index precomputation in kernel to reduce arithmetic",9,11,34.71
+18,09-23-2025_t02_49_47,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,821.3228326212745,51.655276853612165,15.906819105148315,NA,NA,NA,INVALID,NA,NA,NA,812.45,51.49,15.78,VALID,6,0.2,0,5,-1.08,-0.32,-0.8,"• Use of page‐locked host memory via cudaMallocHost  
+• Single initial host→device copy into a device “backup” buffer  
+• Per‐iteration buffer reset via cudaMemcpyDeviceToDevice  
+• Replacement of std::chrono + cudaDeviceSynchronize with CUDA event timing  
+• Elimination of redundant host↔device synchronizations",0,9,15.99
+19,09-23-2025_t03_07_04,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,831.0396456956674,52.10253050094818,15.952478170394897,1015.8410283403405,50.46385952976489,20.136125326156616,VALID,22.24,-3.15,26.23,827.92,51.91,15.96,VALID,2,0.2,0,1,-0.38,-0.37,0.05,"• Use of CUDA event API for timing (cudaEventRecord/ElapsedTime) instead of host‐side `std::chrono`  
+• Removal of redundant `cudaDeviceSynchronize()` calls around each kernel pass  
+• Single synchronization point via CUDA event rather than multiple full-device syncs",0,6,13.51
+20,09-23-2025_t03_22_02,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,831.3468636455697,52.187250474383305,15.932299852371216,53.32761487368073,6.979994038,7.655475616455078,INVALID,-93.59,-86.63,-51.95,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,14.02
+21,09-23-2025_t03_37_12,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,812.9036027333756,51.15794257133799,15.899126768112183,994.9449320266624,52.47577769670388,18.96433687210083,VALID,22.39,2.58,19.28,814.47,45,18.11,VALID,2,0.2,0,1,0.19,-12.04,13.91,None,0,6,13.14
+22,09-23-2025_t03_51_29,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,825.9731987396956,51.91507976869455,15.917967081069946,21.443751213061223,2.8899616304347817,7.421969652175903,INVALID,-97.4,-94.43,-53.37,777.19,49.98,15.55,VALID,6,0.2,0,5,-5.91,-3.73,-2.31,"Pinned host memory (cudaMallocHost)  
+One‐time H2D copy + repeated device‐to‐device memcpy  
+Eliminated unnecessary device memory allocation (pathBuffer) and kernel writes  
+Replaced std::chrono + device sync with CUDA events for timing  
+Streamlined block/thread configuration to reduce CPU‐side overhead",0,5,13.67
+23,09-23-2025_t04_06_34,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,818.1864241789109,51.39337427,15.929168701171875,NA,NA,NA,INVALID,NA,NA,NA,794.94,50.79,15.65,VALID,8,0.8,0,7,-2.84,-1.17,-1.75,"- Eliminated `pathBuffer` (no global‐memory writes for path tracking)  
+- One‐time Host→Device copy of the initial matrix  
+- Device→Device memcpy for per‐iteration buffer reset  
+- Reduced synchronizations via CUDA events instead of repeated `cudaDeviceSynchronize()`  
+- Kernel boundary checks to eliminate idle threads  
+- Use of CUDA events for timing measurement",0,11,22.71
+24,09-23-2025_t04_30_34,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,817.119342,51.29412719797596,15.931411504745483,19.363018380024965,2.399364139650872,8.074015140533447,INVALID,-97.63,-95.32,-49.32,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,11.8
+25,09-23-2025_t04_43_30,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,809.4839559841771,50.81482088077166,15.933619499206543,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,12.16
+26,09-23-2025_t04_56_48,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,804.9780359315589,50.59548638378721,15.912585973739624,345.10688285801683,25.007612764598537,13.803069114685059,INVALID,-57.13,-50.57,-13.26,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,11.78
+27,09-23-2025_t05_09_44,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,802.3878141369688,50.464400887198984,15.903090238571167,18.010227955306107,2.427227737771737,7.426219463348389,INVALID,-97.76,-95.19,-53.3,782.33,50.6,15.46,VALID,10,0.2,0,9,-2.5,0.27,-2.79,"Pinned (page-locked) host memory via cudaHostAlloc  
+One-time staging of the input matrix on the device + per-iteration device-to-device reset  
+Use of cudaMemcpyAsync for d2d copy  
+Elimination of redundant kernel writes to pathBuffer  
+Hoisting and reusing index arithmetic (idxYX) in the kernel  
+Switching from cudaDeviceSynchronize to cudaEvent timing to reduce host sync overhead",0,11,21.53
+28,09-23-2025_t08_13_00,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,789.3777583234513,49.52160068856601,15.948731660842896,19.347736968625007,2.3974668102372045,8.078120946884155,INVALID,-97.55,-95.16,-49.35,736.52,47.86,15.4,VALID,4,0.2,0,3,-6.7,-3.36,-3.44,"• Use of pinned (page-locked) host memory via cudaMallocHost  
+• Removed redundant per-iteration host→device memcpy (moved to a single copy)  
+• Precomputation of the linear index (idxYX) inside the kernel to cut down on arithmetic instructions",0,7,16.7
+29,09-23-2025_t08_31_00,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,813.7531035819735,51.050767174462706,15.949039459228516,21.61631103789472,2.256382544689799,9.586125612258911,INVALID,-97.34,-95.58,-39.9,787.45,49.31,15.97,VALID,4,0.2,0,3,-3.23,-3.41,0.13,"- Use CUDA events (`cudaEventRecord`/`cudaEventElapsedTime`) instead of host‐side `std::chrono` and `cudaDeviceSynchronize()`, cutting down host–device sync overhead.  
+- Eliminate redundant `cudaDeviceSynchronize()` calls around the H2D memcpy and kernel launches, allowing better GPU pipelining.  
+- Simplify and enforce block size clamp (`blockSize * blockSize <= 256`) to maintain good SM occupancy without extra data structures or branching.",0,7,16.22
+30,09-23-2025_t08_48_36,exp0925_gpto4mini_floydwarshall_ee_NVIDIA,NVIDIA,floydwarshall-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_floydwarshall_ee_NVIDIA,295,gpto4mini,gpto4mini,gpt41,819.6956117133302,51.423570175410866,15.945607423782349,51.28339380882353,6.642859171018277,7.726516485214233,INVALID,-93.74,-87.08,-51.54,740.63,48.19,15.38,VALID,4,0.2,0,3,-9.65,-6.29,-3.55,"• Move host→device cudaMemcpy outside the iteration loop to avoid repeated data transfers  
+• Precompute thread’s global linear index (`idx`) once in the kernel to cut redundant address arithmetic  
+• Pull grid/block‐dim setup out of the loop to eliminate per‐iteration launch‐configuration overhead",5,7,17.06

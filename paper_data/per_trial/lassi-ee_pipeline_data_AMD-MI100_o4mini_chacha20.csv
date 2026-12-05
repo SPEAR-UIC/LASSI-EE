@@ -1,0 +1,120 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-13-2025_t06_56_05,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,988.8433704225351,38.71843457943924,25.604666709899902,NA,NA,NA,INVALID,NA,NA,NA,897.11,35.77,25.06,VALID,7,0.8,0,6,-9.28,-7.62,-2.13,"Offload hex decoding to host  
+Minimize device memory allocations and transfers  
+Single‐threaded, minimal kernel launch  
+Separate decode and crypt so GPU only does essential work  
+One‐time data setup before timed loop",11,7,50.4
+2,10-13-2025_t07_48_47,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1034.7509252450982,38.84207317073169,26.65604591369629,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,4,6,26.86
+3,10-13-2025_t08_17_58,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,953.0117436,37.125063451776654,25.55033540725708,NA,NA,NA,INVALID,NA,NA,NA,836.83,35.17,23.82,VALID,7,0.2,0,6,-12.19,-5.27,-6.77,"- Use of `__constant__` memory for the lookup table and for raw key/nonce  
+- One-time hex decoding in a preprocessing kernel  
+- Splitting work into two kernels (decode once + lightweight repeated encrypt)  
+- Storing raw key/nonce in constant memory to eliminate per-iteration global loads  
+- Using pinned host memory (`hipHostMalloc`) for faster, lower-energy host–device transfers  
+- Freeing unneeded device buffers early to reduce memory-access overhead",11,7,54.13
+4,10-13-2025_t09_14_32,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1011.5192838028169,38.397885514018704,26.389936923980713,NA,NA,NA,INVALID,NA,NA,NA,936.09,38.42,24.34,VALID,11,0.2,0,10,-7.46,0.06,-7.77,"- Host‐side precomputation of hex decoding (removes per‐kernel conversion overhead)  
+- Use of __constant__ memory for the lookup table (lower‐energy accesses vs. global memory)  
+- hipMemcpyToSymbol for direct constant‐memory uploads  
+- Asynchronous memset (hipMemsetAsync) and kernel launches on a dedicated stream  
+- Slimmed kernel that only performs ChaCha20 crypt, eliminating redundant device loops",3,11,32.85
+5,10-13-2025_t09_49_47,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1021.0697846889952,38.786547619047624,26.418936014175415,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,2,18.66
+6,10-13-2025_t10_10_44,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1019.2013290865382,38.6704067,26.371628761291504,823.0435554404145,34.20221649484537,23.99298095703125,INVALID,-19.25,-11.55,-9.02,883.09,36.29,24.38,VALID,3,0.2,0,2,-13.35,-6.16,-7.55,"Host‐side pre-processing of hex data (offloading conversion from GPU to CPU)  
+Elimination of device lookup table and hex_to_raw kernel work  
+Minimized GPU allocations/transfers (only raw key, raw nonce, and result)  
+Simplified kernel so only thread 0 performs crypt, avoiding unnecessary per-thread loops  
+Precomputed expected keystream on host to remove extra device-to-host copies",0,6,20.6
+7,10-13-2025_t10_33_50,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1025.9292725581395,38.593333333333334,26.574057579040527,NA,NA,NA,INVALID,NA,NA,NA,907.85,35.13,25.92,VALID,5,0.4,0,4,-11.51,-8.97,-2.46,"- Offload hex‐to‐raw conversion to host (reduces GPU compute and divergence)  
+- Remove device lookup table and related memcopies (lowers memory footprint and bus traffic)  
+- Copy only raw byte data to GPU once (minimizes PCIe transfers and allocations)  
+- Simplify kernel to just the crypt operation (reduces idle threads and instruction overhead)  
+- Use HIP events for in‐kernel timing (decreases CPU/GPU synchronization cost)",11,5,43.08
+8,10-13-2025_t11_19_34,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1016.3246786729859,38.66707547169812,26.35818839073181,NA,NA,NA,INVALID,NA,NA,NA,901.46,37.98,23.66,VALID,9,0.4,0,8,-11.3,-1.78,-10.24,"Offload hex decoding to host  
+Single‐thread kernel launch with __launch_bounds__(1)  
+Use of __constant__ memory for lookup tables  
+Eliminate unnecessary device allocations/transfers  
+Strip out unused device‐side code in the hot kernel",2,11,31.24
+9,10-13-2025_t11_53_19,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,993.3527807038835,38.72126811594202,25.641639709472656,NA,NA,NA,INVALID,NA,NA,NA,199.68,32.33,6.14,VALID,10,0.8,0,9,-79.9,-16.51,-76.05,"• Host‐side hex decoding (no device‐side lookup)  
+• Reduced device memory transfers (raw buffers only)  
+• Right‐sized kernel launch (1×64 threads, one wavefront)  
+• __launch_bounds__(64) annotation  
+• __restrict__ qualifiers on kernel arguments  
+• Elimination of unused device code and data structures",0,11,30.13
+10,10-13-2025_t12_25_55,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,978.5170167487686,38.27517156862745,25.489603757858276,890.5485023809524,33.75201421800948,26.40619397163391,VALID,-8.99,-11.82,3.6,890.55,33.75,26.41,basellm_stage1_VALID,1,0.2,0,0,-8.99,-11.82,3.61,"• One-time host-side hex decoding  
+• Single-thread (1×1) GPU kernel launch  
+• In-kernel zero initialization (vs. `hipMemset`)  
+• Elimination of unnecessary device memory transfers (no hex strings or lookup table on GPU)  
+• Reduced allocation and launch overhead",0,6,19.2
+11,10-13-2025_t12_47_35,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,985.6826896551725,38.60098039215685,25.62297821044922,NA,NA,NA,INVALID,NA,NA,NA,903.78,34.8,26.03,VALID,3,0.2,0,2,-8.31,-9.85,1.59,"- Offload hex‐to‐raw conversion to host (avoiding GPU compute for parsing)  
+- Remove unnecessary device data (hex strings and lookup tables) and their transfers  
+- Nullify unused pointers to skip allocations and hipMemcpy calls  
+- Trim the kernel to just the crypt operation, reducing per‐launch work  
+- Fewer device malloc/free cycles for transient data",0,6,17.74
+12,10-13-2025_t13_07_46,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,968.8020068965517,38.15009803921567,25.404932022094727,NA,NA,NA,INVALID,NA,NA,NA,191.45,35.75,5.34,VALID,7,0.6,0,6,-80.24,-6.29,-78.98,"Pre-decode data on host instead of in‐kernel  
+Use __constant__ memory for key/nonce via hipMemcpyToSymbol  
+Single‐thread GPU kernel instead of 256 threads  
+Remove device lookup table and hex_to_raw kernel  
+One‐time host preprocessing of keystream",1,10,27.58
+13,10-13-2025_t13_37_50,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,976.8119364832537,36.95022619,26.46874213218689,NA,NA,NA,INVALID,NA,NA,NA,899.47,34.52,26.03,VALID,7,0.2,0,6,-7.92,-6.58,-1.66,"Host‐side preprocessing (hex → raw conversion)  
+Minimized device memory allocations & transfers (copy raw data once)  
+Single‐warp kernel via __launch_bounds__(64)  
+Pruned unused kernel parameters (nullptr placeholders)  
+HIP‐event timing instead of CPU‐chrono + sync",0,10,29.48
+14,10-12-2025_t16_37_13,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,990.0653283018869,38.58328638497653,25.641942501068115,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,16.08
+15,10-12-2025_t16_55_29,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1042.901446313364,39.51722477064219,26.365814924240112,NA,NA,NA,INVALID,NA,NA,NA,927.83,35.98,25.82,VALID,4,0.2,0,3,-11.03,-8.95,-2.07,"• Host‐side pre‐conversion of ASCII‐hex to raw bytes  
+• Eliminated device‐side hex‐to‐raw kernel and loops  
+• Removed repeated device transfers of ASCII inputs (key, nonce, keystream)  
+• Minimized kernel work to a single-threaded encryption only  
+• One-time device memory uploads for raw buffers",11,5,37.69
+16,10-12-2025_t08_06_58,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1045.3891062770563,39.32312499999999,26.579365253448486,NA,NA,NA,INVALID,NA,NA,NA,246.21,37.26,6.61,VALID,10,0.2,0,9,-76.45,-5.25,-75.13,"Host‐side preprocessing of hex data  
+Use of __constant__ memory for key/nonce  
+Grid-parallel 64-byte block kernel (no single‐thread crypto)  
+Elimination of per‐iteration hipMemset and redundant device buffers  
+Function inlining and register‐resident state  
+Coalesced write patterns  
+Reduced host↔device transfers via hipMemcpyToSymbol",2,11,31.15
+17,10-12-2025_t08_40_31,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1058.4819309734514,40.08440529,26.37260103225708,NA,NA,NA,INVALID,NA,NA,NA,37.93,27.81,1.31,VALID,11,0.4,0,10,-96.42,-30.62,-95.03,"Host-side preprocessing of hex strings  
+Use of constant memory for key and nonce  
+Pinned+mapped host memory to avoid result copy  
+Asynchronous memory ops (hipMemsetAsync) and streams  
+Event-based timing instead of repeated hipDeviceSynchronize  
+Warm-up kernel launch to prime caches  
+Pre-decoded reference keystream with one-time memcpy",1,10,27.71
+18,10-12-2025_t09_10_38,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1065.3542556603775,41.403849765258215,25.671642780303955,997.7601577102802,38.567744186046504,25.92427110671997,VALID,-6.34,-6.85,0.98,994.13,41.37,24.06,VALID,3,0.2,0,2,-6.69,-0.08,-6.28,"Use of GPU constant memory for key/nonce  
+Offloading hex→raw conversion to the host (CPU)  
+Launching the kernel with only 1 block × 1 thread  
+Removing all non‐essential device buffers (only result remains)  
+Eliminating per‐iteration data transfers for key/nonce/LUT  
+Using hipMemcpyToSymbol for one‐time constant‐memory initialization",0,6,18.54
+19,10-12-2025_t09_31_37,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1053.291174384236,40.84676470588234,25.69071912765503,NA,NA,NA,INVALID,NA,NA,NA,1048.6,41.5,25.31,VALID,4,0.2,0,3,-0.45,1.6,-1.48,"- Use of `__constant__` memory for small, read‐only key and nonce  
+- Host‐side pre‐decoding of hex strings to raw bytes  
+- Single‐threaded kernel launch (blockDim.x = 1) to eliminate idle threads  
+- Eliminated device‐side hex decoding and superfluous data transfers",0,7,24.76
+20,10-12-2025_t09_58_50,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1088.0808714285715,40.83424170616113,26.661568641662598,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.33
+21,10-12-2025_t10_18_27,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,965.8756810945274,37.79371287128711,25.50624179840088,NA,NA,NA,INVALID,NA,NA,NA,928.6,37.92,24.5,VALID,5,0.4,0,4,-3.86,0.33,-3.95,"- In‐kernel parallel zero‐initialization of the result buffer (replacing host‐side hipMemset).
+- Elimination of per‐iteration hipMemset kernel launch and host‐device synchronization.
+- Fusing memory initialization and computation into one kernel launch to reduce idle/wait overhead.",2,8,22.03
+22,10-12-2025_t10_42_52,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,962.1852248803825,37.87988095238096,25.505372047424316,NA,NA,NA,INVALID,NA,NA,NA,1008.36,37.36,26.99,VALID,3,0.2,1,2,4.8,-1.37,5.82,None,11,3,29.92
+23,10-12-2025_t11_15_01,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,961.4433971291865,37.15980952380952,25.763977766036987,1006.8257126903554,41.291868686868675,24.330260515213013,VALID,4.72,11.12,-5.56,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,18.35
+24,10-12-2025_t11_35_37,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1011.4376941747572,39.472608695652184,25.619508504867554,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,6,6,30.51
+25,10-12-2025_t12_08_23,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,969.8953827669902,37.985434782608706,25.560647010803223,NA,NA,NA,INVALID,NA,NA,NA,895.2,36.89,24.32,VALID,6,0.2,0,5,-7.7,-2.88,-4.85,"- Host‐side pre-decoding of hex strings to raw byte arrays  
+- Single, one-time upload of raw buffers to GPU rather than multiple device memcpys  
+- Kernel launch with only <<<1,1>>> threads (minimizing active GPU hardware)  
+- Removal of device hex_to_raw and unnecessary kernel arguments  
+- Reduced device memory footprint by allocating only needed raw buffers",0,9,29.01
+26,10-12-2025_t12_39_47,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,998.2571911764707,38.895365853658525,25.742629289627075,NA,NA,NA,INVALID,NA,NA,NA,935.22,38.48,24.36,VALID,2,0.2,11,1,-6.31,-1.07,-5.37,"• Hoisting hex‐to‐raw conversions into a single precomputation step  
+• Introducing a dedicated grid‐stride `hex_to_raw_kernel` for full‐device parallelism  
+• Removing conversion work from the timed encryption kernel, leaving only ChaCha20 crypt calls in the loop  
+• Choosing an optimal per‐kernel thread count (128) and computing blocks dynamically for high occupancy  
+• Synchronizing after precompute to isolate the timed region and avoid hidden overhead",11,1,35.29
+27,10-12-2025_t13_17_30,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1019.9909288732397,38.71947429906543,26.384655475616455,NA,NA,NA,INVALID,NA,NA,NA,944.82,36.63,25.8,VALID,6,0.4,9,5,-7.37,-5.4,-2.22,"Host‐side pre‐decoding of hex data  
+One‐time transfer of raw buffers to the GPU  
+Hybrid CPU fallback for small workloads  
+Stripped‐down GPU kernel to only perform encryption",11,5,30.99
+28,10-12-2025_t13_50_58,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1018.8962735294115,38.71424390243902,26.37791895866394,NA,NA,NA,INVALID,NA,NA,NA,916.55,37.69,24.38,VALID,7,0.2,0,6,-10.04,-2.65,-7.57,"Host-side pre-processing of hex data  
+One-time precomputed raw buffers on host  
+Single-thread kernel launch (1×1 instead of 1×256)  
+Minimized device-to-host data transfers (only essential result)",0,10,32.26
+29,10-12-2025_t14_25_51,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1013.7064264705886,38.35595121951221,26.384527683258057,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.01
+30,10-12-2025_t14_45_10,exp0925_gpto4mini_chacha20_ee_AMD,AMD,chacha20-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_chacha20_ee_AMD,130,gpto4mini,gpto4mini,gpt41,1015.2695446009388,38.481542056074744,26.352758407592773,NA,NA,NA,INVALID,NA,NA,NA,852.68,35.27,24.28,VALID,5,0.4,0,4,-16.01,-8.35,-7.87,"• Host‐side precomputation of hex→byte conversion  
+• One‐time transfer of raw buffers to the GPU  
+• Removal of device-side hex conversion from the kernel  
+• Reduced kernel launch configuration (1 thread instead of 256)",0,8,23.05

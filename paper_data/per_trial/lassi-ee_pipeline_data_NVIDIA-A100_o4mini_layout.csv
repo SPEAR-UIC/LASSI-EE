@@ -1,0 +1,149 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-08-2025_t21_35_22,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1236.48551,63.90081916,19.35886025,1289.965018,64.36930204,20.04705667,VALID,4.33,0.73,3.55,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,11.07
+2,09-08-2025_t21_47_42,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1292.573159,66.97244885,19.30324817,875.1053517,90.58993089,9.661943436,VALID,-32.3,35.26,-49.95,859.62,88.89,9.67,VALID,2,0.2,0,1,-33.5,32.73,-49.9,"Pinned host memory (cudaMallocHost) for faster async transfers  
+Asynchronous cudaMemcpyAsync with a dedicated stream  
+CUDA Graph capture/instantiate/launch to minimize kernel?launch overhead  
+__ldg() intrinsics to leverage the GPU read?only cache  
+Vectorized memory loads via int4 pointers and 16-byte alignment hints  
+#pragma unroll on inner loops for instruction?level parallelism  
+__launch_bounds__ to guide register/occupancy trade-offs",0,6,12.01
+3,09-08-2025_t22_01_05,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1295.32873,67.11520571,19.30877495,935.4658672,91.62180454,10.21427774,VALID,-27.78,36.51,-47.1,919.83,90.09,10.21,VALID,3,0.2,0,2,-28.99,34.23,-47.12,"Constant?memory parameters  
+Vectorized int4 loads  
+Loop unrolling  
+__ldg read?only cache loads  
+cudaDeviceSetCacheConfig(cudaFuncCachePreferL1)  
+Pinned host memory with asynchronous memcpy  
+CUDA events for timing",0,6,12.03
+4,09-08-2025_t22_14_32,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1297.720913,67.03076838,19.36572123,NA,NA,NA,INVALID,NA,NA,NA,1267.65,65.75,19.29,VALID,2,0.2,0,1,-2.32,-1.91,-0.39,• Use of page?locked (pinned) host memory via cudaHostAlloc/cudaFreeHost to speed up H2D and D2H transfers and reduce energy per byte transferred,0,6,11.84
+5,09-08-2025_t22_27_43,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1303.105527,67.34370109,19.35127044,930.7442815,91.51789756,10.17781019,VALID,-28.57,35.9,-47.4,861.63,97.14,8.87,VALID,8,0.4,0,7,-33.88,44.25,-54.16,"• GPU?side initialization kernels to eliminate large host?to?device memcpy  
+• Pinned (page?locked) host memory via cudaHostAlloc  
+• Asynchronous cudaMemcpyAsync with custom CUDA stream  
+• CUDA event?based timing instead of global cudaDeviceSynchronize  
+• Vectorized global?memory loads (int4) in AoS kernel  
+• Loop unrolling pragmas in device loops  
+• Computing reference sums on GPU instead of host",1,7,14.84
+6,09-08-2025_t22_43_58,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1297.474525,67.01805998,19.36205482,1018.628528,77.69818097,13.11948895,VALID,-21.49,15.94,-32.24,1009.24,82.05,12.3,VALID,4,0.2,0,3,-22.22,22.43,-36.47,"Pinned (page-locked) host memory for faster async transfers  
+GPU-side data initialization kernels (FillAoS/FillSoA)  
+Asynchronous cudaMemcpyAsync with a single stream + cudaEvents  
+16-byte alignment + int4 vector loads  
+__ldg read-only cache loads  
+__launch_bounds__ occupancy hints  
+#pragma unroll loop unrolling  
+OpenMP parallelism for host reference build",0,7,15.43
+7,09-08-2025_t23_00_49,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1300.017945,67.18413678,19.35529923,846.5071146,94.79279024,8.935462952,VALID,-34.88,41.09,-53.83,820.49,99.94,8.21,VALID,5,0.2,0,4,-36.89,48.76,-57.58,"– Smaller block size (128 threads)  
+– GPU?side data initialization kernel (InitAoS)  
+– Pinned host memory (cudaMallocHost)  
+– Asynchronous copies and non?blocking stream  
+– Vectorized int4 loads with __ldg read?only cache  
+– Loop unrolling pragmas  
+– __launch_bounds__ launch hints  
+– Formula?based reference computation",0,4,9.78
+8,09-08-2025_t23_12_03,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1299.034657,67.13332102,19.35248351,NA,NA,NA,INVALID,NA,NA,NA,1093.73,57.17,19.13,VALID,2,0.2,0,1,-15.8,-14.84,-1.15,"• Use of pinned (page-locked) host memory via cudaHostAlloc (cudaHostAllocPortable)  
+• Deallocation with cudaFreeHost  
+• Switching to the CUDA runtime API (`<cuda_runtime.h>`) for efficient memory operations",1,6,11.67
+9,09-08-2025_t23_25_04,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1310.6913,67.66579099,19.37091947,827.92481,95.49216013,8.672323227,INVALID,-36.83,41.12,-55.23,907.58,96.14,9.44,VALID,10,0.2,0,9,-30.76,42.08,-51.27,"Unified (managed) memory with asynchronous prefetch  
+Device-side (GPU) data initialization kernels  
+Closed-form reference computation on host  
+Vectorized (int4) loads with loop unrolling  
+Pinned host memory for reference buffer",0,9,18.67
+10,09-08-2025_t23_45_09,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1293.103891,66.93055379,19.32610941,1321.130903,66.02328404,20.02088308,VALID,2.17,-1.36,3.6,1287.03,66.96,19.23,VALID,2,0.2,0,1,-0.47,0.04,-0.5,Use of pinned (page-locked) host memory via cudaMallocHost / cudaFreeHost,0,6,11.83
+11,09-08-2025_t23_58_22,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1306.20179,67.60853272,19.32668233,1317.075382,65.82061009,20.01677394,VALID,0.83,-2.64,3.57,1281.28,66.32,19.32,VALID,2,0.2,0,1,-1.91,-1.91,-0.03,- Replaced nested loops with a closed-form formula to compute the reference sums (reducing host CPU work and energy),0,6,12.58
+12,09-09-2025_t00_12_17,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1314.667656,68.04670436,19.31954288,1356.452417,67.65323266,20.05451179,VALID,3.18,-0.58,3.8,1259.64,68.31,18.45,VALID,3,0.2,0,2,-4.19,0.39,-4.5,"Device-side data initialization to remove host loops and host?device memcopies  
+Elimination of host?to?device transfers for input data  
+Use of CUDA events for timing to cut down on cudaDeviceSynchronize overhead  
+Batching kernel launches between a single start/stop event  
+Dynamic block/grid calculation for full GPU occupancy",0,6,15.1
+13,09-09-2025_t00_28_50,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1302.498963,67.45178842,19.31910133,NA,NA,NA,INVALID,NA,NA,NA,825.23,100.88,8.19,VALID,6,0.2,0,5,-36.64,49.56,-57.61,"Device?side data initialization kernels  
+Pinned host memory + asynchronous memcpy  
+Stream?based overlap of memcopy & kernels  
+Vectorized global loads (int4)  
+Read?only cache loads via __ldg  
+Loop unrolling (#pragma unroll)  
+In?kernel bounds checks",1,5,11.46
+14,09-09-2025_t00_41_41,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1275.219286,65.93663267,19.34581327,1009.715944,76.95960585,13.12730074,VALID,-20.82,16.72,-32.14,0.6,1.54,0.4,VALID,6,0.6,0,5,-99.95,-97.66,-97.93,"• On?the?fly computation to remove global memory loads  
+• Pinned (page?locked) host memory for faster transfers  
+• Asynchronous memcpy with CUDA streams  
+• CUDA events for zero?overhead timing  
+• cudaDeviceSetCacheConfig to prefer L1 cache  
+• __launch_bounds__ for improved kernel resource usage",0,9,19.68
+15,09-09-2025_t01_02_46,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1279.158343,66.07196182,19.36217523,1482.205346,54.47266855,27.21086907,VALID,15.87,-17.56,40.54,1263.3,65.66,19.25,VALID,2,0.2,0,1,-1.24,-0.62,-0.58,"- Device?side data initialization kernels (initAoS, initSoA) to eliminate large host?device memcpy  
+- Loop unrolling (`#pragma unroll 8`) in AoS/SoA kernels  
+- Kernel bounds checks (`if (gid >= TREE_NUM) return;`) to avoid needless work  
+- Closed-form reference computation on host to cut CPU loops  
+- Tightly computed grid dimensions for initialization to minimize idle threads",0,6,14.38
+16,09-09-2025_t01_18_35,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1295.335814,66.9421489,19.35124493,NA,NA,NA,INVALID,NA,NA,NA,863.37,91.46,9.44,VALID,11,0.6,0,10,-33.35,36.63,-51.22,"Pinned (page-locked) host memory  
+Asynchronous host–device copies with CUDA streams  
+cudaDeviceScheduleBlockingSync for host energy savings  
+Vectorized global loads via int4 reinterpretation  
+Read-only cache loads using __ldg()  
+__launch_bounds__ to tune occupancy and register usage  
+CUDA event–based timing instead of host spin-loops",0,10,17.99
+17,09-09-2025_t01_38_16,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1266.404071,65.5486172,19.32324576,NA,NA,NA,INVALID,NA,NA,NA,822.63,91.81,8.96,VALID,3,0.2,0,2,-35.04,40.06,-53.63,"• Pinned (page?locked) host memory via cudaHostAlloc  
+• 128-bit vectorized global?memory loads using int4  
+• Explicit loop unrolling (#pragma unroll) for the inner summation",0,6,12.43
+18,09-09-2025_t01_52_07,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1273.095134,65.96321061,19.30742884,NA,NA,NA,INVALID,NA,NA,NA,897.62,89.49,10.04,VALID,6,0.2,0,5,-29.49,35.67,-48,"Pinned host memory (cudaHostAlloc)  
+Vectorized int4 loads in AoSKernel  
+Loop unrolling (#pragma unroll)  
+Tiled shared?memory transpose for coalesced accesses  
+CUDA events for lightweight timing",0,9,19.58
+19,09-09-2025_t02_13_08,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1261.531694,65.26264514,19.33088899,NA,NA,NA,INVALID,NA,NA,NA,1254.15,64.91,19.32,VALID,2,0.2,0,1,-0.59,-0.54,-0.06,"- Swapped host?side std::chrono timing + multiple cudaDeviceSynchronize() calls for CUDA event timing
+- Reduced host?device synchronization points by batching kernel launches between two cudaEvent calls
+- Used asynchronous GPU timing (cudaEventRecord/ElapsedTime) instead of blocking CPU measurements",0,6,11.17
+20,09-09-2025_t02_25_47,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1277.280342,66.18007789,19.30611944,946.2214769,92.40372987,10.24824548,VALID,-25.92,39.62,-46.92,920.52,91.41,10.08,VALID,2,0.2,0,1,-27.93,38.12,-47.79,"Device-to-device transpose (AoS?SoA)  
+Persistent single?launch kernels with internal iteration loop  
+Vectorized loads via int4  
+Loop unrolling + launch-bounds annotation  
+Pinned (page-locked) host memory allocations  
+Use of CUDA events for timing instead of `chrono`/extra synchronizations",0,6,13.06
+21,09-09-2025_t02_40_13,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1271.27501,65.83481095,19.31363225,NA,NA,NA,INVALID,NA,NA,NA,1003.43,76.54,13.11,VALID,2,0.2,0,1,-21.07,16.26,-32.12,"• Read-only cache loads with __ldg  
+• Vectorized global loads using int4  
+• Loop unrolling with #pragma unroll  
+• Thread?bounds check to exit idle threads early",0,6,11.54
+22,09-09-2025_t02_53_08,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1278.637068,66.25037432,19.30413961,NA,NA,NA,INVALID,NA,NA,NA,1260.64,65.39,19.29,VALID,3,0.2,0,2,-1.41,-1.3,-0.07,"• Pinned (page?locked) host memory allocation (cudaHostAlloc)  
+• Asynchronous cudaMemcpyAsync transfers  
+• Use of a dedicated CUDA stream for overlap of transfers and kernels  
+• Reduced global synchronizations (cudaDeviceSynchronize ? cudaStreamSynchronize)",1,6,12.47
+23,09-09-2025_t03_07_02,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1282.942667,66.4390374,19.31279683,1013.357608,77.17834581,13.13647914,INVALID,-21.01,16.16,-31.98,1258.48,65.41,19.24,VALID,2,0.2,0,1,-1.91,-1.55,-0.38,Pinned (page-locked) host memory for data transfers via cudaMallocHost/cudaFreeHost,0,6,11.9
+24,09-09-2025_t03_20_18,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1276.609574,66.04266701,19.33100963,1286.351637,64.25308613,20.02303648,VALID,0.76,-2.71,3.58,898.46,88,10.22,VALID,7,0.4,0,6,-29.62,33.25,-47.13,"Pinned host memory via cudaHostAlloc  
+OpenMP parallelism for CPU reference build  
+CUDA event timing instead of host syncs  
+AoS kernel vector loads using int4  
+Loop unrolling (`#pragma unroll`) in the kernel  
+Minimized explicit device synchronizations",0,10,18.79
+25,09-09-2025_t03_40_30,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1263.849202,65.48414872,19.30107927,1262.253425,65.4353882,19.29101658,VALID,-0.13,-0.07,-0.05,0.66,1.53,0.44,VALID,3,0.2,0,2,-99.95,-97.66,-97.72,"• Device?side grid?stride fill kernels to remove H2D transfers  
+• Closed?form arithmetic in kernels to remove global?memory loads  
+• __launch_bounds__ for occupancy and register optimization  
+• cudaMallocHost for pinned host memory  
+• CUDA events for asynchronous timing  
+• Single shared output buffer minimizing allocations",0,6,11.55
+26,09-09-2025_t03_53_27,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1293.015794,66.78775446,19.36084437,1269.324338,63.4025749,20.0222466,VALID,-1.83,-5.07,3.42,1268.92,65.95,19.24,VALID,6,0.6,0,5,-1.86,-1.25,-0.62,"• cudaDeviceScheduleBlockingSync  
+• On?device data?generation kernels (generateAoS, generateSoA)  
+• Pinned host memory (cudaHostAlloc)  
+• Asynchronous memcpy with single stream  
+• __ldg() read?only cache loads  
+• Loop unrolling (#pragma unroll)  
+• CUDA event–based asynchronous timing",0,9,17.66
+27,09-09-2025_t04_12_35,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1274.827669,65.98461958,19.32079172,943.3601658,79.67528912,11.84562135,VALID,-26,20.75,-38.69,915.89,83.11,11.02,VALID,5,0.2,0,4,-28.16,25.95,-42.96,"- Device-side data initialization kernels to eliminate large host?to?device memcopies  
+- Pinned (page-locked) host memory via cudaHostAlloc  
+- Vectorized global memory loads (`int4`)  
+- Use of `__ldg()` read?only cache loads  
+- Loop unrolling pragmas to reduce control overhead  
+- `__launch_bounds__` to tune occupancy and avoid register spilling  
+- Closed?form reference computation to cut CPU work",1,4,11.21
+28,09-09-2025_t04_25_13,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1256.892003,65.08994847,19.31866884,1005.729443,76.65575845,13.12781453,VALID,-19.98,17.77,-32.05,996.56,75.96,13.13,VALID,2,0.2,0,1,-20.71,16.7,-32.03,"Pinned (page?locked) host memory  
+Compile?time assertions (`static_assert`, `constexpr`)  
+Vectorized `int4` loads  
+Loop unrolling with `#pragma unroll`  
+Pointer?increment addressing  
+Host?side OpenMP parallel initialization  
+CUDA error?checking wrapper",0,6,11.98
+29,09-09-2025_t04_38_35,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1263.041287,65.30695567,19.34542155,1283.948744,63.90960348,20.09778595,VALID,1.66,-2.14,3.89,1256.47,65.24,19.26,VALID,2,0.2,0,1,-0.52,-0.1,-0.44,"Pinned (page-locked) host memory allocations  
+Asynchronous host-to-device and device-to-host copies (`cudaMemcpyAsync`)  
+Use of a dedicated CUDA stream for memory and kernel operations  
+Stream-level synchronization instead of global device synchronization",0,6,12.96
+30,09-09-2025_t04_52_58,exp0925_gpto4mini_layout_ee,NVIDIA,layout-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_layout_ee,197,gpto4mini,gpto4mini,gpt41,1282.108587,66.36147726,19.3205409,NA,NA,NA,INVALID,NA,NA,NA,750.67,95.75,7.85,VALID,7,0.2,0,6,-41.45,44.29,-59.37,"• On-GPU data initialization (initAoS / initSoA kernels)  
+• Page-locked (pinned) host memory for transfers  
+• GPU-side reference computation rather than CPU loops  
+• Warp-shuffle based intra-warp reduction (__shfl_down_sync)  
+• Hierarchical reduction (warp sums in shared memory + final warp)  
+• Read-only cache loads via __ldg",1,6,12.03

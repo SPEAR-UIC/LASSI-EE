@@ -1,0 +1,86 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-26-2025_t00_22_47,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5794.461682131901,146.43198012232415,39.56105017662048,NA,NA,NA,INVALID,NA,NA,NA,5687.8,176.46,32.27,VALID,3,0.2,0,2,-1.84,20.51,-18.43,"• Device-side global accumulator (d_verification_accum) instead of per-thread output array  
+• In-kernel two-stage reduction using warp-shuffle intrinsics and shared memory + one atomicAdd per block  
+• Removal of large device-to-host memcpy and host-side summation; only a single scalar is copied back  
+• Avoidance of early thread returns to keep full warp participation and reduce divergence",0,6,47.54
+2,10-26-2025_t01_13_27,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5697.554836075949,146.04220820189275,38.99297523498535,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,2,6,26.89
+3,10-26-2025_t01_43_00,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5801.513894006311,147.8341037735849,39.15812826156616,NA,NA,NA,INVALID,NA,NA,NA,5801.3,164.93,35.24,VALID,4,0.2,1,3,0,11.56,-10.01,"hipHostMalloc for all host data arrays (pinned/page‐locked memory)  
+hipMemcpyAsync on a dedicated hipStream (batched, asynchronous H2D transfers)  
+Single stream synchronization instead of multiple hipDeviceSynchronize calls",1,7,30.03
+4,10-26-2025_t02_15_57,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5788.863508647799,147.58865987460814,39.17334771156311,NA,NA,NA,INVALID,NA,NA,NA,5730.13,176.94,32.34,VALID,4,0.2,3,3,-1.01,19.89,-17.44,"• Conditional allocation and memcpy for zero-length buffers  
+• Integer arithmetic for block/grid computation  
+• Device-side reduction kernel to replace host memcpy + CPU loop  
+• Use of shared memory and atomicAdd for inter-thread accumulation",8,7,101.88
+5,10-26-2025_t04_00_42,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5877.844197656251,149.89852024922115,39.20361876487732,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,11,0,43.26
+6,10-26-2025_t04_46_39,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5809.019646006389,145.52700636942674,39.90579939,NA,NA,NA,INVALID,NA,NA,NA,672347.49,74.98,8966.56,VALID,5,0.4,0,4,11474.2,-48.48,22369.32,SOURCE,0,6,173.15
+7,10-26-2025_t07_42_32,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5752.587460815047,142.6875,40.26212406158447,6693.187276729559,167.64335423197497,40.024160861968994,VALID,16.35,17.49,-0.59,5845.59,141.14,41.5,VALID,5,0.4,0,4,1.62,-1.08,3.07,SOURCE,3,6,31.87
+8,10-26-2025_t08_17_09,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5832.4780083333335,119.8954805194805,48.60633469,6058.483851170569,161.92783333333338,37.31716299057007,VALID,3.87,35.06,-23.23,5809.19,155.83,37.22,VALID,5,0.4,0,4,-0.4,29.97,-23.43,"Device-side two-stage reduction of the “verification” array  
+Avoidance of full‐buffer host‐device transfer—only the final scalar is copied back  
+Removal of the host‐side for-loop sum over 1.7 billion elements  
+Use of grid-stride loops and shared-memory block‐level reductions  
+Capping the reduction grid size for balanced occupancy",3,8,40.89
+9,10-26-2025_t09_01_30,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5623.820387596899,111.73956185567012,50.418495893478394,8344.733931,127.75186381709742,65.40163016319275,VALID,48.38,14.33,29.72,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,11,3,56.64
+10,10-26-2025_t10_01_16,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5862.559462888199,146.00072755417958,40.13476252555847,NA,NA,NA,INVALID,NA,NA,NA,5784.87,176.08,32.8,VALID,3,0.2,0,2,-1.33,20.6,-18.28,"Device‐side multi‐pass parallel reduction kernels  
+Use of dedicated HIP stream to overlap work and avoid default‐stream barriers  
+Asynchronous copy of only the final scalar instead of the full array  
+Reduction in CPU–GPU data transfer volume and removal of host‐side sum loop",0,6,49.68
+11,10-26-2025_t00_24_26,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5948.828336585366,153.26196180555556,38.82965064048767,NA,NA,NA,INVALID,NA,NA,NA,5907.36,184.75,32.04,VALID,3,0.2,0,2,-0.7,20.55,-17.49,"– Removal of blocking `hipDeviceSynchronize()` in data-transfer phase  
+– Use of a dedicated asynchronous `hipStream` for kernel launches  
+– Single-stream `hipStreamSynchronize()` instead of multiple device-wide syncs  
+– Device-side reduction kernel with grid-stride loops and shared-memory reduction  
+– Reduction of host-device memory transfers by copying only one scalar instead of the full verification array  
+– Bounded and integer-based block-count calculations to avoid launch overhead",1,6,26.74
+12,10-26-2025_t00_54_06,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,6000.188397526501,156.5199207746479,38.27907657623291,NA,NA,NA,INVALID,NA,NA,NA,5796.04,182,31.8,VALID,3,0.2,0,2,-3.4,16.28,-16.93,"Integer arithmetic for block-count instead of FP division/ceil  
+Device‐side global accumulator (d_verification_accum)  
+Block‐level shared-memory reduction before atomicAdd  
+hipMemcpyToSymbol/FromSymbol for single‐scalar exchange  
+Elimination of per‐thread global writes + host‐side verification array copy",1,6,26.95
+13,10-26-2025_t01_23_59,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5889.323742077464,153.38890350877193,38.33296728134155,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,11,0,46.15
+14,10-26-2025_t02_12_49,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,6034.962852068965,151.45364261168388,39.88725304603577,8362.945557649255,152.70352977667494,54.70150899887085,VALID,38.57,0.83,37.14,5954.71,179.98,32.99,VALID,3,0.2,0,2,-1.33,18.84,-17.29,"• Two-phase GPU‐side reduction replacing full-array host copy and serial CPU summation  
+• Block‐wise shared‐memory reduction kernel (reduce_verification_blockwise) to minimize global memory accesses  
+• (Optional) device‐side atomic reduction kernel (reduce_verification_atomic) for in‐GPU summation without host intervention",0,6,31.06
+15,10-26-2025_t02_46_56,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5963.808219,149.22400000000002,39.93100428581238,NA,NA,NA,INVALID,NA,NA,NA,5815.02,150.77,38.57,VALID,6,0.6,0,5,-2.49,1.04,-3.41,"• Pinned (page‐locked) host memory registration for faster, lower-energy H2D transfers  
+• Asynchronous H2D transfers on a dedicated stream (hipMemcpyAsync + hipStream) to overlap data movement and reduce idle time  
+• Entirely on-GPU parallel reduction (two-stage block and final reduction kernels) to eliminate large host-device copies and CPU summation loops  
+• Integer arithmetic for grid/block sizing instead of floating-point ceil()  
+• Capping number of reduction blocks to avoid excessive small kernel launches",1,9,106.96
+16,10-26-2025_t04_37_04,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5952.116165986396,149.30630508474576,39.789172410964966,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,1,6,25.95
+17,10-26-2025_t05_05_49,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5976.868959183674,149.51326271186443,40.01977062225342,NA,NA,NA,INVALID,NA,NA,NA,5841.48,177.9,32.9,VALID,3,0.2,0,2,-2.27,18.99,-17.79,"– On‐GPU reduction of the verification array (removes large host memcpy and CPU loop)  
+– Use of shared‐memory partial sums for the reduction  
+– AtomicAdd accumulation into a single device‐side result to minimize synchronization and data movement  
+– Capping the number of reduction blocks to reduce atomic contention and control occupancy  
+– Initialization of the device accumulator via `hipMemset` rather than host operations",2,6,27.58
+18,10-26-2025_t05_36_27,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5853.482344827588,97.56192660550458,60.07211184501648,NA,NA,NA,INVALID,NA,NA,NA,538588.21,73.84,7294.01,VALID,3,0.2,0,2,9101.16,-24.31,12042.09,SOURCE,0,6,147.62
+19,10-26-2025_t08_07_33,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5898.492,148.45197986577182,39.74207115,NA,NA,NA,INVALID,NA,NA,NA,5891.67,178.15,32.99,VALID,2,0.2,0,1,-0.12,20.01,-16.99,"• Device‐side parallel reduction of the verification array  
+• Use of shared memory for intra‐block partial sums  
+• Grid‐stride loop in reduction kernel for full‐array coverage  
+• Capping number of reduction blocks to limit launch overhead",1,6,27.29
+20,10-26-2025_t08_37_54,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,6040.418318441358,140.01005384615385,43.22821879386902,5991.188907377051,182.58063265306117,32.88235926628113,VALID,-0.82,30.41,-23.93,5983.32,207.02,28.95,VALID,6,0.6,0,5,-0.95,47.86,-33.03,"Pinned host memory allocations (hipHostMalloc)  
+Conditional GPU allocations for zero‐length buffers  
+Elimination of full hipDeviceSynchronize() calls  
+Adaptive block/grid sizing based on device properties  
+Grid‐stride loop in the simulation kernel  
+On‐device two‐stage reduction of verification array  
+Caching global pointers + loop unrolling  
+__launch_bounds__ and __forceinline__ annotations  
+Arithmetic optimizations (hash indexing & material pick)",0,9,40.27
+21,10-26-2025_t11_13_20,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5784.794970092025,145.56043577981652,39.80673027038574,5921.145661,128.40613031914893,46.04435945,VALID,2.36,-11.79,15.67,5656.18,109.19,51.81,VALID,4,0.2,0,3,-2.22,-24.99,30.15,"– Asynchronous host-to-device transfers on a dedicated stream  
+– Host memory pinning (hipHostRegister) for DMA and subsequent unpinning  
+– Batched, single-synchronization H2D pipeline instead of many blocking copies  
+– Pulling the grid-type branch out of the per-nuclide loop in calculate_macro_xs  
+– Specialized, inlined device functions for each grid type to eliminate inner-loop branching",0,7,33.93
+22,10-26-2025_t11_50_14,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5859.942890243901,152.9353799392097,38.32593560218811,NA,NA,NA,INVALID,NA,NA,NA,5764.05,178.97,32.12,VALID,3,0.2,2,2,-1.64,17.02,-16.19,"– Warp-shuffle intrinsics (`__shfl_down`) for intra-warp reduction  
+– Minimized shared-memory footprint (only one element per warp)  
+– Fewer `__syncthreads()` barriers in the reduction",3,6,40.76
+23,10-26-2025_t12_33_54,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5609.649193574298,91.09026052104208,61.682292461395264,7767.988991268843,156.94795112781955,49.53378939628601,VALID,38.48,72.3,-19.7,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,SOURCE,0,6,73.54
+24,10-24-2025_t14_15_41,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5898.937792567567,153.43794161676644,38.46529746055603,8328.441122368422,150.42433298319324,55.29321599006653,VALID,41.19,-1.96,43.75,8353.45,110.05,75.98,VALID,6,0.6,0,5,41.61,-28.28,97.53,SOURCE,0,6,30.69
+25,10-24-2025_t14_48_59,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5887.800000000001,151.4351851851852,38.971635818481445,8009.5863228699545,155.78299776286354,51.41847348213196,VALID,36.04,2.87,31.94,7155.9,130.25,54.99,VALID,3,0.2,0,2,21.54,-13.99,41.1,SOURCE,1,6,60.31
+26,10-24-2025_t15_51_59,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,6036.713698113206,134.83731182795694,44.75420832633972,NA,NA,NA,INVALID,NA,NA,NA,175090.5,104.29,1678.91,VALID,2,0.2,0,1,2800.43,-22.65,3651.4,SOURCE,0,6,81.72
+27,10-24-2025_t17_16_35,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5854.779932432432,152.2496257,38.481563329696655,8254.119821276598,151.24118895966024,54.605987310409546,VALID,40.98,-0.66,41.9,8247.69,84.66,97.44,VALID,6,0.6,0,5,40.87,-44.39,153.21,SOURCE,0,6,34.43
+28,10-24-2025_t17_53_38,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5848.640737306501,150.00229938271607,39.02025914,NA,NA,NA,INVALID,NA,NA,NA,175178.8,104.38,1678.28,VALID,6,0.6,0,5,2895.21,-30.41,4201.05,SOURCE,0,6,82.53
+29,10-24-2025_t19_18_52,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5876.452318266253,150.8320061728395,38.90403509140015,1886.0400000000002,100.1319018404908,18.80088448524475,VALID,-67.91,-33.61,-51.67,1550.76,130.42,11.95,VALID,4,0.2,0,3,-73.61,-13.53,-69.28,"• Pinned‐host allocations via hipHostMalloc (removing hipHostRegister/unregister)  
+• Eliminated explicit hipDeviceSynchronize, relying on D2H memcpy sync  
+• Single fast_forward_LCG per thread + precomputed LCG jump coefficients (lcg_jump_coeff + lcg_advance) for O(1) RNG advancement  
+• Hoisted grid‐stride computation out of the loop  
+• pick_mat() rewritten to use a precomputed cumulative distribution array",6,7,40.3
+30,10-24-2025_t23_12_16,exp0925_gpt5_XSBench/hip_ee_AMD,AMD,Main,1472,gpto4mini,gpt5,gpt41,5878.830388023953,152.32020895522388,38.49566841125488,NA,NA,NA,INVALID,NA,NA,NA,8361.08,151.62,55.11,VALID,7,0.8,0,6,42.22,-0.46,43.16,SOURCE,0,6,27.23

@@ -1,0 +1,87 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-24-2025_t13_05_08,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3053.2056449143347,156.0932825103627,19.560271739959717,NA,NA,NA,INVALID,NA,NA,NA,2979.56,150.79,19.76,VALID,3,0.2,0,2,-2.41,-3.4,1.02,Use of the __ldg() intrinsic (read‐only data cache) for global memory loads in performance‐critical device code.,0,6,30.36
+2,10-24-2025_t13_37_29,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3034.8043438640148,155.62991291580042,19.50461459159851,NA,NA,NA,INVALID,NA,NA,NA,2959.69,150.24,19.7,VALID,4,0.2,0,3,-2.48,-3.46,1,"Elimination of redundant cudaDeviceSynchronize() calls  
+Constant‐memory storage of cumulative material distribution thresholds  
+Read‐only cache load hints via __ldg() helper  
+Warp‐shuffle + shared‐memory block‐level reduction replacing many atomics  
+Dynamic sizing of shared‐memory for warp‐sum buffers",1,7,36.25
+3,10-24-2025_t14_15_36,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3036.966754829985,155.18378455357143,19.573643445968628,3102.0392092237407,152.58330850199403,20.329171180725098,VALID,2.14,-1.68,3.86,2903.21,148.88,19.51,VALID,9,0.8,0,8,-4.4,-4.06,-0.33,"• Warp‐synchronous reductions via __shfl_down_sync  
+• Reduction from 64‐bit per‐thread shared buffer to 32‐bit per‐warp buffer  
+• Single‐sync block reduction (one __syncthreads) instead of multiple tree‐based syncs  
+• Dynamic calculation of shared‐memory size for per‐warp sums",1,11,53.95
+4,10-24-2025_t15_11_25,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3037.726653533091,156.1802728515625,19.45511507987976,3177.9241713086244,154.11757907907662,20.625911712646484,VALID,4.62,-1.32,6.02,3179.06,83.81,37.93,VALID,7,0.8,0,6,4.65,-46.34,94.96,SOURCE,0,6,31.11
+5,10-24-2025_t15_44_07,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3050.4211608939713,156.51111532467533,19.498515605926514,NA,NA,NA,INVALID,NA,NA,NA,2884.35,148.52,19.42,VALID,11,0.6,0,10,-5.44,-5.11,-0.4,"Removal of redundant cudaDeviceSynchronize calls  
+Precomputed material distribution in __constant__ memory  
+Eliminated GSD.verification global buffer and writes  
+Moved num_nucs, mats, concs to device __constant__ memory  
+Replaced shared-memory reductions with warp-shuffle reductions  
+Used __ldg() for read-only data cache loads",0,11,49.71
+6,10-24-2025_t16_35_42,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3040.792465459896,156.2575600937012,19.46270227432251,3092.584082908442,152.41815122441338,20.293347597122192,VALID,1.7,-2.46,4.27,2943.55,149.42,19.7,VALID,2,0.2,0,1,-3.2,-4.38,1.22,"Eliminate redundant cudaDeviceSynchronize calls  
+Store material distribution in __constant__ memory and simplify pick_mat  
+Use __ldg() for read-only global‐memory loads to leverage the read-only cache  
+Block‐level shared‐memory reductions instead of per-thread global atomics",1,6,30.31
+7,10-24-2025_t17_07_56,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3048.3145303902193,156.4029437077483,19.49149441719055,NA,NA,NA,INVALID,NA,NA,NA,2936.74,148.47,19.79,VALID,6,0.4,0,5,-3.66,-5.07,1.53,"• Removal of redundant cudaDeviceSynchronize calls  
+• Material thresholds in __constant__ memory (c_cum_mat_dist)  
+• Two-stage device‐side reduction (reduce_verification_blocks + finalize_reduce)  
+• __ldg() for read‐only data cache loads in hot device code  
+• Runtime kernel launch tuning via cudaOccupancyMaxPotentialBlockSize",4,9,59
+8,10-24-2025_t18_08_50,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3029.9689145028624,155.54147138397502,19.483190059661865,NA,NA,NA,INVALID,NA,NA,NA,3118.79,141.06,22.12,VALID,5,0.4,0,4,2.93,-9.31,13.53,SOURCE,1,6,31.41
+9,10-24-2025_t18_41_49,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3041.192772354353,155.9575644922078,19.502717971801758,3098.104437531778,151.8669404962779,20.401683807373047,INVALID,1.87,-2.62,4.61,0.01,0.01,38.65,VALID,7,0.6,0,6,-100,-99.99,98.18,"Batched/coalesced H2D transfer via single page-locked buffer  
+Single large device allocation with unified free  
+Occupancy-based dynamic launch configuration  
+Read-only cache loads through __ldg (ro_load)  
+Warp-shuffle block reduction instead of full shared-memory reduction",1,10,53.01
+10,10-24-2025_t19_36_37,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3034.3855381004814,155.7682380330213,19.480815410614014,NA,NA,NA,INVALID,NA,NA,NA,2887.75,148.7,19.43,VALID,6,0.4,1,5,-4.83,-4.54,-0.26,"– Removal of per‐thread global memory writes and allocation for verification in favor of a single device‐side accumulator  
+– Warp‐shuffle (`__shfl_down_sync`) reduction to replace shared‐memory block reductions  
+– Use of `__constant__` memory for the cumulative material‐distribution thresholds  
+– Elimination of redundant `cudaDeviceSynchronize()` calls, using implicit stream ordering and final host‐device memcpy for synchronization  
+– Guarded device frees for optional allocations",3,9,45.82
+11,10-24-2025_t20_24_12,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3014.406197703896,154.50467104880582,19.5148983,4338.396145163913,165.71333010251453,26.180248975753784,VALID,43.92,7.25,34.16,2943.2,149.48,19.69,VALID,5,0.2,0,4,-2.36,-3.25,0.9,None,0,8,38.06
+12,10-24-2025_t21_04_06,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3031.2317114407556,155.76626050234253,19.464131355285645,NA,NA,NA,INVALID,NA,NA,NA,2923.6,149.54,19.55,VALID,7,0.2,0,6,-3.55,-4,0.44,"– Warp‐shuffle (lane‐wise) reductions replacing block‐shared‐memory reductions  
+– Promotion of `num_nucs`, `mats`, and `concs` to `__constant__` memory  
+– Specialized `calculate_micro_xs_*` functions to eliminate per‐nuclide branching  
+– Use of `__ldg` for read‐only data caching  
+– `__forceinline__` annotation to inline critical micro‐XS routines",2,10,50.65
+13,10-24-2025_t21_56_39,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3048.9150798392084,156.8361438874414,19.457578659057617,3092.7917555234935,152.05369014193226,20.339343547821045,VALID,1.44,-3.05,4.53,3092.35,151.44,20.42,VALID,5,0.4,1,4,1.42,-3.44,4.95,SOURCE,1,6,30.9
+14,10-24-2025_t22_29_08,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3012.6599992965093,154.89150748697915,19.459392547607422,NA,NA,NA,INVALID,NA,NA,NA,3077.46,151.6,20.31,VALID,4,0.2,0,3,2.15,-2.13,4.37,SOURCE,1,6,28.66
+15,10-24-2025_t22_59_22,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3019.2749744553894,154.27972359010874,19.574232578277588,NA,NA,NA,INVALID,NA,NA,NA,3092,152.24,20.32,VALID,6,0.6,0,5,2.41,-1.32,3.81,SOURCE,0,6,29.22
+16,10-24-2025_t23_30_11,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3033.697689060093,155.73292774310974,19.48861289024353,NA,NA,NA,INVALID,NA,NA,NA,3109.11,151.59,20.52,VALID,6,0.6,0,5,2.49,-2.66,5.29,SOURCE,1,6,29.97
+17,10-25-2025_t00_01_44,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3045.573839047789,156.34258229589182,19.483371019363403,3094.3475428863235,152.05538511080678,20.35124635696411,VALID,1.6,-2.74,4.45,2940.74,149.35,19.7,VALID,7,0.6,1,6,-3.44,-4.47,1.11,"Constant‐memory placement of small read‐only arrays  
+Use of read‐only-cache loads via __ldg() (ro_load helper)  
+Warp‐shuffle‐based intra‐warp reductions  
+Block‐level reductions with a single atomic per block  
+Elimination of redundant cudaDeviceSynchronize() calls",3,10,56.1
+18,10-25-2025_t00_59_41,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3032.8581652353805,155.60990841393655,19.499269485473633,NA,NA,NA,INVALID,NA,NA,NA,3098.42,152.33,20.35,VALID,3,0.2,0,2,2.16,-2.11,4.36,SOURCE,0,6,27.89
+19,10-25-2025_t01_29_09,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3046.497186989508,155.75035849041947,19.57252073287964,2944.311776,149.76055326120556,19.66391873,VALID,-3.35,-3.85,0.47,2927.82,149.91,19.54,VALID,2,0.2,0,1,-3.9,-3.75,-0.17,"Eliminated redundant cudaDeviceSynchronize calls  
+Warp‐level reduction via __shfl_down_sync plus a single per‐block atomicAdd  
+Annotated hot device functions with __forceinline__  
+Used __ldg() for read‐only global memory accesses  
+Moved small read‐only arrays (num_nucs, mats, concs, max_num_nucs, cum_mat_dist) into __constant__ memory",0,6,36.29
+20,10-25-2025_t02_07_24,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3046.685319277547,156.2392316883117,19.503334045410156,NA,NA,NA,INVALID,NA,NA,NA,2895.46,148.64,19.49,VALID,7,0.6,0,6,-4.96,-4.86,-0.07,"• Eliminated redundant cudaDeviceSynchronize() calls  
+• Removed per-lookup verification buffer allocation and writes  
+• Replaced block‐wide shared‐memory reductions + __syncthreads() with warp‐shuffle reductions (__shfl_down_sync)  
+• Reduced dynamic shared memory to zero in kernel launches",2,10,47.59
+21,10-25-2025_t02_56_52,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3043.306035079141,155.34890908173824,19.594629049301147,NA,NA,NA,INVALID,NA,NA,NA,2938.45,154.01,19.08,VALID,5,0.2,0,4,-3.45,-0.86,-2.63,"Implicit synchronization via stream ordering (removal of cudaDeviceSynchronize)  
+Occupancy-API–driven kernel launch tuning with dynamic shared memory sizing  
+Placement of small read-only data in __constant__ memory  
+Use of __ldg() read-only cache intrinsics for large arrays  
+Warp-shuffle–based block reduction (using __shfl_down_sync)",2,8,44.89
+22,10-25-2025_t03_43_42,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3040.608863791058,156.4088722642001,19.447218418121338,2964.3660279066676,149.94163053562275,19.777663946151733,INVALID,-2.51,-4.13,1.7,2933.49,154.31,19.02,VALID,6,0.6,0,5,-3.52,-1.34,-2.2,"Removed cudaDeviceSynchronize calls  
+Host‐side precompute of cumulative distribution in constant memory  
+Block‐level shared‐memory reductions + single atomicAdd per block  
+Use of __ldg() intrinsics to leverage read-only cache  
+Promotion of material tables (num_nucs, mats, concs) into constant memory  
+Simplified H2D transfers by removing host‐pin/unpin operations",3,9,50.02
+23,10-25-2025_t04_35_34,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3036.0678028011453,155.93464352237254,19.46985912322998,NA,NA,NA,INVALID,NA,NA,NA,3094.32,152.2,20.34,VALID,7,0.8,0,6,1.92,-2.4,4.47,SOURCE,0,6,26.25
+24,10-25-2025_t05_03_24,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3028.4016754957834,155.54090566597296,19.470815896987915,NA,NA,NA,INVALID,NA,NA,NA,3144.64,142.29,22.1,VALID,6,0.6,0,5,3.84,-8.52,13.5,SOURCE,0,6,27.78
+25,10-25-2025_t05_32_46,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3047.5754782801246,156.44533516380656,19.48474383354187,NA,NA,NA,INVALID,NA,NA,NA,2906.89,148.69,19.55,VALID,2,0.2,0,1,-4.62,-4.96,0.33,"- Implicit kernel synchronization via final cudaMemcpyFromSymbol instead of cudaDeviceSynchronize calls  
+- Constant-memory storage of precomputed cumulative material distribution to simplify pick_mat  
+- Elimination of unnecessary global writes to GSD.verification[i] to cut memory traffic  
+- Block-level shared-memory reduction + single atomicAdd for verification accumulation",0,6,27.5
+26,10-25-2025_t06_02_19,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3030.8444122042906,155.58649867723494,19.48310112953186,3102.2526966906908,153.1966795647824,20.253007173538208,VALID,2.36,-1.54,3.95,3135.75,140.74,22.29,VALID,4,0.2,0,3,3.46,-9.54,14.41,SOURCE,1,6,31.66
+27,10-25-2025_t06_35_34,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3042.7294047526766,156.03636562857142,19.503695726394653,3103.8429062249256,152.67206680866965,20.32992172241211,VALID,2.01,-2.16,4.24,3090.9,152.11,20.33,VALID,6,0.6,0,5,1.58,-2.52,4.24,SOURCE,0,6,29.97
+28,10-25-2025_t07_07_07,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3048.203820493014,156.71889850964044,19.454943418502808,NA,NA,NA,INVALID,NA,NA,NA,3082.25,151.98,20.29,VALID,6,0.6,0,5,1.12,-3.02,4.29,SOURCE,0,6,28.01
+29,10-25-2025_t07_36_42,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3042.6649083116863,156.35373712109373,19.467175006866455,NA,NA,NA,INVALID,NA,NA,NA,2908.76,149.32,19.49,VALID,7,0.8,1,6,-4.4,-4.5,0.12,"– Removed unused global stores to GSD.verification to reduce memory traffic  
+– Warp‐primitive reductions via __shfl_down_sync replacing shared-memory tree reductions  
+– Read-only cache loads using __ldg() for constant/global arrays",2,10,47.66
+30,10-25-2025_t08_26_36,exp0925_gpt5_XSBench/cuda_ee_NVIDIA,NVIDIA,Main,2200,gpto4mini,gpt5,gpt41,3051.760113398438,156.82115590838106,19.466428756713867,3107.050157,152.82982530144494,20.33007049560547,VALID,1.81,-2.55,4.44,3086.21,152.4,20.25,VALID,4,0.2,0,3,1.13,-2.82,4.03,SOURCE,0,6,27.65

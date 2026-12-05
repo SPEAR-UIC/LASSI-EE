@@ -1,0 +1,153 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-21-2025_t22_20_35,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,1085.238421465885,125.4592188056206,8.656790733337402,749.0763676340163,151.32480042944786,4.957017899,VALID,-30.98,20.62,-42.74,656.21,148.46,4.43,VALID,10,0.6,0,9,-39.53,18.33,-48.83,"– Register-resident per-thread RNG (rng_load_state/rng_next/rng_store_state)  
+– Combined sin/cos calls via sincosf()  
+– Fast floor→int conversion with __float2int_rd  
+– Vectorized memory loads using float4 for trilinear interpolation  
+– Read-only data caching with __ldg()  
+– __restrict__ qualifiers on kernel pointer arguments  
+– Removal of unnecessary __threadfence() calls in favor of plain __syncthreads()",1,9,47.5
+2,10-22-2025_t00_20_50,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2669.7037956601507,132.09734003507012,20.21797204017639,1841.9382738839201,172.78754760456275,10.66199278831482,VALID,-31.01,30.8,-47.26,1683.41,166.84,10.09,VALID,7,0.2,0,6,-36.94,26.3,-50.09,"Use of __ldg() / read‐only cache for constant and grid data  
+Inlined, cache‐friendly trilinear‐interpolation helper (trilin_interpol_ldg)  
+const __restrict__ pointers on kernel arguments  
+Precompute and use reciprocal (inv_grid_spacing) instead of division  
+Thread‐local PRNG caching (ThreadRNG) to cut global‐memory RNG traffic  
+Removal/merging of unnecessary __threadfence() barriers  
+Replacement of divisions (/) with multiplies (*) where possible  
+Use of single‐precision math intrinsics (fabsf, rnorm3df, etc.)",4,10,67.61
+3,10-22-2025_t01_30_10,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2689.1626732850327,133.2579420933735,20.181569576263428,1765.6512081649812,163.7875358905075,10.781146049499512,INVALID,-34.34,22.91,-46.58,1765.89,171.28,10.32,VALID,5,0.4,2,4,-34.33,28.53,-48.86,"- Removal of unnecessary `__threadfence()` calls in reduction macros and loops  
+- Introduction of `gpu_rand_cached`/`gpu_randf_cached` to perform PRNG entirely in registers  
+- Single load/write of PRNG state per thread instead of multiple global‐memory accesses  
+- Replacement of global‐fence barriers with lighter `__syncthreads()`",2,8,47.52
+4,10-22-2025_t02_19_43,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2709.4160822256654,134.1950413077309,20.196206092834473,1809.1706996327148,171.97219415944124,10.528218030929565,VALID,-33.23,28.15,-47.87,1771.57,167.76,10.57,VALID,2,0.2,0,1,-34.61,25.01,-47.66,"- Warp‐shuffle reductions (`__shfl_sync`/`__any_sync`) for both integer and float sums  
+- `__restrict__` qualifiers on pointer arguments to eliminate aliasing overhead  
+- Single‐precision math intrinsics (`sinf`, `cosf`, `sincosf`, `sqrtf`, `fabsf`)  
+- Fast float‐to‐int conversion via `__float2int_rd` instead of `floorf`  
+- Read‐only cache loads with `__ldg()` for global memory reads  
+- Removal of redundant `__threadfence()` calls in favor of lighter `__syncthreads()`",0,6,31.86
+5,10-22-2025_t02_53_19,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2694.6107084030227,133.9261017119839,20.128796339035034,1763.7283087806152,162.10543731843575,10.883050918579102,INVALID,-34.55,21.04,-45.93,815.21,133.86,6.09,VALID,9,0.6,0,8,-69.75,-0.05,-69.74,"__ldg() loads for constant/data caching  
+Single‐pass trilinear interpolation of all three maps  
+Removed redundant __threadfence() calls in reductions  
+Register‐cached per‐thread RNG state with gpu_rand_local/gpu_randf_local  
+Precomputed map offsets outside loops  
+Hoisted repeated arithmetic (e.g. sin(theta)) out of inner loops",3,11,64.13
+6,10-22-2025_t03_59_07,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2712.0229862796787,134.59083790849672,20.157726764678955,1843.3697931698978,169.42533891061456,10.886577129364014,VALID,-32.03,25.88,-45.99,1843.37,169.43,10.89,basellm_stage1_VALID,1,0.2,0,0,-32.03,25.89,-45.98,"• __restrict__ pointer qualifiers  
+• Read-only data caching via __ldg()  
+• Removal of global __threadfence() in reductions  
+• Combined sin/cos evaluation with sincosf  
+• Fast math intrinsics (sqrtf, floorf, fabsf, copysignf, fminf)",0,6,29.93
+7,10-22-2025_t04_30_47,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2675.850812332941,132.46700649197592,20.202211141586304,NA,NA,NA,INVALID,NA,NA,NA,1838.99,170.75,10.77,VALID,2,0.2,0,1,-31.27,28.9,-46.69,"- Removed redundant `__threadfence()` calls and replaced them with `__syncthreads()` for block‐local synchronization.
+- Simplified the reduction macros (`REDUCEFLOATSUM` and `REDUCEINTEGERSUM`) to use only `__syncthreads()`, eliminating global‐memory fences and reducing serialization.",4,6,45.42
+8,10-22-2025_t05_17_48,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2720.784880736419,134.9586583006536,20.16889762878418,NA,NA,NA,INVALID,NA,NA,NA,1823.15,171.02,10.66,VALID,5,0.4,0,4,-32.99,26.72,-47.15,"– Eliminated superfluous global memory fences (`__threadfence()`), using only `__syncthreads()` for intra-block synchronization  
+– Added register-cached PRNG state plus new `gpu_rand_cached`/`gpu_randf_cached` functions to avoid repeated global‐memory PRNG accesses",1,8,41.17
+9,10-22-2025_t06_00_42,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2695.1965364893454,133.82212809415913,20.140516996383667,1813.462262653809,172.38013217726396,10.520798921585083,VALID,-32.72,28.81,-47.76,980.41,144.81,6.78,VALID,7,0.6,0,6,-63.62,8.21,-66.34,"– Removed global `__threadfence()`, use only `__syncthreads()` in reductions  
+– Exploited read‐only data cache via `__ldg()` loads  
+– Switched to fast‐math intrinsics (`__sincosf`, `sqrtf`, `expf`, etc.)  
+– Used integer‐rounding intrinsics (`__float2int_rz`, `__float2uint_rz`)  
+– Added `__restrict__` qualifiers to pointer arguments  
+– Introduced register‐resident local RNG and `gpu_rand_local()`  
+– Branch‐guarded interpolation on `q != 0.0f`  
+– Minimized synchronization points (`__syncthreads()`)",1,10,52.14
+10,10-22-2025_t06_54_34,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2683.510501388805,133.4406928,20.11406373977661,NA,NA,NA,INVALID,NA,NA,NA,1574.18,166.93,9.44,VALID,7,0.8,0,6,-41.34,25.1,-53.07,"• Use of the __ldg() intrinsic to route read‐only data through the read‐only cache  
+• Hoisting constant‐memory pointers into kernel‐local const variables for fewer dereferences  
+• Elimination of redundant __threadfence() calls, reducing global‐memory synchronization overhead  
+• Simplification of reduction barriers to only __syncthreads(), cutting fence costs",1,10,50.31
+11,10-22-2025_t07_46_37,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2692.0737801985933,133.46833624811654,20.177738428115845,1812.9441306592353,169.74920991698295,10.687059879302979,VALID,-32.66,27.18,-47.04,1812.94,169.75,10.69,basellm_stage1_VALID,1,0.2,0,0,-32.66,27.18,-47.02,"• Read-only __ldg cache loads for constant/global data  
+• Use of single-precision math intrinsics (sinf, cosf, sqrtf, …) and combined sincosf  
+• __restrict__ on pointers to eliminate aliasing overhead  
+• Streamlined block-local reduction macros (no extra threadfence, warp-shuffle + shared atomic)  
+• Elimination of redundant __threadfence()/__syncthreads() pairs",1,6,34.4
+12,10-22-2025_t08_22_47,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2679.6347515289617,132.52308640350878,20.226980686187744,1904.160550285032,170.92807684090909,11.153206825256348,VALID,-28.94,28.98,-44.86,1533.98,165.65,9.27,VALID,6,0.6,0,5,-42.75,25,-54.17,"• In‐register PRNG (gpu_rand_local / gpu_randf_local)  
+• Removal of global memory fences (__threadfence) in reductions  
+• Read‐only data cache loads using __ldg and float4 vectors  
+• Fused‐MAC intrinsics (__fmaf_rn) for cross/quaternion  
+• Faster math intrinsics (__sinf, __cosf, sqrtf, expf, norm3df)  
+• Loop‐free angle wrapping via floorf  
+• __restrict__/const qualifiers for pointers  
+• Hoisting constants (e.g. grid_spacing) into registers",0,9,45.66
+13,10-22-2025_t09_10_17,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2710.4425318832414,134.64608003018108,20.131770372390747,1854.852048518092,171.90263482394366,10.797739028930664,VALID,-31.57,27.67,-46.36,1815.74,168.59,10.78,VALID,6,0.4,0,5,-33.01,25.21,-46.45,"Eliminate global __threadfence() calls in reductions  
+Use single‐precision math intrinsics (sinf/cosf/sqrtf/floorf/fabsf)  
+Fetch read‐only data with __ldg() to leverage L1 read‐only cache  
+Annotate kernel pointers with __restrict__ for better memory optimization  
+Implement branchless angle normalization instead of while-loops  
+Force-inline small __device__ routines to cut call overhead  
+Replace fmin with fminf for single-precision minimum  
+Reduce redundant barriers and dead code for fewer idle cycles",1,9,48.14
+14,10-22-2025_t10_00_14,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2703.6237193504535,134.24058933064921,20.144566535949707,1809.8484621074808,169.14277005676442,10.70522689819336,VALID,-33.06,26,-46.86,1809.85,169.14,10.71,basellm_stage1_VALID,1,0.2,0,0,-33.06,26,-46.83,"• Use of `__ldg()` for read‐only memory loads (via inline `ldgf()`)  
+• Pointer qualifiers `const` + `__restrict__` to improve compiler optimizations  
+• Eliminate unnecessary `__threadfence()` calls in favor of minimal `__syncthreads()`  
+• Streamlined reduction macros (warp‐shuffle + shared atomic)  
+• Precompute reciprocals (`inv_grid_spacing`, `inv_angle_delta`) to replace divisions  
+• Aggressive inlining (`__forceinline__`) of helper functions",0,6,29.08
+15,10-22-2025_t10_31_04,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2708.186202616408,134.06775804914747,20.205732345581055,1788.4996113677175,168.40650591603054,10.626014947891235,VALID,-33.96,25.61,-47.41,1596.82,165.64,9.64,VALID,5,0.4,0,4,-41.04,23.55,-52.29,"Removed global memory fences from block-local reductions  
+Added `__restrict__` to pointer parameters for better alias analysis  
+Replaced looping angle normalization with branchless `fmodf`  
+Used `__ldg()` for read-only memory loads",0,8,39.26
+16,10-22-2025_t11_12_05,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2613.980883,129.9186812286002,20.128575086593628,NA,NA,NA,INVALID,NA,NA,NA,1819.8,169.44,10.75,VALID,7,0.2,0,6,-30.38,30.42,-46.59,"Use of fast‐math intrinsics (__sinf, __cosf, sqrtf, fabsf, copysignf, expf)  
+Read‐only cache loads via __ldg()  
+Precomputed reciprocals + multiplication instead of division  
+Fast float-to-int conversion with __float2int_rd()  
+Angle mapping via fmodf() in one step  
+Elimination of unnecessary __threadfence(), relying on cheaper __syncthreads()  
+Declaring grid pointers const to leverage read-only caching",0,10,46.23
+17,10-22-2025_t12_00_06,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2689.844556,133.15979510025065,20.19967007637024,1805.1132086939165,169.1743857,10.673076868057251,VALID,-32.89,27.05,-47.16,1470.43,162.12,9.07,VALID,4,0.2,0,3,-45.33,21.75,-55.1,"__ldg()‐based read-only cache loads  
+Async constant‐memory updates via cudaMemcpyToSymbolAsync  
+Register‐cached PRNG (LocalPRNG) instead of repeated global loads/stores  
+Removal of unnecessary __threadfence() calls in reductions  
+__restrict__ pointer qualifiers on global arrays  
+Use of sinf/cosf/sqrtf/atan2f/fmodf intrinsics  
+__forceinline__ on small device functions  
+Reduced synchronization overhead (relying on __syncthreads() only)",1,7,39.97
+18,10-22-2025_t12_41_50,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2693.4268269411764,133.60165489447238,20.16430902481079,1864.4647700823532,169.03381862258956,11.038533926010132,VALID,-30.78,26.52,-45.26,1864.46,169.03,11.04,basellm_stage1_VALID,1,0.2,0,0,-30.78,26.52,-45.25,"- __forceinline__ on small device functions  
+- const + __restrict__ pointer qualifiers  
+- __ldg() for read-only data loads  
+- Replaced floor() with __float2int_rd()  
+- Removed unnecessary __threadfence(), favoring __syncthreads() only  
+- Warp‐shuffle based block reductions with a single shared‐memory atomic  
+- Streamlined REDUCEINTEGERSUM / REDUCEFLOATSUM macros for fewer memory fences",0,6,29.55
+19,10-22-2025_t13_13_05,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2719.4911644964877,135.1627311,20.12597680091858,1829.478276981822,170.34038714622642,10.748898029327393,VALID,-32.73,26.03,-46.59,1558.12,162.64,9.58,VALID,6,0.4,0,5,-42.71,20.33,-52.4,"– Removal of `__threadfence()` in reductions  
+– Read‐only data cache loads (`__ldg`) for grid and cube values  
+– `__restrict__` qualifiers on kernel pointers  
+– Combined `sincosf` calls and consistent use of single‐precision math (`sqrtf`, `fabsf`, etc.)  
+– Precomputed reciprocal (`invGridSpacing`) instead of division  
+– Thread‐local RNG state with local inline RNG functions  
+– `__forceinline__` annotations for critical device routines",0,9,43.72
+20,10-22-2025_t13_58_38,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2694.157764229607,133.77058480120786,20.14738965034485,1746.3555164223162,162.14801680385702,10.772617101669312,INVALID,-35.18,21.21,-46.53,1604.6,164.91,9.74,VALID,5,0.2,0,4,-40.44,23.28,-51.66,"• Coalesced float4 vector loads for trilinear interpolation and gradient fetches  
+• Register‐resident RNG via `rng_next_uint`/`rng_nextf` instead of per-call global memory accesses  
+• Removal of unnecessary `__threadfence()` calls, relying on `__syncthreads()` only  
+• Caching/reuse of computed pointers and indices to cut redundant address math",0,8,44.85
+21,10-22-2025_t18_02_18,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2694.918343876192,133.47704807547646,20.19095253944397,NA,NA,NA,INVALID,NA,NA,NA,1859.56,169.67,10.96,VALID,10,0.4,0,9,-31,27.12,-45.72,"• Hoisting cData.dockpars fields into local `const` registers  
+• Using 32-bit stride and index arithmetic instead of 64-bit  
+• Warp‐shuffle + single‐atomic block reductions (REDUCEINTEGERSUM/REDUCEFLOATSUM)  
+• Hierarchical reduction in `gpu_sum_evals_kernel` (warp partials + shared‐mem)  
+• Caching per‐thread PRNG state in registers and inline LCG functions  
+• Removing __ldg from shared‐resident or register‐resident pointers",8,9,86.87
+22,10-22-2025_t21_49_58,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2661.0795999296483,131.99717348066298,20.16199278831482,NA,NA,NA,INVALID,NA,NA,NA,1884.33,171.77,10.98,VALID,2,0.2,0,1,-29.19,30.13,-45.54,"• Local PRNG caching in registers with gpu_rand_local_next & gpu_randf_local_next  
+• Single global‐memory PRNG state load at kernel start + one write-back at end  
+• Replaced shared genotype_candidate buffer with a global‐memory workspace pointer  
+• Directly writing offspring to global memory in genetic‐ops, avoiding large shared arrays  
+• Division-by-zero guard via small epsilon (`dist_safe`) to prevent NaN/hang overhead  
+• Added cudaDeviceSynchronize() calls to enable predictable idle-state power savings",5,6,46.28
+23,10-22-2025_t22_38_09,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2703.8920411543413,134.2539460752012,20.148858547210693,NA,NA,NA,INVALID,NA,NA,NA,1858.1,168.76,11.01,VALID,4,0.2,0,3,-31.28,25.7,-45.36,"Warp‐leader compute + __shfl_sync broadcast of genotype & rotation trig values  
+Hoisting grid‐spacing and its reciprocal into local registers  
+Replacing divisions with multiplies by precomputed reciprocals (inv_grid_spacing, inv_smoothed_distance, inv_atomic_distance)  
+Reduced redundant loads by caching `g1,g2,g3` and common parameters in registers  
+Bug fix: use per‐atom charge loads instead of type‐indexed loads to prevent OOB memory traffic",2,7,42.15
+24,10-22-2025_t23_22_03,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2390.9811366916438,132.5368077133633,18.044288158416748,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,0,44.56
+25,10-23-2025_t00_07_57,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2704.373562,134.01169779116466,20.18758797645569,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,0,38.08
+26,10-23-2025_t00_47_26,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2712.2623788441647,134.26951384470647,20.205861806869507,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,0,52.39
+27,10-23-2025_t01_41_14,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2712.3342184836597,134.53951545728643,20.16830277442932,NA,NA,NA,INVALID,NA,NA,NA,1859.67,171.87,10.83,VALID,2,0.2,4,1,-31.44,27.75,-46.3,"– Direct (default) global loads via *ptr instead of __ldg  
+– Register-cached per-thread PRNG state  
+– Inline CUDA device PRNG functions (prng_next/prng_randf)  
+– Single write-back of updated PRNG state per thread  
+– Added host-side cudaDeviceSynchronize to avoid CPU/GPU busy-waiting",11,3,62.44
+28,10-23-2025_t02_45_24,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2731.4117795060365,135.48578266465563,20.16200328,NA,NA,NA,INVALID,NA,NA,NA,970.13,147.66,6.58,VALID,9,0.4,1,8,-64.48,8.99,-67.36,"– FMA‐based lerp and trilinear interpolation to replace repeated weight computations  
+– Preload cube[8] grid values into registers and perform a single trilinear_interp call  
+– Precompute & reuse reciprocal grid_spacing to eliminate divides  
+– Cache per‐thread PRNG states into shared memory to cut global memory RNG accesses  
+– Eliminate misuse of `__ldg()` for shared/local buffers, switching to direct reads  
+– Add `cudaDeviceSynchronize()` in host launches to allow GPU to drop to lower power states",10,11,87.72
+29,10-23-2025_t04_14_50,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2635.2196642790323,130.97424652896726,20.126417636871338,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,11,0,45.58
+30,10-23-2025_t05_01_49,exp0925_gpt5_miniMDock_ee_NVIDIA,NVIDIA,kernels,2394,gpto4mini,gpt5,gpt41,2629.5813837205883,130.43473876130656,20.166250705718994,NA,NA,NA,INVALID,NA,NA,NA,1761.89,171.39,10.28,VALID,3,0.2,0,2,-33,31.4,-49.02,"Register-cached per-thread RNG (gpu_rand_local/gpu_randf_local)  
+Direct loads for genotype parameters instead of `ro_load`/`__ldg`  
+Manual caching of grid cell values into a local array for trilinear interpolation  
+Single write-back of RNG state instead of repeated global‐memory accesses",4,6,45.05

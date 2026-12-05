@@ -1,0 +1,99 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-15-2025_t08_34_01,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2495.291607874016,152.26304687500001,16.40643000602722,NA,NA,NA,INVALID,NA,NA,NA,2397.13,146.09,16.36,VALID,3,0.2,0,2,-3.93,-4.05,-0.28,"• Use of GPU events (hipEventRecord/hipEventElapsedTime) instead of host‐side std::chrono timing  
+• Removal of redundant hipDeviceSynchronize calls in favor of hipEventSynchronize  
+• Elimination of host busy‐waiting and spin on synchronization",0,6,30.65
+2,10-15-2025_t09_06_44,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2644.261207142857,161.3431889763779,16.402246475219727,2650.2711428571433,162.3088188976378,16.419896364212036,VALID,0.23,0.6,0.11,2506.31,153.03,16.42,VALID,3,0.2,0,2,-5.22,-5.15,0.11,"• Pinned (page‐locked) host memory allocation via hipHostMalloc  
+• Use of hipEventRecord/Synchronize/ElapsedTime to time kernels and avoid full-device synchronizations",1,6,21.1
+3,10-15-2025_t09_29_53,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2649.593083464567,161.87765625000003,16.39593482017517,2566.908461904762,156.9129133858267,16.399824142456055,VALID,-3.12,-3.07,0.02,2488.42,153.62,16.18,VALID,2,0.2,0,1,-6.08,-5.1,-1.32,"Pinned (page-locked) host memory allocations  
+Persistent static buffer allocation and reuse  
+Asynchronous H2D/D2H transfers via hipMemcpyAsync  
+Single non-blocking hipStream for overlapping work  
+Event-based timing (hipEventRecord/hipEventElapsedTime) instead of global sync  
+Reduced malloc/free and hipDeviceSynchronize calls",0,6,20.87
+4,10-15-2025_t09_52_49,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2532.2644013779536,154.4241602,16.39280343055725,2945.8136392405067,144.55735849056603,20.438941478729248,VALID,16.33,-6.39,24.68,2334.92,141.61,16.4,VALID,6,0.6,1,5,-7.79,-8.3,0.04,"• Page‐locked (pinned) host allocations via hipHostMalloc/hipHostFree  
+• Asynchronous event‐based timing (hipEventXXX) rather than std::chrono + hipDeviceSynchronize  
+• Fewer device synchronizations by batching kernel runs between two event records",1,9,26.51
+5,10-15-2025_t10_21_22,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2478.3399606299213,151.3217188,16.379971027374268,2548.610838,153.74807251908396,16.547328233718872,INVALID,2.84,1.6,1.02,75858.92,90.18,841.15,VALID,4,0.2,0,3,2960.88,-40.41,5035.23,None,0,6,59.41
+6,10-15-2025_t11_22_40,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2661.3855874015744,162.398125,16.40573024749756,2380.6120399999995,146.78174603174597,16.257253170013428,VALID,-10.55,-9.62,-0.91,2362.82,143.44,16.37,VALID,5,0.4,0,4,-11.22,-11.67,-0.22,"Pinned host memory (hipHostMalloc)  
+Asynchronous memory transfers (hipMemcpyAsync + streams)  
+GPU event timing (hipEventRecord/ElapsedTime)  
+Static, persistent allocations to amortize alloc/free cost  
+Reduced device synchronizations (fewer hipDeviceSynchronize calls)  
+Host‐side parallel verification via OpenMP",2,8,102.62
+7,10-15-2025_t13_07_22,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2521.894736842105,151.70149253731344,16.555333614349365,2628.526358778626,166.15371212121212,15.898670434951782,VALID,4.23,9.53,-3.97,2398.19,144.53,16.6,VALID,3,0.2,0,2,-4.91,-4.73,0.27,"Pinned (page‐locked) host memory via hipHostMalloc/hipHostFree  
+GPU event‐based timing (hipEventCreate/Record/Synchronize/ElapsedTime) in place of std::chrono + hipDeviceSynchronize  
+Reduced CPU↔GPU synchronization overhead by removing explicit hipDeviceSynchronize calls around timing  
+Bit‐shift loop control instead of multiplication for minor efficiency gain",4,6,50.42
+8,10-15-2025_t13_59_53,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2498.4452817164183,150.664537,16.587136030197144,2585.772090225564,157.25951492537314,16.525830030441284,VALID,3.5,4.38,-0.37,2453.89,147.18,16.61,VALID,3,0.2,0,2,-1.78,-2.31,0.14,"asynchronous data transfers with hipMemcpyAsync  
+use of dedicated HIP streams to overlap compute and copy  
+GPU‐only timing via hipEventRecord/ElapsedTime instead of host chrono + hipDeviceSynchronize  
+elimination of global hipDeviceSynchronize in favor of stream‐level sync  
+loop increment via bit‐shift (order <<= 1)",3,6,25.74
+9,10-15-2025_t14_27_43,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2603.844930075188,157.29843283582093,16.537185668945312,NA,NA,NA,INVALID,NA,NA,NA,1982.61,140.3,14.18,VALID,7,0.4,0,6,-23.86,-10.81,-14.25,"• Buffer hoisting with `static` allocations (pinned host + device)  
+• Pinned-memory host allocations via `hipHostMalloc`  
+• Occupancy-based dynamic block sizing (warp-aligned 1D, near-square 2D)  
+• GPU-only timing using `hipEvent_t` to avoid repeated `hipDeviceSynchronize`  
+• Removal of per-call allocation/deallocation and unnecessary synchronizations",6,10,32.07
+10,10-15-2025_t15_01_53,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2464.9421999999995,147.5262411347518,16.673826932907104,2557.8003300387595,163.4336730769231,15.72492241859436,VALID,3.77,10.78,-5.69,2438.1,147.01,16.54,VALID,3,0.2,0,2,-1.09,-0.35,-0.8,Pinned (page-locked) host memory allocations via hipHostMalloc/hipHostFree,3,6,18.69
+11,10-15-2025_t15_22_38,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2773.3106268248175,169.84664855072464,16.420801877975464,NA,NA,NA,INVALID,NA,NA,NA,2550.62,156.3,16.36,VALID,4,0.2,0,3,-8.03,-7.98,-0.37,"page-locked (pinned) host memory for the input array  
+asynchronous GPU timing with hipEvent API instead of host chrono + hipDeviceSynchronize  
+removal of redundant device synchronizations to reduce CPU/GPU idle overhead",0,7,49.83
+12,10-15-2025_t16_14_31,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2502.819705072465,152.06938848920865,16.433867931365967,NA,NA,NA,INVALID,NA,NA,NA,2407.55,145.93,16.41,VALID,2,0.2,0,1,-3.81,-4.04,-0.15,"• Use of HIP events for GPU-side timing instead of std::chrono  
+• Removal of explicit hipDeviceSynchronize() in favor of event-based synchronization",0,6,28.79
+13,10-15-2025_t16_45_23,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2498.347218978102,152.34909420289853,16.45146679878235,NA,NA,NA,INVALID,NA,NA,NA,2342.27,142.66,16.44,VALID,3,0.2,0,2,-6.25,-6.36,-0.07,• Use of HIP page‐locked (pinned) host memory via hipHostMalloc/hipHostFree for all host buffers,2,6,16.14
+14,10-15-2025_t17_03_37,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2659.9037666666673,161.71266187050364,16.41095733642578,NA,NA,NA,INVALID,NA,NA,NA,2237.97,157.94,14.11,VALID,12,0.2,0,11,-15.86,-2.33,-14.02,"– Persistent, reusable host and device buffers  
+– Use of host‐pinned memory (hipHostMalloc) for faster transfers  
+– Occupancy‐guided block/grid sizing (hipOccupancyMaxPotentialBlockSize)  
+– Balanced 2D thread dimensions via std::min  
+– Asynchronous timing and fewer synchronizations using hipEvent* APIs",4,11,50.69
+15,10-15-2025_t17_56_22,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2642.940311450382,157.81696969696972,16.734757900238037,NA,NA,NA,INVALID,NA,NA,NA,2475.33,148.14,16.67,VALID,5,0.4,0,4,-6.34,-6.13,-0.39,"• Use of hipHostMalloc/hipHostFree to allocate page-locked (pinned) host memory for input and output buffers  
+• Reduction of host-device transfer latency (via pinned memory) to shorten GPU/CPU idle periods  
+• Minor loop-increment optimization via bit shifting (`order <<= 1`) in place of multiplication",1,8,19.88
+16,10-15-2025_t18_18_19,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2628.7297751937986,156.47923076923075,16.75890851020813,NA,NA,NA,INVALID,NA,NA,NA,2436.83,147.99,16.56,VALID,7,0.8,0,6,-7.3,-5.43,-1.19,"– Static, reusable host/device buffer allocations  
+– Pinned (page-locked) host memory via hipHostMalloc  
+– GPU event timing (hipEventRecord/hipEventElapsedTime) replacing host chronos + full device synchronization  
+– Fewer host–device synchronization points",4,10,90.72
+17,10-15-2025_t19_51_12,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2606.1590579710146,153.9208633093525,16.872498989105225,2720.5475806159425,160.29526978417263,16.939077854156494,VALID,4.39,4.14,0.39,2481.4,147.25,16.83,VALID,5,0.4,0,4,-4.79,-4.33,-0.25,"– Host pinned (page-locked) memory via hipHostMalloc/hipHostFree  
+– GPU event-based timing (hipEventRecord/Synchronize/ElapsedTime) in place of std::chrono + hipDeviceSynchronize  
+– Elimination of global device synchronizations in favor of fine-grained event sync",0,8,24.55
+18,10-15-2025_t20_17_48,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2536.136868613138,150.85434782608695,16.851389408111572,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,16.4
+19,10-15-2025_t20_36_09,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2632.368933333333,156.3056834532374,16.84315538406372,2659.694849635036,158.3936231884058,16.85236406326294,VALID,1.04,1.34,0.05,2307.51,137.58,16.83,VALID,2,0.2,0,1,-12.34,-11.98,-0.08,"hipEvent-based timing instead of host‐side chrono + hipDeviceSynchronize  
+Removal of repeated hipDeviceSynchronize calls around each kernel launch batch  
+Batching all kernel launches between a single start/stop event to minimize GPU/CPU idle transitions  
+Immediate destruction of timing events to free GPU resources sooner",1,6,17.5
+20,10-15-2025_t20_55_46,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2441.3814467153284,145.91753623188407,16.79514765739441,NA,NA,NA,INVALID,NA,NA,NA,2293.27,137.89,16.62,VALID,8,0.4,0,7,-6.07,-5.5,-1.04,"Static buffer reuse to eliminate repeated malloc/hipMalloc and free/hipFree  
+Use of hipHostMalloc (pinned host memory) for faster, lower-overhead transfers  
+Lazy (size-based) reallocation so allocations happen only when absolutely needed",0,11,28.49
+21,10-15-2025_t21_26_20,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2706.5182565693435,160.22097826086957,16.837263345718384,NA,NA,NA,INVALID,NA,NA,NA,2467.37,148.09,16.61,VALID,6,0.4,0,5,-8.84,-7.57,-1.35,"• Use of pinned host memory (`hipHostMalloc`) for faster async transfers  
+• One‐time (static) allocation of host and device buffers to eliminate repeated alloc/dealloc  
+• Introduction of a dedicated HIP stream and use of `hipMemcpyAsync`+`hipStreamSynchronize` for overlap of compute and data movement  
+• Reduction of global synchronizations by replacing `hipDeviceSynchronize` with finer‐grained stream syncs  
+• Single, reused stream per test instead of recreating it each call  
+• Replacement of `rand()` with `rand_r()` to minimize host‐side locking overhead",2,9,76.41
+22,10-15-2025_t22_44_50,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2590.2940890510954,153.43221014492752,16.881022691726685,NA,NA,NA,INVALID,NA,NA,NA,2427.82,145.33,16.8,VALID,12,0.4,0,11,-6.27,-5.28,-0.48,"Persistent (static) buffer allocation and reuse  
+Pinned (hipHostMalloc) host buffers  
+Asynchronous H2D/D2H transfers (hipMemcpyAsync)  
+Dedicated HIP stream for overlap  
+HIP events for non-blocking timing (hipEventRecord/Elapsed/Sync)  
+Bulk kernel launch within one timed region  
+Stream and event caching to avoid recreate/destroy overhead",8,11,59.83
+23,10-15-2025_t23_46_49,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2573.2421999999997,152.7448872180451,16.93698811531067,2610.0709263358776,154.8295075757576,16.908048391342163,VALID,1.43,1.36,-0.17,2472.7,147.52,16.84,VALID,3,0.2,0,2,-3.91,-3.42,-0.57,"• Use HIP events (hipEventRecord/Synchronize/ElapsedTime) instead of host std::chrono timing  
+• Replace second hipDeviceSynchronize() with hipEventSynchronize to cut sync overhead  
+• Destroy HIP event objects promptly to free resources",0,6,35.8
+24,10-16-2025_t00_24_53,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2675.033936567165,161.41148148148147,16.635425329208374,2471.9923814814815,148.0878676470588,16.645397901535034,VALID,-7.59,-8.25,0.06,2459.71,146.48,16.77,VALID,5,0.4,0,4,-8.05,-9.25,0.81,"• Pinned (page-locked) host memory for faster, lower-power transfers  
+• Asynchronous hipMemcpyAsync + single HIP stream for overlap and reduced stalls  
+• Static reuse of device allocations & events to avoid repeated malloc/free overhead  
+• GPU-side timing with hipEvent (no costly host–device sync for timing)",11,7,27.58
+25,10-16-2025_t00_54_37,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2500.013476691729,147.17417910447764,16.948322296142578,2478.1014242424244,149.78496240601504,16.632103204727173,INVALID,-0.88,1.77,-1.87,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,28.75
+26,10-16-2025_t01_25_22,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2736.6005912408764,162.38913043478263,16.851711750030518,NA,NA,NA,INVALID,NA,NA,NA,2473.04,147.72,16.78,VALID,2,0.2,0,1,-9.63,-9.03,-0.43,"• Use of hipEventRecord / hipEventElapsedTime for GPU‐side timing  
+• Removal of redundant hipDeviceSynchronize calls around each kernel launch  
+• Batching all kernel launches between two events to reduce CPU‐GPU sync overhead",0,6,16.41
+27,10-16-2025_t01_43_53,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2398.4634969696963,142.28511278195487,16.914451360702515,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,16.56
+28,10-16-2025_t02_02_26,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2736.436066666667,162.94632352941176,16.854741096496582,NA,NA,NA,INVALID,NA,NA,NA,2414.98,144.85,16.69,VALID,10,0.6,0,9,-11.75,-11.11,-0.98,"Use of persistent (static) host and device buffers to avoid repeat allocations  
+Pinned (page-locked) host memory via hipHostMalloc for faster, lower-overhead transfers  
+Grouping of data transfers—only one host→device and one device→host copy per test  
+Replacing std::chrono+hipDeviceSynchronize timing with hipEventRecord/hipEventElapsedTime to avoid extra global syncs",0,11,28.58
+29,10-16-2025_t02_33_09,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2514.1352363805972,151.3348703703704,16.61867857,2516.8693863636367,153.6251879699248,16.456876754760742,VALID,0.11,1.51,-0.97,2401.65,146.45,16.5,VALID,6,0.4,0,5,-4.47,-3.23,-0.71,"• Page‐locked (pinned) host memory allocation with hipHostMalloc/hipHostFree  
+• GPU‐side timing using hipEventRecord/hipEventElapsedTime instead of CPU std::chrono + hipDeviceSynchronize  
+• Elimination of explicit hipDeviceSynchronize calls around the kernel loop to reduce host–device synchronization overhead",0,9,25.48
+30,10-16-2025_t03_00_46,exp0925_gpto4mini_extrema_ee_AMD,AMD,extrema-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_extrema_ee_AMD,349,gpto4mini,gpto4mini,gpt41,2503.1388511627906,147.32407692307692,16.88950204849243,2571.3248659793812,201.99102040816322,12.817636013031006,VALID,2.72,37.11,-24.11,2365.48,144.25,16.47,VALID,4,0.2,0,3,-5.5,-2.09,-2.48,• Use of page-locked (pinned) host memory via hipHostMalloc/hipHostFree instead of malloc/free for the host buffers,0,7,78.02

@@ -1,0 +1,109 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-17-2025_t22_11_17,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.6391125,0.3705000000000013,1.7107806205749512,NA,NA,NA,INVALID,NA,NA,NA,0.21,0.12,1.73,VALID,9,0.4,0,8,-67.14,-67.61,1.12,"__ldg() read‐only cache loads  
+Persistent kernel loop (single launch for all repeats)  
+hipMemcpyToSymbol() for device repeat counter  
+HIP events timing (avoiding full synchronizations)  
+Compile‐time zeroing of small local arrays",0,11,24.88
+2,10-17-2025_t22_37_48,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.32043076923077013,0.18142857142857188,1.723813772201538,0.572067308,0.32589285714285515,1.7222049236297607,VALID,78.53,79.63,-0.09,0.23,0.13,1.72,VALID,2,0.2,0,1,-28.22,-28.35,-0.22,Early exit for out‐of‐bounds threads in both kernels to avoid wasted computation,1,6,17.09
+3,10-17-2025_t22_56_33,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,3.130153846153851,1.8166071428571442,1.7557621002197266,4.032307692307691,2.3401785714285706,1.7514903545379639,INVALID,28.82,28.82,-0.24,0.26,0.15,1.74,VALID,2,0.2,0,1,-91.69,-91.74,-0.9,"• Moved the log‐table into __constant__ memory  
+• Used hipMemcpyToSymbol to initialize constant memory  
+• Retrieved constant‐memory address with hipGetSymbolAddress instead of hipMalloc/hipMemcpy  
+• Leveraged constant cache reads to reduce global memory traffic and power",0,6,16.67
+4,10-17-2025_t23_14_48,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,6.037391071,3.2571666666666697,1.7713687419891357,NA,NA,NA,INVALID,NA,NA,NA,0.32,0.18,1.77,VALID,5,0.4,0,4,-94.7,-94.47,-0.08,"Use of constant memory for the log table  
+Pinned (page‐locked) host allocations via hipHostMalloc  
+Early thread exit via bounds checks at the top of each kernel  
+Loop unrolling (`#pragma unroll`) for count initialization  
+Elimination of redundant kernel argument (unused log table pointer)",2,8,23.48
+5,10-17-2025_t23_39_53,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.4521346153846155,0.24696428571428594,1.8283617496490479,0.45086785714285693,0.24899999999999997,1.8152458667755127,INVALID,-0.28,0.82,-0.72,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,16.96
+6,10-17-2025_t23_58_21,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.3136214285714295,0.176333333,1.7978076934814453,0.7316071428571407,0.4016666666666652,1.8305604457855225,VALID,133.28,127.79,1.82,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,16.46
+7,10-18-2025_t00_16_14,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.315739286,0.17233333333333342,1.825817346572876,1.910582143,1.0248333333333373,1.8139803409576416,INVALID,505.11,494.68,-0.65,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.82
+8,10-18-2025_t00_33_30,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,2.171650000000007,1.1993333333333367,1.8129198551177979,0.4507071428571441,0.2460000000000008,1.8066630363464355,INVALID,-79.25,-79.49,-0.35,0.27,0.14,1.8,VALID,3,0.2,0,2,-87.57,-88.33,-0.71,"Use of GPU constant memory for lookup table  
+Reduction of global‐memory accesses for log table  
+One‐time `hipMemcpyToSymbol` to initialize constant memory  
+Loop unrolling (`#pragma unroll`) for histogram and summation  
+Elimination of dynamic allocations/frees for the log table",0,6,15.82
+9,10-18-2025_t00_51_09,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.7196142857142875,0.38600000000000134,1.820023775100708,NA,NA,NA,INVALID,NA,NA,NA,0.12,0.07,1.82,VALID,9,0.4,0,8,-83.32,-81.87,0,"• Promoted log‐table to __constant__ memory (d_logTable_c)  
+• Switched from shared‐memory histogram to per‐thread register histogram  
+• Added early boundary‐check exits to skip out‐of‐bounds threads  
+• Precomputed inverse of total to replace repeated divisions  
+• Initialized histograms with initializer lists instead of loops",0,11,26.63
+10,10-18-2025_t01_19_26,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,6.049253846153847,3.363571428571429,1.8449959754943848,0.8802384615384609,0.4983928571428571,1.8204317092895508,VALID,-85.45,-85.18,-1.33,0.27,0.14,1.83,VALID,7,0.8,0,6,-95.54,-95.84,-0.81,"- Use of __constant__ memory for lookup tables (count*log2(count) and log2(total))
+- Table‐based replacement of log2f and division operations
+- Unrolled per‐value counters in registers instead of arrays/shared memory
+- Early thread‐bounds exit to skip out‐of‐range work
+- Switch‐case dispatch to increment counters (avoiding array indexing)
+- Pinned host memory allocations (hipHostMalloc) for faster/asynchronous transfers",1,10,26.12
+11,10-18-2025_t01_47_10,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,1.9869230769230777,1.125,1.8473331928253174,3.605857142857154,1.9566666666666719,1.8470995426177979,VALID,81.48,73.93,-0.01,0.22,0.12,1.81,VALID,10,0.8,0,9,-88.93,-89.33,-2.02,"1. Use of `__constant__` memory for the log‐table  
+2. One‐time `hipMemcpyToSymbol` to load constant data  
+3. Pinned host memory allocations via `hipHostMalloc`/`hipHostFree`  
+4. GPU‐side timing with `hipEvent_t` instead of `std::chrono`  
+5. Loop unrolling with `#pragma unroll`",2,11,29.88
+12,10-18-2025_t02_18_40,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,1.939107692307695,1.071785714285716,1.8587563037872314,0.245126923,0.139642857,1.8225209712982178,INVALID,-87.36,-86.97,-1.95,0.46,0.24,1.82,VALID,6,0.6,0,5,-76.28,-77.61,-2.09,"- Page‐locked (pinned) host memory allocation (hipHostMalloc/hipHostFree)
+- Use of __constant__ memory for the log‐table and hipMemcpyToSymbol
+- Elimination of global‐memory allocation and copies for the log‐table
+- Array zero‐initialization with an initializer list instead of a manual loop",0,9,23.19
+13,10-18-2025_t02_43_47,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,3.3239000000000023,1.8036666666666672,1.856924057006836,NA,NA,NA,INVALID,NA,NA,NA,0.08,0.04,1.86,VALID,11,0.2,0,10,-97.59,-97.78,0.17,"Constant-memory lookup table  
+Shared-memory tiling with halo  
+Per-thread register histograms  
+Lookup-based entropy computation (fewer logs/divides)  
+Reduced global memory transactions  
+Optimized timing via hipEvent",3,11,26.4
+14,10-18-2025_t03_11_48,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.3827999999999985,0.20533333333333229,1.8467473983764648,NA,NA,NA,INVALID,NA,NA,NA,0.36,0.19,1.85,VALID,2,0.2,0,1,-5.96,-7.47,0.18,"Use of __constant__ memory for the log table  
+hipMemcpyToSymbol to prefill constant memory  
+Removal of global-memory log table reads in the kernel  
+Insertion of #pragma unroll on the 5×5 window loops  
+Dummy kernel parameter to avoid extra global buffer usage",0,6,14.61
+15,10-18-2025_t03_28_03,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,3.270008928571425,1.7641666666666664,1.8497140407562256,2.034642857142854,1.0549999999999988,1.850541353225708,VALID,-37.78,-40.2,0.04,0.33,0.18,1.86,VALID,3,0.2,3,2,-89.91,-89.8,0.56,None,3,6,18.12
+16,10-18-2025_t03_47_53,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.4537866666666718,0.23375000000000234,1.8506946563720703,NA,NA,NA,INVALID,NA,NA,NA,0.22,0.12,1.82,VALID,12,0.4,0,11,-51.52,-48.66,-1.66,"• Pinned host memory (hipHostMalloc) for input/output to reduce copy overhead  
+• Use of __constant__ memory for the log lookup table  
+• Cooperative loading of input tiles (with halo) into shared memory  
+• Precomputed entropy contributions (lookup table) to avoid expensive log2f/divide in‐kernel  
+• HIP error‐checking macro to prevent wasted compute on failures  
+• hipEvent‐based timing to avoid CPU spin‐loops during synchronization",3,11,28.53
+17,10-18-2025_t04_18_01,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,6.0084,3.8247916666666666,1.847872257232666,NA,NA,NA,INVALID,NA,NA,NA,0.07,0.04,1.85,VALID,10,0.6,0,9,-98.83,-98.95,0.12,None,0,11,26.54
+18,10-18-2025_t04_46_20,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.067586538,0.038035714,1.8345885276794434,7.589415384615383,4.297142857142859,1.8395352363586426,VALID,11129.18,11197.65,0.27,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.5
+19,10-18-2025_t05_03_18,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.5375999999999963,0.2971428571428549,1.8455469608306885,NA,NA,NA,INVALID,NA,NA,NA,0.37,0.21,1.85,VALID,4,0.2,0,3,-31.18,-29.33,0.24,"- Moved log‐lookup table into GPU `__constant__` memory for caching  
+- Eliminated global‐memory allocation and transfers for the log table  
+- Replaced global loads of the log table in the kernel with constant‐memory reads  
+- Used `hipMemcpyToSymbol` to upload the log table to constant memory",4,7,16.96
+20,10-18-2025_t05_21_51,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.6818096153846177,0.3791071428571442,1.8308701515197754,NA,NA,NA,INVALID,NA,NA,NA,0.48,0.26,1.84,VALID,5,0.4,0,4,-29.6,-31.42,0.5,"Shared-memory tiling with halo load  
+Register-resident per-thread histograms instead of shared-memory counters  
+Early‐exit thread‐bounds check  
+Log‐table based entropy formula to avoid divisions and log2f in the inner loop  
+Loop unrolling  
+Use of unsigned‐char tile buffer to shrink shared-memory footprint",0,8,19.62
+21,10-18-2025_t05_43_11,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.5171464285714329,0.279,1.8534595966339111,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,15.52
+22,10-18-2025_t06_00_10,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.5080178571428602,0.27250000000000135,1.842848300933838,1.1449214285714249,0.6003333333333316,1.8255579471588135,INVALID,125.37,120.31,-0.94,0.23,0.12,1.86,VALID,9,0.2,0,8,-54.73,-55.96,0.93,"Move log‐table to __constant__ memory  
+Cooperative tiling with shared memory and halo  
+Per‐thread histograms in registers (vs. large shared‐memory array)  
+Precompute and reuse i*log2(i) to avoid per‐bin log2 and divisions  
+Coalesced global loads for the tile",3,11,27.85
+23,10-18-2025_t06_29_43,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,1.8528107142857173,0.9770000000000021,1.8446221351623535,NA,NA,NA,INVALID,NA,NA,NA,0.37,0.2,1.85,VALID,3,0.2,0,2,-80.03,-79.53,0.29,"Use of GPU constant memory for the log table  
+Replacement of per‐element log2f calls with table lookups  
+Simplified entropy arithmetic to one division plus lookups  
+Bitwise random input generation instead of modulo  
+Wider integer counters to improve memory alignment and access  
+One‐time symbol copy via hipMemcpyToSymbol instead of repeated host→device transfers",1,6,14.14
+24,10-18-2025_t06_45_29,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,1.752276923076925,0.9921428571428582,1.8450725078582764,25.896230769230776,14.662499999999994,1.8248238563537598,VALID,1377.86,1377.86,-1.1,0.19,0.11,1.84,VALID,3,0.2,0,2,-89.16,-88.91,-0.27,None,0,6,16.69
+25,10-18-2025_t07_03_52,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.3693500000000022,0.19366666666666768,1.8441801071166992,0.44311538461538513,0.25089285714285736,1.840170145,INVALID,19.97,29.55,-0.22,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,15.15
+26,10-18-2025_t07_20_31,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.16670769230769097,0.09,1.8506205081939697,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,14.5
+27,10-18-2025_t07_36_31,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,1.9337714285714211,1.0493333333333301,1.8479321002960205,0.5559285714285718,0.30166666666666697,1.844808817,VALID,-71.25,-71.25,-0.17,0.27,0.15,1.82,VALID,4,0.2,0,3,-86.04,-85.71,-1.51,"• Constant memory lookup tables for logs and inverses  
+• Shared‐memory tiling with 2-pixel halo  
+• Register‐only histogram and unrolled loops  
+• Pinned host memory via hipHostMalloc  
+• Asynchronous hipMemcpyAsync on a dedicated stream  
+• Early thread‐exit boundary check  
+• Work‐balanced per‐thread shared‐load calculation",0,7,18.26
+28,10-18-2025_t07_56_22,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.7092999999999987,0.401607143,1.840322732925415,NA,NA,NA,INVALID,NA,NA,NA,0.42,0.23,1.84,VALID,3,0.2,0,2,-40.79,-42.73,-0.02,"– Use of `__constant__` memory for the log‐table  
+– Histogram stored in thread-private registers instead of shared memory  
+– Single upload of lookup table via `hipMemcpyToSymbol`  
+– Removal of global‐memory logTable pointer and related kernel parameter",0,6,14.83
+29,10-18-2025_t08_12_47,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.8977499999999944,0.4874999999999972,1.8608753681182861,0.9599288461538458,0.5337499999999997,1.8546102046966553,VALID,6.93,9.49,-0.34,0.24,0.13,1.85,VALID,4,0.2,0,3,-73.27,-73.33,-0.58,"• Use of __constant__ memory for log and i·log2 lookup tables  
+• Cooperative shared-memory tiling with a 2-pixel halo to eliminate redundant global loads  
+• Per-thread register-based 16-bin histogram instead of shared-memory aggregation  
+• Sentinel-based boundary handling to remove branches inside the inner 5×5 loops  
+• Host-side precomputation of logarithm tables to remove device-side `log2f` calls",0,7,18.1
+30,10-18-2025_t08_32_32,exp0925_gpto4mini_entropy_ee_AMD,AMD,entropy-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_entropy_ee_AMD,171,gpto4mini,gpto4mini,gpt41,0.7701166666666658,0.44153846153846116,1.8594679832458496,NA,NA,NA,INVALID,NA,NA,NA,0.16,0.08,1.91,VALID,2,0.2,0,1,-79.22,-81.88,2.72,"Use of 8‐bit (`unsigned char`) shared‐memory histogram bins  
+Storing the pixel‐window total in an 8‐bit register  
+Explicit casting to minimize wider‐type arithmetic  
+Reduced shared‐memory footprint improving occupancy and lowering energy per access",2,6,15.25

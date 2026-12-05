@@ -1,0 +1,115 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-04-2025_t11_25_14,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,402.99910155555546,2.930217584369447,137.5925896167755,539.0180178,4.038957943925233,133.5117485523224,VALID,33.75,37.84,-2.97,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,29.22
+2,10-04-2025_t12_00_22,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,453.5954098214286,3.309411239964318,137.06752395629883,378.1165237859267,2.9861039603960386,126.5902783870697,VALID,-16.64,-9.77,-7.64,215.46,1.59,135.48,VALID,5,0.4,0,4,-52.5,-51.96,-1.16,"• Flattened single‐loop GPU kernel to remove inner nested loops  
+• __restrict__ qualifiers for alias‐free pointer optimization  
+• One‐time, maximum‐sized (re)allocation of host (pinned) and device buffers  
+• Pinned host memory via hipHostMalloc to speed up DMA transfers  
+• Asynchronous hipMemsetAsync and kernel launches on a dedicated stream  
+• Stream/event‐based timing (hipEventRecord/ElapsedTime) to avoid blocking synchronizations  
+• Partial output transfers (copy back only the actually used data)",5,8,46.97
+3,10-04-2025_t12_53_27,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,446.8979893,3.114261125104953,143.54176259040833,542.9599084,3.8078312236286918,142.70109486579895,VALID,21.5,22.27,-0.59,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,30.53
+4,10-04-2025_t16_53_00,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,609.4395447570332,4.523253833049403,134.73301672935486,NA,NA,NA,INVALID,NA,NA,NA,70.66,0.56,125.88,VALID,9,0.2,0,8,-88.41,-87.62,-6.57,"Pre-allocation of max-sized reusable host/device buffers  
+Occupancy-based auto block-size selection (hipOccupancyMaxPotentialBlockSize)  
+GPU-side timing via hipEventRecord/hipEventElapsedTime (eliminating std::chrono + extra synchronizations)  
+Removal of redundant hipDeviceSynchronize calls  
+Consolidated single block-size kernel launches (no block‐size sweep)  
+Precomputed max sizes with std::max to avoid repeated size computations  
+Unified early calculation of `start` and `range` to reduce inner‐loop overhead",2,11,72.71
+5,10-04-2025_t18_11_44,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,391.1649336617406,2.697522559,145.03831601142883,145159.7461043833,83.88227116743683,1730.5444555282593,VALID,37009.6,3009.6,1093.16,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,56.4
+6,10-04-2025_t19_14_21,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,529.5595679620034,3.8799050905953387,136.5002202987671,482.9677480787252,3.7690636704119838,128.2043548,VALID,-8.8,-2.86,-6.08,374.14,2.95,126.63,VALID,2,0.2,0,1,-29.35,-23.97,-7.23,"Vectorized float4 loads/stores  
+Shared‐memory staging of offsets  
+Loop unrolling (#pragma unroll)  
+Use of __restrict__ qualifiers  
+Coalesced, aligned memory access patterns  
+Pinned host memory (hipHostMalloc)",0,6,30.16
+7,10-04-2025_t19_50_35,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,431.78363549618325,3.1745233050847457,136.01670861244202,450.7044132585751,3.406008347978911,132.30392169952393,VALID,4.38,7.29,-2.73,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,33.66
+8,10-04-2025_t20_30_07,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,500.1498090366583,3.6961818568994906,135.36110067367554,361.71710008554317,2.6213675213675214,137.91291117668152,VALID,-27.68,-29.08,1.89,264.22,2.06,128.39,VALID,7,0.8,0,6,-47.17,-44.27,-5.15,"Pinned (page‐locked) host memory via hipHostMalloc  
+Single fused kernel to avoid redundant launches  
+Contiguous “pos”‐based loop for fully coalesced memory accesses  
+Use of __restrict__ qualifiers for pointer arguments  
+Read‐only caching front‐end with __ldg()  
+Asynchronous memset (hipMemsetAsync) and event‐based timing instead of hipDeviceSynchronize  
+Single dedicated stream with hipEventRecord/hipEventSynchronize",2,10,47.88
+9,10-04-2025_t21_24_01,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,430.0769555084745,3.1543183742591023,136.38718914985657,92.18944688,0.6815789473684211,135.25370979309082,INVALID,-78.56,-78.39,-0.83,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,31.47
+10,10-04-2025_t22_01_23,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,454.19329130615637,3.1607169576059855,143.69990158081055,75.29721936,0.6584362139917695,114.3328971862793,INVALID,-83.42,-79.17,-20.44,448.58,3.3,135.8,VALID,4,0.2,0,3,-1.24,4.41,-5.5,"– Caching offset base in a register (`start`) to cut down global‐memory loads  
+– Correcting offset array size (using `sizeof(int)`) to reduce memory footprint and transfer volume  
+– Using HIP events for timing instead of `std::chrono` + `hipDeviceSynchronize`, removing redundant synchronizations  
+– Eliminating extra `hipDeviceSynchronize()` calls to improve kernel–host overlap and reduce idle GPU cycles",1,7,34.43
+11,10-04-2025_t22_42_11,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,404.33349787052816,2.9628851063829797,136.46473026275635,124.20215415578767,0.9367717391304351,132.56306767463684,VALID,-69.28,-68.38,-2.86,36.92,0.32,116.55,VALID,12,0.6,0,11,-90.87,-89.2,-14.59,"__restrict__ pointer hints  
+Shared-memory staging of dense vectors (k1)  
+2D grid launch fusing the “repeat” loop  
+Device-side error-check kernel with tiny PCIe transfers  
+Single persistent max-size buffer allocations  
+Dynamic shared-memory allocation at kernel launch",0,11,53.35
+12,10-04-2025_t23_41_41,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,593.0949360613811,4.155025553662692,142.7550630569458,137.6698551136364,1.0954966887417223,125.72559642791748,VALID,-76.79,-73.63,-11.93,137.67,1.1,125.73,basellm_stage1_VALID,1,0.2,0,0,-76.79,-73.53,-11.93,"Pinned host memory + async transfers (hipHostMalloc + hipMemcpyAsync/hipMemsetAsync)
+Single reusable stream to replace default stream + fewer synchronizations
+Pre-allocation and reuse of host/device buffers (eliminate repeated malloc/free)
+Fixed, energy-efficient block size instead of sweeping multiple
+__restrict__ qualifiers for better compiler memory optimizations
+Loop unrolling (#pragma unroll 4) in the inner loops
+HIP events for timing (hipEventRecord/ElapsedTime) to avoid forced syncs
+HIP_CHECK error‐checking macro to streamline driver calls",4,6,37.92
+13,10-05-2025_t00_26_00,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,366.8857719120136,2.432324598478445,150.83428239822388,1081.1075896150403,7.831645796064399,138.0433120727539,VALID,194.67,221.98,-8.48,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,30.42
+14,10-05-2025_t01_02_52,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,449.74063020833336,3.122224631396356,144.09536361694336,227.58551077630236,1.8410663265306122,123.63013982772827,VALID,-49.4,-41.03,-14.2,203.45,1.65,123.09,VALID,3,0.2,0,2,-54.76,-47.15,-14.58,"Vectorized loads/stores via float4  
+Constant‐memory caching for the offset array  
+__restrict__ pointer qualifiers for aliasing elimination  
+Pinned host memory (hipHostMalloc) and one‐time buffer allocations  
+hipEvent‐based timing to reduce explicit synchronizations  
+Unified, single kernel to cut down on launch overhead",0,6,30.87
+15,10-05-2025_t01_40_06,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,435.8000170212762,2.9051870748299295,149.90124082565308,430.6816997026758,3.305841584158415,130.2021348,VALID,-1.17,13.79,-13.14,360.55,2.76,130.66,VALID,5,0.2,0,4,-17.27,-5,-12.84,"Pinned (page‐locked) host memory via hipHostMalloc  
+One‐time copy of immutable arrays instead of per‐iteration memcpy  
+Removed redundant hipMemset + deviceSynchronize before each launch  
+Switched to hipEvent timing instead of host sync + std::chrono  
+__restrict__ pointer qualifiers  
+__launch_bounds__ kernel occupancy hints  
+__ldg() read‐only data loads  
+#pragma unroll inner loops  
+HIP_CHECK() error‐checking macro",0,8,39.82
+16,10-05-2025_t02_26_26,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,435.61766587982834,2.9915737564322464,145.57242560386658,658.0060085324228,4.6890025575447565,140.33116149902344,VALID,51.05,56.74,-3.6,410.5,2.92,140.72,VALID,6,0.6,0,5,-5.77,-2.39,-3.33,"Asynchronous memset + HIP events for timing (hipMemsetAsync + hipEventRecord/ElapsedTime)  
+Preloading `start = offset[batch_idx]` to eliminate redundant global memory reads  
+Precomputing `outIdx = start + nested_idx` to reduce arithmetic in the inner loop  
+Corrected offset buffer sizing (using sizeof(int) not sizeof(float)) to cut down transfer volume",1,9,44.21
+17,10-05-2025_t03_17_10,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,544.3207271562768,3.639782423208192,149.56578516960144,NA,NA,NA,INVALID,NA,NA,NA,418.77,2.93,143.03,VALID,3,0.2,0,2,-23.07,-19.5,-4.37,"- Swapped host‐side std::chrono timing for GPU event timing (hipEventRecord/hipEventElapsedTime)
+- Pre‐created and reused hipEvent_t objects to eliminate repeated creation/destruction overhead
+- Removed hipDeviceSynchronize() inside timing loops to cut sync stalls and CPU busy‐wait
+- Corrected and reduced offset array copy size (`int` vs. `float` byte count)
+- Consolidated memory allocation and copy calls to reduce API overhead",0,6,27.05
+18,10-05-2025_t03_50_43,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,433.1122519855594,3.0937421100090154,140.09354066848755,NA,NA,NA,INVALID,NA,NA,NA,358.34,2.34,153.16,VALID,4,0.2,0,3,-17.26,-24.36,9.33,"• Asynchronous memset (hipMemsetAsync) on a non‐default stream  
+• Single dedicated HIP stream to batch memory and kernel calls  
+• GPU‐side event timing (hipEventRecord/ElapsedTime) instead of host‐side timers + hipDeviceSynchronize  
+• Targeted event synchronization (hipEventSynchronize) replacing full-device sync",0,7,41.49
+19,10-05-2025_t04_38_26,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,528.5856995867769,3.676639141205615,143.80300641059875,265.38735923721333,1.9330286343612333,137.2740650177002,INVALID,-49.79,-47.42,-4.54,503.18,3.7,136.2,VALID,2,0.2,0,1,-4.81,0.64,-5.29,"• Page‐locked (pinned) host memory via hipHostMalloc/hipHostFree for faster H2D and D2H transfers  
+• HIP_CHECK macro for early error detection and reduced wasted execution  
+• Precomputed `start` offset in kernels to cut down on repeated address calculations",0,6,30.88
+20,10-05-2025_t05_15_36,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,426.0310552912221,2.807557377,151.79031491279602,556.5003299023958,4.002641843971632,139.06150031089783,VALID,30.62,42.57,-8.39,399.67,2.74,145.68,VALID,10,0.6,0,9,-6.19,-2.41,-4.03,"– Caching `offset[batch_idx]` into a register (`start`) to avoid repeated loads  
+– Eliminating `hipMemset` calls (no explicit output zeroing)  
+– Using HIP events for timing instead of `std::chrono` + `hipDeviceSynchronize()`",0,11,52.85
+21,10-05-2025_t08_42_38,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,409.54991087344024,2.960819234194123,138.33460354804993,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,25.34
+22,10-05-2025_t09_13_55,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,389.9102700270027,2.851618705035971,136.75015497207642,93.10472533,0.7390665665665666,125.96910762786865,INVALID,-76.12,-74.08,-7.88,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,29.65
+23,10-05-2025_t09_49_28,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,494.24422790279027,3.606483812949641,137.00980019569397,503.4417697228146,4.236421725239617,118.92912077903748,INVALID,1.86,17.47,-13.2,352.51,2.57,137.16,VALID,5,0.4,0,4,-28.68,-28.74,0.11,"– Use of __constant__ device memory for the offset array  
+– One‐time `hipMemcpyToSymbol` upload into constant memory  
+– Asynchronous memory operations (`hipMemsetAsync`, `hipMemcpyAsync`) on a user‐created stream  
+– Event‐based timing (`hipEventRecord`, `hipEventElapsedTime`) instead of host `<chrono>` and frequent `hipDeviceSynchronize()`  
+– Removal of redundant kernel parameters and global‐memory offset loads",0,8,37.93
+24,10-05-2025_t10_33_26,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,488.8470747074707,3.572841726618705,136.91833972930908,518.7752161383286,3.9587332053742803,131.01469445228577,VALID,6.12,10.8,-4.31,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,34.58
+25,10-05-2025_t11_13_55,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,489.0911673,3.5764600179694517,136.67506003379822,NA,NA,NA,INVALID,NA,NA,NA,472.61,3.74,126.43,VALID,2,0.2,0,1,-3.37,4.57,-7.5,"- Use of hipHostMalloc/hipHostFree to allocate pinned (page-locked) host memory
+- Centralized HIP_CHECK macro for robust, early error detection
+- Moving all host→device memory copies outside of timed loops
+- Proper use of size_t for byte‐size calculations to ensure alignment
+- Loop increment via bit‐shift (`block_size <<= 1`) for minimal instruction overhead",1,6,26.66
+26,10-05-2025_t11_46_36,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,351.2590557258791,2.5683738738738726,136.7107093334198,547.6627100199403,4.336349601593626,126.25632858276367,VALID,55.91,68.84,-7.65,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,28.28
+27,10-05-2025_t12_20_46,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,449.0201997411565,3.3330840517241405,134.71870875358582,403.2785714285714,3.0684865900383143,131.37975764274597,INVALID,-10.19,-7.94,-2.48,419.39,3.12,134.21,VALID,3,0.2,0,2,-6.6,-6.39,-0.38,"• Pre‐allocate and reuse host/device buffers for all embedding dimensions  
+• Asynchronous hipMemsetAsync to overlap zeroing with host work  
+• Eliminate unnecessary hipDeviceSynchronize calls to reduce idle GPU active time  
+• Batch and cache size computations to cut host‐side arithmetic overhead",0,6,31.15
+28,10-05-2025_t12_57_53,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,404.45172140425547,3.008097363945578,134.55345511436462,727.3931319107664,5.740033914728681,126.7391357421875,VALID,79.85,90.82,-5.81,394.85,2.87,137.68,VALID,4,0.2,0,3,-2.37,-4.59,2.32,"• Asynchronous memory operations using hipMemcpyAsync and hipMemsetAsync  
+• Use of a dedicated compute stream for overlapping copy and compute  
+• HIP event–based timing instead of host-side clocks plus hipDeviceSynchronize  
+• Unified error‐checking macro (HIP_CHECK) to avoid redundant work on faults",1,7,35.16
+29,10-05-2025_t13_39_00,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,401.38252525252517,2.950378469301934,136.08875250816345,576.2428240963856,4.2375185185185185,135.93949246406555,VALID,43.56,43.63,-0.11,357.35,2.59,137.68,VALID,8,0.8,0,7,-10.97,-12.21,1.17,"• Pre-allocate and reuse maximum‐sized host/device buffers  
+• Replace blocking `hipMemset` with `hipMemsetAsync`  
+• Reduce redundant host→device transfers (copy once per dimension)  
+• Use `hipLaunchKernelGGL` for asynchronous kernel launches  
+• Compute CPU reference only once per dimension  
+• Scope and reuse random engine per dimension",0,11,52.78
+30,10-05-2025_t14_37_47,exp0925_gpto4mini_dense-embedding_ee_AMD,AMD,dense-embedding-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_dense-embedding_ee_AMD,193,gpto4mini,gpto4mini,gpt41,469.6460073198198,3.431248874887489,136.97630667686462,557.4099331423113,4.227099237,131.8657386302948,VALID,18.69,23.19,-3.73,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,29.23

@@ -1,0 +1,89 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min,
+1,09-08-2025_t00_22_03,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2266.331157,200.2048312,11.32209921,550.9285156,160.6178039,3.433261871,INVALID,-75.69,-19.77,-69.68,2257.13,198.34,11.38,VALID,5,0.4,0,4,-0.41,-0.93,0.51,"– Use of __ldg() for read-only data caching of `acc_z` and `acc_a`  
+– Ceil-division of the grid size to avoid idle threads: `(zSize + 255)/256` instead of `zSize/256`",4,8,17.95,
+2,09-08-2025_t00_41_15,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2278.11202,200.184344,11.38148808,2283.677567,200.1456302,11.41039276,VALID,0.24,-0.02,0.25,2104.38,196.67,10.71,VALID,11,0.4,1,10,-7.63,-1.76,-5.9,"– Persistent kernels (looping `repeat` inside GPU rather than multiple launches)  
+– `__managed__` variables for repeat count and precomputed stride  
+– Host‐side precomputation of the largest power‐of-two (`__builtin_clz`)  
+– Unified Memory (`cudaMallocManaged`) with `cudaMemAdvise`  
+– Asynchronous prefetching (`cudaMemPrefetchAsync`)  
+– Elimination of shared‐memory and `__syncthreads()` in BS4",3,11,22.15,
+3,09-08-2025_t01_04_32,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2247.417639,196.4513805,11.44032073,2253.789892,197.1805975,11.43661165,VALID,0.28,0.37,-0.03,2259.6,195.97,11.53,VALID,7,0.8,0,6,0.54,-0.25,0.78,None,0,6,11.17,
+4,09-08-2025_t01_16_43,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2240.359802,195.6632565,11.45312929,565.9145981,167.4259053,3.386422396,INVALID,-74.74,-14.43,-70.43,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,10.61,
+5,09-08-2025_t01_28_19,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2264.406384,200.0346408,11.32394052,2267.465446,197.3411534,11.49658394,VALID,0.14,-1.35,1.52,2274.95,198.34,11.48,VALID,6,0.6,1,5,0.47,-0.85,1.38,None,2,6,11.77,
+6,09-08-2025_t01_41_06,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2273.765081,199.2770375,11.41423106,2280.00419,198.9520237,11.46224809,VALID,0.27,-0.16,0.42,2262.36,197.93,11.43,VALID,3,0.2,0,2,-0.5,-0.68,0.14,"• Precompute highest power‐of‐two stride on host and copy to __constant__ memory  
+• Use __constant__ memory (k0_const) for broadcast of invariant parameter  
+• Remove per-thread loops (nbits computation) across all kernels  
+• Eliminate shared memory and __syncthreads in kernel_BS4 to cut synchronization overhead",2,6,12.54,
+7,09-08-2025_t01_54_45,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2268.541036,199.6942659,11.3631866,NA,NA,NA,INVALID,NA,NA,NA,2262.68,197.27,11.48,VALID,4,0.2,1,3,-0.26,-1.21,1.03,"• Precompute invariant mask on host and store in __constant__ memory  
+• Use __ldg read‐only cache loads for all global‐memory reads  
+• Use ceiling division for grid sizing to avoid idle threads",3,7,14.47,
+8,09-08-2025_t02_10_22,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2255.632135,197.6878321,11.41059566,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,10.27,
+9,09-08-2025_t02_21_39,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2268.299953,198.2765924,11.44889688,NA,NA,NA,INVALID,NA,NA,NA,2048.61,196.6,10.42,VALID,10,0.2,0,9,-9.69,-0.85,-8.99,"– Kernel fusion of the `repeat` loop to cut down on kernel launches  
+– Occupancy‐based determination of block and grid sizes via `cudaOccupancyMaxPotentialBlockSize`  
+– Use of `__ldg` to leverage the read‐only data cache for `acc_a` loads  
+– Precompute and store the binary‐search stride (`k`) in `__constant__` memory  
+– In‐kernel bounds check to avoid stray threads doing extra work",4,11,22.57,
+10,09-08-2025_t02_45_24,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2251.572176,197.8522106,11.38612843,NA,NA,NA,INVALID,NA,NA,NA,2264.79,197.11,11.5,VALID,4,0.2,0,3,0.59,-0.38,1,None,0,6,10.08,
+11,09-08-2025_t02_56_29,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2265.945479,198.765914,11.40207028,2260.802806,197.4486594,11.45954537,VALID,-0.23,-0.66,0.5,2260.8,197.45,11.46,basellm_stage1_VALID,1,0.2,0,0,-0.23,-0.66,0.51,"• Use of __launch_bounds__ with a fixed BLOCK_SIZE for better occupancy  
+• Thread‐guard (`if (idxG >= zSize) return;`) to prevent useless work  
+• Read‐only cache loads via __ldg()  
+• Host‐side precomputation of nbits and k0 to reduce per‐thread overhead  
+• Pinned host memory (cudaMallocHost) for more efficient transfers  
+• Shared memory for broadcasting the constant k0 in kernel_BS4  
+• GPU‐side timing with cudaEvent instead of host‐side chrono synchronizations  
+• Centralized CUDA error‐checking macro to avoid hidden failures",5,6,13.48,
+12,09-08-2025_t03_11_08,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2257.587726,198.2064904,11.39559269,2100.595885,198.3551249,10.59384036,VALID,-6.95,0.07,-7.04,2076.12,200.78,10.34,VALID,8,0.2,0,7,-8.04,1.3,-9.26,"Pinned host memory (cudaHostAlloc)  
+On‐device data initialization (initZ kernel)  
+32‐bit indices (uint32_t) instead of size_t  
+__ldg() read‐only load caching  
+Persistent kernel (loop inside kernel, one launch)  
+Template‐parameter dispatch instead of separate kernels  
+Host‐computed highest power‐of‐two (highestPow2)  
+Reduced block size and boundary checking  
+CUDA‐event–based timing",0,7,15.24,
+13,09-08-2025_t03_27_33,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2247.633623,196.9868275,11.41670108,562.7058208,163.0989774,3.45074892,INVALID,-74.96,-17.2,-69.77,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,2,6,11.24,
+14,09-08-2025_t03_39_47,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2254.137669,197.7301476,11.40269065,560.2533697,166.7375902,3.362858534,INVALID,-75.15,-15.67,-70.51,2251.45,197.84,11.38,VALID,5,0.4,0,4,-0.12,0.06,-0.2,Use of __ldg() for read‐only caching of the `acc_a` array,1,8,15.2,
+15,09-08-2025_t03_56_05,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2253.701625,198.3879879,11.36827159,560.020784,161.3852071,3.469613552,INVALID,-75.15,-18.65,-69.48,2.31,2.02,1.15,VALID,6,0.6,0,5,-99.9,-98.98,-89.88,"Constant‐memory for “k”
+Host‐side precompute of log2 and step size
+__ldg read‐only loads
+Thread bounds‐check to kill idle threads
+Elimination of shared memory + __syncthreads in BS4
+Ceil‐divided grid sizing
+Reduced overall workload size",2,9,17.49,
+16,09-08-2025_t04_15_04,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2271.550858,201.3773458,11.28376007,NA,NA,NA,INVALID,NA,NA,NA,2264.83,197.11,11.5,VALID,4,0.2,0,3,-0.3,-2.12,1.92,"• Replace division by two in the binary‐search midpoint with a bit‐shift  
+• Round up the grid‐size calculation to ensure full occupancy and avoid idle threads  
+• Allocate host arrays with cudaMallocHost (pinned memory) for faster, lower‐overhead data transfers",1,7,13.23,
+17,09-08-2025_t04_29_29,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2258.788882,198.6609317,11.37887025,504.596762,158.1776648,3.196902752,INVALID,-77.66,-20.38,-71.9,1155.48,183.41,6.3,VALID,6,0.6,0,5,-48.85,-7.68,-44.63,"- Precompute and store mask in device constant memory to avoid per‐thread bit‐scan loops  
+- Ceil‐divide grid size and add in‐kernel index guard to eliminate unnecessary work  
+- Eliminate shared‐memory and synchronization in BS4, using constant memory instead  
+- Allocate host buffers with cudaMallocHost for faster/power‐efficient data transfers",1,9,15.48,
+18,09-08-2025_t04_46_07,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2268.502545,200.3964902,11.32585597,NA,NA,NA,INVALID,NA,NA,NA,2276.17,199.66,11.41,VALID,2,0.2,1,1,0.34,-0.37,0.74,None,5,6,10.61,
+19,09-08-2025_t04_57_43,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2254.045507,198.9436317,11.33098722,2249.121542,196.6001694,11.44877553,VALID,-0.22,-1.18,1.04,2249.12,196.6,11.45,basellm_stage1_VALID,1,0.2,0,0,-0.22,-1.18,1.05,"__ldg() read‐only cache loads  
+__launch_bounds__ to limit registers and tune occupancy  
+Host‐side precomputation of highest‐power‐of‐two (`k`) via __builtin_clzll  
+Use of shared memory to broadcast `k` in BS4  
+Page‐locked (pinned) host memory and single input copy  
+Dynamic grid sizing with per‐thread bounds checks  
+Unified launch wrapper to reduce CPU‐side overhead  
+CUDA_CHECK error‐checking macro for robust, stall‐free runtime",2,6,11.49,
+20,09-08-2025_t05_10_20,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2247.439849,196.4531693,11.44311237,2274.672398,196.9399929,11.55104613,VALID,1.21,0.25,0.94,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,10.71,
+21,09-08-2025_t05_22_03,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2256.085736,198.9481119,11.34945822,517.5865615,158.7643466,3.26144886,INVALID,-77.06,-20.2,-71.26,2281.06,197.49,11.56,VALID,6,0.6,1,5,1.11,-0.73,1.86,None,2,6,11.37,
+22,09-08-2025_t05_34_25,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2247.412389,197.1400603,11.40618658,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,3,6,10.08,
+23,09-08-2025_t05_45_29,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2263.580399,199.433148,11.3587358,2276.792429,199.1930539,11.43517923,VALID,0.58,-0.12,0.67,2257.09,197.64,11.43,VALID,2,0.2,1,1,-0.29,-0.9,0.63,• Pinned (page‐locked) host memory allocation with cudaHostAlloc / cudaFreeHost to speed up transfers and reduce CPU/GPU idle waits,2,6,11.3,
+24,09-08-2025_t05_57_52,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2269.107492,200.0964076,11.34223938,2082.46053,195.9026962,10.63662028,INVALID,-8.23,-2.1,-6.22,385.43,122.36,3.16,VALID,5,0.4,1,4,-83.01,-38.85,-72.14,"- On-the-fly computation of `a[i] = i` inside kernels to remove global memory loads  
+- Omission of copying the constant array `a` to GPU memory  
+- Use of CUDA events for timing instead of host‐side `std::chrono` + `cudaDeviceSynchronize()`  
+- Annotating unused kernel parameters to enable compiler dead-code elimination",2,8,15.17,
+25,09-08-2025_t06_14_11,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2272.896012,200.4303318,11.34185219,NA,NA,NA,INVALID,NA,NA,NA,2250.2,196.69,11.45,VALID,3,0.2,0,2,-1,-1.87,0.95,"• Hoisting top‐bit (`k`) calculation to host constant memory  
+• __constant__ memory usage for `const_k`  
+• __ldg() intrinsics for read‐only global loads  
+• Bit‐shift instead of division for midpoint  
+• Removal of shared memory and __syncthreads in BS4  
+• Pinned host memory via cudaMallocHost  
+• Precomputed grid dimensions (ceil‐div) and thread bounds checks",0,6,11.18,
+26,09-08-2025_t06_26_31,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2249.162454,196.775903,11.43414855,540.340345,159.8597593,3.389154434,INVALID,-75.98,-18.76,-70.36,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,4,6,11.57,
+27,09-08-2025_t06_39_05,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2252.822774,198.3106247,11.36796784,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,5,6,10.88,
+28,09-08-2025_t06_50_58,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2260.796313,199.1878556,11.35213447,NA,NA,NA,INVALID,NA,NA,NA,2281.37,198.72,11.48,VALID,3,0.2,0,2,0.91,-0.23,1.13,None,1,6,10.56,
+29,09-08-2025_t07_02_32,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2264.134224,198.7812447,11.3985486,2268.79367,198.3197491,11.44278026,VALID,0.21,-0.23,0.39,2278.28,198.11,11.51,VALID,6,0.6,1,5,0.62,-0.34,0.98,None,3,6,10.71,
+30,09-08-2025_t07_14_14,exp0925_gpto4mini_bsearch_ee,NVIDIA,bsearch-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_bsearch_ee,279,gpto4mini,gpto4mini,gpt41,2254.550737,198.6375881,11.35719752,2264.204582,199.3125382,11.36279392,VALID,0.43,0.34,0.05,2252.32,199.14,11.32,VALID,2,0.2,0,1,-0.1,0.25,-0.33,"- Use of GPU events (`cudaEventRecord` + `cudaEventSynchronize`) for timing instead of host‐side `std::chrono` plus `cudaDeviceSynchronize`
+- Elimination of CPU clock queries to reduce host overhead",2,6,11.97,13.08466667

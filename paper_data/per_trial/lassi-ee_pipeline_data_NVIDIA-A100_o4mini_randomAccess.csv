@@ -1,0 +1,471 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min,,
+1,09-07-2025_t09_23_30,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,352.7106353,21.20920582,16.63280797,NA,NA,NA,INVALID,NA,NA,NA,172.77,17.45,9.92,VALID,4,0.2,0,3,-51.02,-17.72,-40.36,"1. Dynamic grid sizing and full?grid work partitioning  
+2. Register?resident PRNG state (eliminate global “ran” array traffic)  
+3. Removal of unnecessary global memory writes  
+4. Improved occupancy by launching multiple blocks instead of a single block",0,7,11.46,,
+2,09-07-2025_t09_36_16,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,356.0869184,21.58092143,16.50817871,361.0097332,22.03955018,16.38115025,VALID,1.38,2.13,-0.77,176.63,17.79,9.94,VALID,4,0.2,0,3,-50.4,-17.57,-39.79,"• Grid-wide parallelization of the update kernel (many blocks × threads instead of a single small block)  
+• Even work distribution via per-thread base+remainder calculation  
+• Register caching of per-thread random state (localRan) to eliminate repetitive global memory accesses  
+• Dynamic grid/block size computation to maximize occupancy",1,7,14.95,,
+3,09-07-2025_t09_52_36,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,359.038559,21.7862233,16.4916029,NA,NA,NA,INVALID,NA,NA,NA,177.64,18.37,9.67,VALID,3,0.2,0,2,-50.52,-15.68,-41.36,"Branchless LFSR steps ((x>>63)*POLY), register?only RNG state, precomputed updatesPerThread on host, full?device parallelism (proper grid sizing), loop unrolling, __restrict__ pointers, removal of extra device memory (d_ran)",0,6,10.94,,
+4,09-07-2025_t10_04_57,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,354.1204242,21.2683621,16.65574026,165.7032888,16.94295154,9.781420946,VALID,-53.21,-20.34,-41.27,38.55,25.7,1.5,VALID,12,0.4,0,11,-89.11,20.84,-90.99,"– Use of __constant__ memory for precomputed tables  
+– Force?inlining and use of __ldg() for read?only data caching  
+– Leading?zero count (__clzll) in RNG to replace loops  
+– Grid-stride loops for full utilization of threads  
+– Automatic occupancy tuning (cudaOccupancyMaxPotentialBlockSize)  
+– Cache?preference override to L1/shared (cudaDeviceSetCacheConfig)  
+– GPU?side reduction via warp-shuffle and minimal atomics  
+– Elimination of host?side loops and data transfers for validation and undo",4,11,20.22,,
+5,09-07-2025_t10_26_30,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,357.3396141,21.70947052,16.4606297,355.0284629,21.59530052,16.4425106,VALID,-0.65,-0.53,-0.11,355.03,21.6,16.44,VALID,1,0.2,0,0,-0.65,-0.5,-0.13,"Precompute RNG seeds once on the host instead of device  
+Store per-thread seeds in __constant__ memory to cut global-memory traffic  
+Remove device global buffer (d_ran) and use registers/constant cache  
+Use pinned host memory (cudaMallocHost) for efficient data transfer  
+Use CUDA events for timing to reduce host-device synchronization overhead  
+Add thread?bounds check to eliminate idle?thread energy waste",0,6,36.37,,
+6,09-07-2025_t11_04_12,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,377.5348071,22.59324787,16.72156596,387.8909744,22.97921741,16.88132548,VALID,2.74,1.71,0.96,175.22,17.79,9.86,VALID,3,0.2,0,2,-53.59,-21.26,-41.03,"• Device-to-Device memcpy reset instead of initTable kernel  
+• Single host?device copy of identity table and reuse (d_Table_init)  
+• Fully parallel update kernel across TableSize threads (increased occupancy)  
+• Removal of unnecessary d_ran buffer and its global memory traffic  
+• Early-exit for threads with tid ? TableSize  
+• Precomputed updates_per_thread constant to simplify loop bounds",0,6,11.39,,
+7,09-07-2025_t11_17_08,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,357.4974261,21.40693867,16.70586443,526.0643274,22.93210163,22.94941974,VALID,47.15,7.12,37.37,163.99,15.81,10.37,VALID,6,0.2,0,5,-54.13,-26.15,-37.93,"Branch-free LFSR step (`lfsr_step`)  
+Offloading `HPCC_starts` to host precomputation  
+`__host__ __device__ __forceinline__` annotations for inlining and reuse  
+Precomputed RNG states on host and memcpy to device  
+Tunable multi-block launch for better occupancy  
+Even load balancing across all GPU threads  
+Reduced in-kernel branching and RNG recomputation",1,9,20.43,,
+8,09-07-2025_t11_38_52,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,355.1754438,21.55179588,16.48836422,912.2749331,23.80049713,38.33566427,VALID,156.85,10.43,132.5,178.5,17.9,9.98,VALID,4,0.2,0,3,-49.74,-16.94,-39.47,"- Register?based RNG state (eliminate `d_ran` global memory)
+- Full?grid parallel update kernel (improved occupancy)
+- Pinned host memory allocation (`cudaHostAlloc`)
+- Dynamic per?thread workload calculation",1,7,13.98,,
+9,09-07-2025_t13_44_54,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,354.214823,21.45448303,16.51812959,354.1945036,21.36265466,16.5859983,VALID,-0.01,-0.43,0.41,125.66,24.64,5.11,VALID,8,0.2,0,7,-64.52,14.85,-69.06,"Kernel fusion with grid?wide barrier  
+Occupancy?driven grid sizing using `cudaOccupancyMaxActiveBlocksPerMultiprocessor`  
+Branchless RNG via shift?and?mask instead of `<0 ? POLY : 0`  
+Removed extra global buffer (`d_ran`), keeping RNG state in registers  
+Balanced per?thread work chunks based on `gid/totalThreads`  
+Inlining HPCC_starts as `static inline __host__ __device__`  
+Lower?overhead timing (CUDA events) and multi?threaded CPU validation (OpenMP)",5,7,19.53,,
+10,09-07-2025_t14_05_46,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,354.0189454,21.45559033,16.50621772,NA,NA,NA,INVALID,NA,NA,NA,160.18,16.11,9.94,VALID,10,0.4,0,9,-54.75,-24.91,-39.78,"• Using CUDA constant memory for m2[], POLY, PERIOD, and the table mask  
+• Pre-computing the m2 table on the host and uploading once  
+• Replacing the MSB-search loop with the __clzll hardware intrinsic  
+• Increasing grid size and computing per-thread update counts for higher occupancy and load balance  
+• Removing the unused global “ran” buffer to save memory traffic  
+• Storing and reusing TableSize-1 as a constant-memory mask",0,11,19.5,,
+11,09-07-2025_t14_26_34,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,355.1705188,21.35711576,16.63630438,358.3110669,21.50715745,16.66372657,VALID,0.88,0.7,0.16,160.07,16.1,9.95,VALID,3,0.2,0,2,-54.93,-24.62,-40.19,"- Eliminated global-memory RNG buffer by keeping per-thread RNG state in registers  
+- Boosted occupancy: increased update kernel launch from 1×128 threads to 256×128 threads  
+- Evenly distributed NUPDATE across all threads (load balancing)  
+- Removed `cudaMalloc`/`cudaFree` and memory traffic for the unnecessary `d_ran` array",7,6,22.11,,
+12,09-07-2025_t15_32_13,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,352.0485218,21.3103646,16.51969147,356.1229792,21.17249281,16.82044315,VALID,1.16,-0.65,1.82,161.28,16.21,9.95,VALID,3,0.2,2,2,-54.19,-23.93,-39.77,"• Increase update?kernel parallelism by launching many blocks (full SM occupancy)  
+• Compute per?thread work (nUpdatesPerThread) on host to avoid in?kernel division  
+• Eliminate global memory allocation for random seeds (d_ran), using per?thread local state  
+• Introduce a tunable UPDATE_GRID to decouple grid size from data size  
+• Use explicit u64Int/u32 indexing and loop bounds to reduce casting overhead",5,6,16.54,,
+13,09-07-2025_t21_10_10,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,445.5206001,26.59813013,16.75481629,193.7206823,19.50846891,9.932183027,VALID,-56.52,-26.65,-40.72,183.46,18.27,10.05,VALID,2,0.2,0,1,-58.82,-31.31,-40.02,"– Eliminated global?memory “ran” array by computing per?thread RNG state in registers  
+– Expanded the grid over the entire table (TableSize/128 blocks) to boost occupancy and parallel atomic throughput  
+– Switched to pinned host memory (`cudaMallocHost`) for faster DMA and true asynchronous transfers  
+– Introduced a dedicated CUDA stream and `cudaMemcpyAsync` to overlap transfer and compute and reduce synchronization overhead  
+– Hoisted constant calculations (`updatesPerThread`) and tightened loops to cut redundant work",0,6,12.93,,
+14,09-07-2025_t21_24_32,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,357.702361,21.29170831,16.80274749,360.6800737,21.20390592,17.01475191,INVALID,0.83,-0.41,1.26,164.75,16.1,10.24,VALID,6,0.2,0,5,-53.94,-24.38,-39.06,"Precompute skip-ahead table on host and store in __constant__ memory  
+Precompute per-thread seeds on host and upload once (remove in-kernel skip-ahead)  
+High-occupancy grid sizing based on SM count  
+Evenly distribute updates across all GPU threads  
+Keep LFSR state in registers, minimize global memory traffic  
+Loop unrolling for update iterations  
+Use pinned host memory (cudaMallocHost) for faster H2D transfer  
+Use CUDA events for accurate GPU timing",1,9,19.85,,
+15,09-07-2025_t21_45_42,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,354.2549278,21.21277021,16.70869303,356.4687225,21.46098908,16.61739826,INVALID,0.62,1.17,-0.55,175.07,17.56,9.98,VALID,11,0.4,0,10,-50.58,-17.22,-40.27,"Use of __constant__ memory for updates_per_thread and table_mask  
+Host?side precomputation of division and mask instead of per?thread computation  
+Larger grid launch for the update kernel (full table coverage)  
+__restrict__ qualifiers on device pointers  
+Pinned host memory (cudaHostAlloc) and cudaMemcpyAsync overlap  
+cudaMemcpyToSymbol for constant parameters  
+Elimination of unnecessary device?buffer writes (dummy ran)",5,11,36.8,,
+16,09-07-2025_t22_23_53,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,356.8086473,21.34012227,16.72310066,543.0853319,22.95365898,23.66110635,VALID,52.21,7.56,41.49,180.18,17.89,10.07,VALID,4,0.2,0,3,-49.5,-16.17,-39.78,"Increased update?kernel parallelism by launching a full grid of blocks  
+Dynamic, balanced division of NUPDATE work among all threads  
+Clamping of active threads to TableSize to avoid idle?thread waste  
+Removal of global ran[] array; use of register/local variable instead",0,7,15.91,,
+17,09-07-2025_t22_41_11,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,351.3178012,21.02430591,16.71176386,357.247545,21.34085267,16.75899696,VALID,1.69,1.51,0.28,160.42,16.04,10.01,VALID,4,0.2,0,3,-54.34,-23.71,-40.1,"- Device?aware multi?block launch to maximize SM occupancy  
+- Static work partitioning of NUPDATE across all threads for load balance  
+- Keeping RNG state in registers (no global ran array)  
+- Computing RNG offset via HPCC_starts to skip ahead efficiently  
+- Occupancy tuning via CTAs-per-SM heuristic",1,7,14.22,,
+18,09-07-2025_t22_56_46,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,355.2033421,21.29506405,16.68400288,353.0247552,21.3049529,16.57384038,VALID,-0.61,0.05,-0.66,351.35,21.22,16.57,VALID,3,0.2,2,2,-1.08,-0.35,-0.68,"Precompute RNG seeds on host  
+Store seeds in __constant__ memory for low-power broadcast  
+Remove per-thread device RNG initialization and d_ran buffer  
+Replace division with bit?shift (TableSize >> 4)  
+Allocate host buffer with cudaHostAlloc (pinned memory)  
+Use cudaMemcpyAsync to overlap and reduce idle power  
+Apply __launch_bounds__ to tune kernel occupancy  
+Mark pointers __restrict__ for better memory optimizations",10,6,55.77,,
+19,09-07-2025_t23_53_51,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,355.3345624,21.26468546,16.71353221,161.1535412,16.06703996,10.04091215,INVALID,-54.65,-24.44,-39.92,352.91,21.11,16.73,VALID,6,0.6,2,5,-0.68,-0.73,0.1,"• Register?resident per?thread RNG state instead of a global array  
+• Removal of global memory allocation/access (`d_ran`) for random numbers  
+• Simplified kernel parameter list (fewer parameters to pass)",2,9,17.96,,
+20,09-08-2025_t00_13_08,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,359.7270635,21.63110993,16.63382459,353.3172449,21.93143759,16.10958028,VALID,-1.78,1.39,-3.15,163.2,17.45,9.36,VALID,2,0.2,0,1,-54.63,-19.33,-43.73,"Constant?memory usage  
+Device blocking sync (cudaDeviceScheduleBlockingSync)  
+Kernel launch?bounds tuning  
+Occupancy?driven block count selection  
+Work redistribution across more threads  
+Unified Memory + prefetch  
+__forceinline__ on device function",0,6,12.47,,
+21,09-08-2025_t00_26_53,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,356.9569565,21.36177622,16.71563268,NA,NA,NA,INVALID,NA,NA,NA,157.97,15.8,10,VALID,6,0.6,0,5,-55.75,-26.04,-40.18,"Precompute LFSR lookup table on host & store in __constant__ memory  
+Use cudaMemcpyToSymbol for fast broadcast reads of RNG table  
+Switch from std::chrono to cudaEvent timing to reduce host–device synchronization  
+Increase occupancy by launching many blocks (<<<128,128>>>) instead of a single block  
+Dynamically partition the NUPDATE workload across all threads (computing updatesPerThread)  
+Remove in-device table build and replace with constant-memory lookups",3,9,21.5,,
+22,09-08-2025_t00_49_46,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,352.5831073,21.36857824,16.50528598,165.9292023,17.21242328,9.64489007,VALID,-52.94,-19.45,-41.56,118.02,52.69,2.25,VALID,12,0.2,0,11,-66.53,146.58,-86.37,"– Constant-memory lookup for m2[]  
+– Precomputed updates-per-thread split in constant memory  
+– Branchless inlined next_rand()  
+– Dramatically increased parallelism (many blocks)  
+– On-GPU validation to avoid full table transfer  
+– CUDA-event timing instead of host busy-wait  
+– __restrict__ on device pointers",6,11,29.28,,
+23,09-08-2025_t01_20_21,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,354.3380117,21.48795046,16.49351835,167.0462476,17.15041117,9.749394894,VALID,-52.86,-20.19,-40.89,160.95,16.49,9.76,VALID,3,0.2,0,2,-54.58,-23.26,-40.83,"Constant?memory caching of the m2 lookup table  
+__forceinline__ & intrinsic intrinsics (__clzll, __ffsll) in HPCC_starts  
+Dynamic work partitioning across all SMs (blocks = SM_count × 4)  
+Balanced per?thread update counts instead of fixed?size block of 128  
+Compile?time constexpr block sizes and __restrict__ pointers  
+Host?side precomputation of LFSR parameters",6,6,20.7,,
+24,09-08-2025_t01_42_22,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,359.3968768,21.57233179,16.66779184,NA,NA,NA,INVALID,NA,NA,NA,158.94,15.94,9.99,VALID,4,0.2,0,3,-55.78,-26.11,-40.06,"• Vectorized 128-bit stores (ulonglong2) in initTable  
+• Workload partitioning across a full-grid launch in update  
+• Single-call LFSR initialization per thread (HPCC_starts at start)  
+• Removal of unused global memory buffer (`ran`) in update  
+• Pinned host memory allocation (cudaHostAlloc)  
+• Device-driven grid sizing for high occupancy",1,7,15.3,,
+25,09-08-2025_t01_59_09,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,353.2225456,21.42032178,16.49262285,164.8154137,16.83491829,9.798884153,VALID,-53.34,-21.41,-40.59,118.19,52.76,2.25,VALID,4,0.2,0,3,-66.54,146.31,-86.36,"• Use of constant memory for the precomputed LFSR table (c_m2)  
+• One-time seed precomputation (seedKernel + d_seeds_global) to avoid repeated HPCC_starts calls  
+• Dynamic occupancy tuning (blocksPerGridUpdate based on SM count)  
+• __forceinline__ annotation on HPCC_starts  
+• GPU-side validation via compareKernel  
+• cudaMemcpyToSymbol for constant and pointer initialization",0,7,14.29,,
+26,09-08-2025_t02_14_46,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,351.9888519,21.31964204,16.52161884,2823.702849,19.3908898,145.6289814,INVALID,702.21,-9.05,781.44,162.07,16.55,9.79,VALID,5,0.4,0,4,-53.96,-22.37,-40.74,"– Dynamic grid sizing based on `multiProcessorCount` for higher occupancy  
+– Even workload partitioning (`perThreadUpdates = NUPDATE/totalThreads`)  
+– Register?resident RNG state (`local_ran`) replacing per?iteration global loads/stores",0,8,17.54,,
+27,09-08-2025_t07_06_28,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,350.8978516,21.13834757,16.60835147,162.7934795,16.11803874,10.10845852,VALID,-53.61,-23.75,-39.14,114.74,51.68,2.24,VALID,11,0.8,0,10,-67.3,144.48,-86.51,"• constant?memory lookup for precomputed jump array (c_m2)  
+• inline device function with bit?intrinsics for HPCC_starts  
+• occupancy API to auto?tune block/grid sizes  
+• full?range parallel update (updateTable) across all SMs  
+• CUDA Graph to combine kernels and cut launch overhead  
+• GPU?side validation kernel to remove host loops",1,11,20.28,,
+28,09-08-2025_t07_28_04,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,350.3909969,21.04440479,16.6575377,NA,NA,NA,INVALID,NA,NA,NA,163.91,16.64,9.86,VALID,10,0.6,0,9,-53.22,-20.93,-40.81,"- Eliminate global memory RNG?state array by keeping per?thread RNG state in registers  
+- Distribute work over multiple blocks/threads ( higher occupancy ) instead of serializing all updates in one block  
+- Dynamically choose grid size based on the GPU’s SM count to maximize occupancy  
+- Compute per?thread update counts and seed the RNG locally  
+- Remove redundant kernel parameters and associated memory operations",1,11,21.36,,
+29,09-08-2025_t07_50_47,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,369.0031179,22.17556315,16.64829755,276.8832266,20.72466353,13.36240602,INVALID,-24.96,-6.54,-19.74,169.91,17.5,9.72,VALID,11,0.2,0,10,-53.95,-21.08,-41.62,"Constant?memory precomputed LFSR table  
+Host?side precompute + cudaMemcpyToSymbol  
+High?occupancy multi?block update kernel  
+Dynamic block?count tuning via device properties  
+Pinned host memory for faster transfers  
+Branchless bit?mask arithmetic  
+Consistent loop unrolling in device code",3,10,28.43,,
+30,09-08-2025_t08_20_37,exp0925_gpto4mini_randomAccess_ee,NVIDIA,randomAccess-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_randomAccess_ee,158,gpto4mini,gpto4mini,gpt41,374.0221373,22.21023006,16.84822774,367.8386123,21.86901163,16.82057047,VALID,-1.65,-1.54,-0.16,184.15,18.27,10.09,VALID,2,0.2,0,1,-50.76,-17.74,-40.11,"Inline critical device function with __forceinline__
+Grid?stride loop for coalesced, full?GPU initTable kernel
+Multi?block update kernel to boost occupancy and hide latency
+Removal of global d_ran buffer—use thread?local registers
+__launch_bounds__ annotation to control register usage and occupancy
+cudaFuncSetCacheConfig(..., cudaFuncCachePreferL1) to enhance cache locality
+__restrict__ qualifiers to eliminate pointer?aliasing overhead",0,6,12.62,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

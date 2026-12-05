@@ -1,0 +1,166 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,09-09-2025_t08_32_35,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,828.6070276,78.61489651,10.5403955,753.8024502,100.5059112,7.50571394,INVALID,-9.03,27.85,-28.79,445.94,71.81,6.22,VALID,7,0.8,0,6,-46.18,-8.66,-40.99,None,0,10,19.92
+2,09-09-2025_t08_53_41,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,855.4071472,80.77440916,10.59933805,285.7369883,78.71361174,3.638367653,INVALID,-66.6,-2.55,-65.67,789.23,106.08,7.44,VALID,9,0.6,0,8,-7.74,31.33,-29.81,None,1,11,22.74
+3,09-09-2025_t09_17_43,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,853.2231987,80.87365055,10.55566454,1073.115818,86.26282372,12.44095969,INVALID,25.77,6.66,17.86,766.85,93.29,8.23,VALID,7,0.2,0,6,-10.12,15.35,-22.03,"- Block‐level shared‐memory reduction in k1 instead of atomicAdd  
+- Branchless difference counting `(a.x != b.x) + …`  
+- `#pragma unroll` on reduction loops  
+- `__restrict__` annotations on kernel pointers  
+- Pinned host memory via `cudaHostAlloc`/`cudaFreeHost`  
+- Asynchronous memory operations (`cudaMemsetAsync`, `cudaMemcpyAsync`)  
+- Single‐stream, batched kernel launches with CUDA events to reduce sync and PCIe overhead",1,6,18.3
+4,09-09-2025_t09_37_23,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,840.2083245,79.86712914,10.52712417,NA,NA,NA,INVALID,NA,NA,NA,489.96,90.23,5.43,VALID,11,0.4,0,10,-41.69,12.98,-48.42,"Symmetry exploitation (upper‐triangle only)  
+Block‐level reduction via cub::BlockReduce (vs. per‐chunk atomics)  
+Elimination of per‐iteration bzero/host→device copies  
+Pinned host memory (cudaMallocHost) for result buffer  
+Batched kernel launches with CUDA events (reduced sync)  
+Single‐variable random initialization (avoids duplicate RNG calls)",1,10,21.91
+5,09-09-2025_t10_00_38,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,841.2393467,80.27034027,10.48668957,666.0660391,87.63934946,7.604608059,INVALID,-20.82,9.18,-27.48,414.2,86.29,4.8,VALID,4,0.2,0,3,-50.76,7.5,-54.23,"• Symmetry exploitation (skip lower triangle; write both [gx,gy] and [gy,gx])  
+• Asynchronous device zeroing via cudaMemsetAsync (no per‐iteration H2D copies)  
+• Single D2H copy after all iterations (eliminates per‐iteration transfers)  
+• Use of a dedicated CUDA stream and cudaStreamSynchronize (instead of cudaDeviceSynchronize)  
+• Replaced bzero with memset and minor host‐side micro‐optimizations",0,7,16.9
+6,09-09-2025_t10_18_51,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,872.5601504,83.33846489,10.47902846,117.7267315,67.65678043,1.743588209,INVALID,-86.51,-18.82,-83.36,780.27,92.67,8.42,VALID,9,0.6,0,8,-10.58,11.2,-19.65,"Pinned (page‐locked) host allocations via cudaHostAlloc  
+Asynchronous memset (cudaMemsetAsync) and memcpy (cudaMemcpyAsync) on a CUDA stream  
+Consolidated D2H transfer to a single post‐iteration cudaMemcpyAsync  
+CUDA event–based timing instead of repeated host synchronization  
+Removal of per‐thread atomicAdd in k1, replaced by warp‐shuffle (__shfl_down_sync) plus a small shared‐memory block reduction",1,8,21.46
+7,09-09-2025_t10_41_40,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,861.8270599,81.84432938,10.53628445,NA,NA,NA,INVALID,NA,NA,NA,804.63,89.8,8.96,VALID,3,0.2,0,2,-6.64,9.72,-14.96,"• Use cudaMemset on the device to zero large arrays instead of host zero + cudaMemcpy  
+• Replace bzero() with memset() for host buffers",0,6,11.05
+8,09-09-2025_t10_53_54,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,859.1078509,81.74134873,10.51897311,1130.342806,91.67364638,12.33205557,INVALID,31.57,12.15,17.24,813.81,98.52,8.26,VALID,3,0.2,0,2,-5.27,20.53,-21.48,"• Use of cudaHostAlloc to pin host buffers for data_char, cpu_distance, and gpu_distance  
+• Replacing host zero‐and‐memcpy (bzero + cudaMemcpy) with a single cudaMemset on the device distance array  
+• Elimination of redundant host buffer clears before each iteration",0,6,12.74
+9,09-09-2025_t11_07_53,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,864.830723,82.67919165,10.46939015,NA,NA,NA,INVALID,NA,NA,NA,787.95,108.23,7.28,VALID,9,0.6,0,8,-8.89,30.9,-30.46,"• Pinned (page‐locked) host memory for data I/O (cudaHostAlloc)  
+• One‐time host→device copy of input data outside iteration loops  
+• In‐loop device buffer resets via cudaMemset instead of host memcpy  
+• Batched, asynchronous kernel launches bracketed by CUDA events (fewer cudaDeviceSynchronize calls)  
+• Single device→host copy of results after all iterations",0,8,18
+10,09-09-2025_t11_27_05,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,847.5307365,80.25801175,10.56627297,NA,NA,NA,INVALID,NA,NA,NA,766.95,102.12,7.52,VALID,5,0.2,0,4,-9.51,27.24,-28.83,"Pinned (page‐locked) host memory via cudaMallocHost  
+Device‐side zeroing with cudaMemset instead of host memset + cudaMemcpy  
+Moving result cudaMemcpy outside the timing loop to eliminate repeated transfers  
+OpenMP‐parallel xorshift PRNG for faster, lock‐free host data initialization  
+Replacing bzero(…) with memset(…) for inlined, efficient zeroing",4,8,18.19
+11,09-09-2025_t11_46_27,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,843.1130294,80.44912549,10.48258996,NA,NA,NA,INVALID,NA,NA,NA,373.21,77.11,4.84,VALID,10,0.4,1,9,-55.73,-4.15,-53.83,"• Symmetry pruning (skip lower‐triangle blocks)  
+• CPU post‐processing to mirror upper→lower triangle  
+• Register accumulation + single atomicAdd per thread  
+• cudaMemset for device resets instead of host zero + cudaMemcpy  
+• Single device→host memcpy after loop instead of per iteration  
+• Pinned host memory (cudaMallocHost) for faster transfers  
+• GPU timing via cudaEvent API (less host–device sync overhead)",3,11,29.97
+12,09-09-2025_t12_17_46,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,854.1221953,81.42191916,10.49246049,NA,NA,NA,INVALID,NA,NA,NA,796.55,97.14,8.21,VALID,6,0.2,0,5,-6.74,19.3,-21.75,"Warp-shuffle reduction to replace atomicAdds  
+Device memset instead of host zero + cudaMemcpy  
+Moving result copy out of inner loop (fewer PCIe transfers)  
+Use of pinned (page-locked) host memory  
+Timing via CUDA events (avoiding extra synchronizations)",0,5,12.62
+13,09-09-2025_t12_31_40,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,388.3148379,80.22895417,10.50036335,101.4740818,58.31648928,1.744074821,INVALID,-73.87,-27.31,-83.39,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,13.94
+14,09-09-2025_t12_46_38,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,864.0312169,82.52386406,10.4883182,787.1118892,96.22307706,8.183162928,VALID,-8.9,16.6,-21.98,540.96,114.61,4.72,VALID,11,0.2,0,10,-37.39,38.88,-55,"- Bitwise vectorized mismatch counting (32-bit XOR + shifts + mask + __popc)
+- Warp-level reduction with __shfl_down_sync intrinsics
+- Block‐level reduction in shared memory (one store per block) replacing atomicAdd
+- Asynchronous data transfers (cudaMemcpyAsync) on a non-blocking CUDA stream
+- Use of page-locked (cudaHostAlloc) host buffers, including write-combined memory for results
+- Batch kernel launches with cudaEvents timing to eliminate per-iteration host/device syncs
+- Lock-free linear congruential generator (LCG) for faster parallel host initialization",0,10,23.85
+15,09-09-2025_t13_11_46,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,857.2625326,81.10277592,10.57944584,129.0138718,60.8528531,2.121334791,INVALID,-84.95,-24.97,-79.95,704.41,98.24,7.18,VALID,5,0.2,1,4,-17.83,21.13,-32.13,"• Thread-local accumulation + single atomicAdd per thread  
+• Loop unrolling (`#pragma unroll 8`) in k1  
+• Single `cudaMemset` for clearing device memory instead of repeated host–to–device `cudaMemcpy`  
+• Batched kernel launches across iterations (fewer `cudaDeviceSynchronize` calls)  
+• GPU timing via `cudaEventRecord`/`cudaEventElapsedTime` instead of per-launch `gettimeofday` + `cudaDeviceSynchronize`  
+• Eliminated per-iteration host–device synchronization and redundant memory transfers",1,8,18.75
+16,09-09-2025_t13_31_45,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,854.2239032,81.43161479,10.49127078,868.5112298,105.2731525,8.258621454,INVALID,1.67,29.28,-21.28,789.25,104.54,7.55,VALID,6,0.6,0,5,-7.61,28.38,-28.04,"• Pinned (page‐locked) host memory via cudaHostAlloc  
+• Device‐side cudaMemset in place of host zero + host→device copies  
+• Single final device→host copy instead of per‐iteration copies  
+• Hoisting immutable input copy outside iteration loops",0,9,20.12
+17,09-09-2025_t13_53_02,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,868.9621945,82.67895783,10.51116037,131.6081114,73.52176404,1.799097776,VALID,-84.85,-11.08,-82.88,110.49,69.05,1.61,VALID,5,0.4,0,4,-87.28,-16.48,-84.68,"- Upper‐triangle computation with mirroring to halve total work  
+- Precomputed block‐index mappings in constant memory to eliminate runtime index arithmetic  
+- Single combined kernel dispatch instead of multiple kernels  
+- Pinned host memory allocation (cudaHostAlloc) for faster H2D/D2H transfers  
+- One‐time copy of input and result buffers to avoid per‐iteration memory transfers  
+- Bulk GPU timing via CUDA events (single synchronize vs. per‐launch)  
+- __restrict__ pointers for better compiler‐generated memory code  
+- CUB BlockReduce for fast block‐wide reduction (no atomics/shmem)",2,8,17.62
+18,09-09-2025_t14_11_53,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,836.5728471,79.74897164,10.49878573,1030.594536,82.77819307,12.45326638,VALID,23.19,3.8,18.62,696.09,96.41,7.23,VALID,5,0.4,4,4,-16.79,20.89,-31.13,"Symmetry exploitation in k3  
+Pinned host memory (cudaHostAlloc)  
+Asynchronous cudaMemsetAsync / cudaMemcpyAsync with a dedicated stream  
+Device‐side memory initialization via cudaMemsetAsync  
+Precomputed buffer‐size variables",8,8,36.69
+19,09-09-2025_t14_49_44,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,839.7411679,79.59566946,10.55873823,NA,NA,NA,INVALID,NA,NA,NA,731.64,97.81,7.49,VALID,9,0.4,0,8,-12.87,22.88,-29.06,"• Block-wide reduction (CUB) instead of atomicAdd  
+• Pinned host memory via cudaMallocHost  
+• One-time staging of static input to device  
+• Asynchronous device clears with cudaMemsetAsync  
+• CUDA streams and events for overlapping compute and timing  
+• Removal of per-iteration host→device memcpy for zeroing",0,8,18.58
+20,09-09-2025_t15_09_29,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,857.7510209,81.84587013,10.4893117,1097.129502,83.36801776,13.16020012,VALID,27.91,1.86,25.46,747.92,93.02,8.05,VALID,7,0.2,0,6,-12.8,13.65,-23.26,"Pinned (page-locked) host memory via cudaMallocHost  
+Accumulate in-register local_count and single atomicAdd per thread  
+Branchless mismatch counting instead of conditionals  
+Asynchronous device clears with cudaMemsetAsync  
+Batched kernel launches in a dedicated CUDA stream  
+CUDA event timing for the entire batch (no per-launch sync)  
+Single host copy-back after all iterations  
+Reduced host-GPU synchronization overhead",0,10,27.99
+21,09-09-2025_t15_38_39,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,889.6031053,84.88509021,10.48129106,NA,NA,NA,INVALID,NA,NA,NA,745.14,98.69,7.55,VALID,8,0.6,0,7,-16.24,16.26,-27.97,"- Single atomicAdd per thread in k1 by accumulating into a local sum  
+- Use of cudaHostAlloc for pinned host memory  
+- Replacing host‐side zeroing + cudaMemcpy with cudaMemset on the device  
+- Moving device→host cudaMemcpy outside the timed loop to cut PCIe transfers  
+- Removing unneeded cudaMemset for k2 and k3 kernels",0,11,21.61
+22,09-09-2025_t16_01_28,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,866.8365525,82.3200612,10.53115273,NA,NA,NA,INVALID,NA,NA,NA,746.87,89.12,8.38,VALID,6,0.6,2,5,-13.84,8.26,-20.43,"– Pinned host memory via cudaMallocHost for faster host↔device transfers  
+– Single initial copy of input data to device (avoiding repeated uploads)  
+– Device-side zeroing with cudaMemset instead of host bzero + cudaMemcpy  
+– Local accumulation in registers and one atomicAdd per thread (rather than many)  
+– Pinned host memory for output buffer to accelerate device→host copies",9,9,19.14
+23,09-09-2025_t16_21_45,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,844.7026116,80.67778354,10.47448421,783.8500681,96.29519762,8.144845724,VALID,-7.2,19.36,-22.24,613.51,93.52,6.56,VALID,5,0.2,0,4,-27.37,15.92,-37.37,"Warp‐level shuffle reductions (__shfl_down_sync) to avoid atomics and heavy shared‐memory use  
+Exploiting symmetry in k3 (early exit + dual‐write) to halve computation and writes  
+Local register accumulation (per‐thread) instead of repeated global or shared writes  
+Small shared‐memory buffer for per‐warp sums, minimizing barriers and bank conflicts  
+Use of cudaMemset for buffer clearing instead of cudaMemcpy  
+Pinned host memory (cudaMallocHost) for faster transfers  
+Prefetching row pointers into registers to reduce address arithmetic  
+Loop unrolling for the final warp‐sum reduction",1,8,18.25
+24,09-09-2025_t16_41_14,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,839.8290862,79.9831371,10.50257397,336.536755,80.12642302,4.211972475,VALID,-59.93,0.18,-59.9,295.26,74.37,3.98,VALID,10,0.4,0,9,-64.84,-7.02,-62.1,"Pinned (page‐locked) host memory for faster transfers  
+Single one‐time H2D input copy and no per‐iteration D2H/H2D transfers  
+Asynchronous launches on a dedicated stream with CUDA events  
+Warp‐synchronous reduction via __shfl_down_sync (no atomics or shared memory)  
+Read‐only cache loads via __ldg  
+__restrict__ qualifiers to aid compiler alias analysis  
+__launch_bounds__ to tune occupancy and register usage  
+#prag­ma unroll on the per‐lane and warp‐reduction loops  
+Mapping each warp to one pair of rows to remove atomic updates",1,9,18.11
+25,09-09-2025_t17_00_35,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,841.4255303,80.0589328,10.51026106,NA,NA,NA,INVALID,NA,NA,NA,779.23,101.99,7.66,VALID,9,0.2,0,8,-7.39,27.39,-27.12,"Warp-level shuffle reduction ( __shfl_down_sync ) to replace atomicAdds  
+Block‐level shared‐memory reduction of warp sums  
+__restrict__ qualifiers for kernel pointers  
+Pinned (page‐locked) host memory via cudaHostAlloc  
+Device‐side cudaMemset in lieu of host Zero + cudaMemcpy for result buffer  
+Batched kernel launches within a single timing region (removing per‐iteration cudaDeviceSynchronize and cudaMemcpy)  
+cudaEventBlockingSync to avoid CPU spin‐waiting  
+Removal of host‐side OpenMP for CPU code to cut CPU core usage",2,8,17.27
+26,09-09-2025_t17_19_10,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,850.4413796,80.91683625,10.51555252,122.5923426,65.90793581,1.864624262,INVALID,-85.58,-18.55,-82.27,406.6,90.35,4.5,VALID,12,0.8,0,11,-52.19,11.66,-57.21,"• Exploit distance‐matrix symmetry (compute only gx≤gy and mirror results)  
+• Page-locked (pinned) host memory via cudaHostAlloc()  
+• Replace per‐iteration host–device copies with cudaMemset (or no clear for k2/k3) and single final cudaMemcpy  
+• Time kernels with CUDA events instead of gettimeofday  
+• Accumulate per‐thread counts in registers and do one shared/CUB reduction (prune atomics)  
+• Apply #pragma unroll to small reduction loops  
+• Use size_t for pointer arithmetic",1,11,21.59
+27,09-09-2025_t17_42_03,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,840.7731453,80.37924899,10.46444583,NA,NA,NA,INVALID,NA,NA,NA,373.82,77.72,4.82,VALID,11,0.6,0,10,-55.54,-3.31,-53.94,"Skip lower‐triangle blocks and write symmetric outputs  
+Use CUB BlockReduce instead of per‐thread atomicAdd  
+Annotate kernels with __launch_bounds__ and __restrict__  
+Add #pragma unroll to inner loops  
+Allocate host arrays with cudaHostAlloc (pinned memory)  
+Use cudaMemsetAsync for nonblocking device clears  
+Switch to cudaEvent timing to reduce CPU/GPU stalls",3,10,21.49
+28,09-09-2025_t18_04_44,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,843.3922061,80.16977727,10.52335143,NA,NA,NA,INVALID,NA,NA,NA,769.2,105.8,7.27,VALID,5,0.2,1,4,-8.8,31.97,-30.92,"– Single one‐time H2D copy for immutable input  
+– cudaMemsetAsync on device buffer instead of host bzero + blocking cudaMemcpy  
+– Use of a dedicated CUDA stream to overlap memory sets and kernel launches  
+– cudaMemcpyAsync for result retrieval  
+– CUDA events for in‐GPU timing instead of host gettimeofday + cudaDeviceSynchronize loops",3,8,23.86
+29,09-09-2025_t18_29_47,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,848.6854135,80.44353185,10.55560684,NA,NA,NA,INVALID,NA,NA,NA,746.55,99.8,7.49,VALID,5,0.2,0,4,-12.03,24.06,-29.04,"• Warp-level reduction with __shfl_down_sync to minimize atomic operations  
+• #pragma unroll on reduction loops for better ILP  
+• Use of pinned (page-locked) host memory via cudaHostAlloc  
+• Asynchronous device zeroing (cudaMemsetAsync) instead of host memset + memcpy  
+• Single cudaMemcpyAsync result copy per kernel type rather than per iteration  
+• Use of a dedicated CUDA stream with CUDA events to batch operations and minimize syncs",3,8,21.4
+30,09-09-2025_t18_52_22,exp0925_gpto4mini_all-pairs-distance_ee,NVIDIA,all-pairs-distance-cuda_main_ee_refactorcode_CUDA_expexp0925_gpto4mini_all-pairs-distance_ee,328,gpto4mini,gpto4mini,gpt41,842.310033,80.29596127,10.49487615,1053.16127,82.21348916,12.81218934,VALID,25.03,2.39,22.08,672.48,93.4,7.2,VALID,10,0.8,3,9,-20.16,16.32,-31.4,"Pinned (page-locked) host allocations  
+Asynchronous memcpy and memset on a dedicated stream  
+One-time async data upload  
+Device-side async memset for result clearing  
+Exploitation of matrix symmetry (compute upper triangle only)  
+Branchless mismatch counting  
+Reduced explicit host–GPU synchronization  
+Mirrored write to fill full matrix from half",8,11,24.17

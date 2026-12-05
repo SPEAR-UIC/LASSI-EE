@@ -39,6 +39,9 @@ The **LLM-as-a-Judge** compares the source and refactored code together with the
 - `LASSI_power_pipeline_v3.ipynb` — the entry point: configure `experimental_setup()` and run the pipeline
 - `lassi/` — core package: `pipeline_v3.py` (orchestration), `pipeline_methods.py`, `llm_methods.py` and `llm_config.py` (LLM calls and backends), `code_manager.py` (compile and execute), `get_power.py` and `amd_power.py` (NVML and rocm-smi power measurement), `gpu_detector.py`, `prompt_dictionary.py` (prompt templates), `context/` (background-knowledge documents)
 - `source_codes/HeCBench/` — the benchmark kernels (see `source_apps.json` for per-kernel input parameters)
+- `source_codes/Miniapps/` — merged miniApp sources (see [its README](source_codes/Miniapps/README.md))
+- `paper_data/` — per-trial records and the spreadsheet behind the paper's results (see [its README](paper_data/README.md))
+- `scripts/` — `reproduce_paper.py` (recomputes the paper's numbers from `paper_data/`) and `setup_miniapps.sh` (stages the miniApps for the notebook)
 - `generated_codes/` — run outputs (gitignored)
 - `test_amd_integration.py`, `hip_code_test.py`, `gpu_state_checker.py` — standalone AMD/HIP and GPU-state helper scripts
 
@@ -79,7 +82,9 @@ Kernels with a local header compile correctly via the `-I` flag described in [Ad
 
 The two miniApps, XSBench (1,472 lines; `-m event -l 1700000000`) and miniMDock (2,394 lines; `-lfile ./input/7cpa/7cpa_ligand.pdbqt -nrun 250`), are built from merged source files through their own make scripts.
 
-> **Not yet included:** the merged miniApp sources (XSBench, miniMDock) are not in this repository yet, so those two applications cannot be run from a fresh clone. The 20 HeCBench applications above are fully included.
+XSBench's merged CUDA and HIP sources are in [`source_codes/Miniapps/XSBench/`](source_codes/Miniapps/), with setup steps in [its README](source_codes/Miniapps/README.md).
+
+> **Not yet included:** the merged miniMDock source is not in this repository yet, so miniMDock cannot be run from a fresh clone. Its per-trial results are in `paper_data/`.
 
 ## Getting Started
 
@@ -131,7 +136,20 @@ Each run writes to `generated_codes/experiment/<label>__<timestamp>/`: every gen
 - **Input parameters:** use the values in `source_apps.json` unchanged.
 - **Non-determinism:** because LLM inference is non-deterministic, a single run does not reproduce a table row. The paper's tables are averages over 30 trials per application and device.
 
-> **Not yet included:** the per-trial records and the analysis script that computes the paper's pass@*k* and energy-reduction@*k* values are not in this repository yet.
+### Paper data
+
+The per-trial records for all 1,320 trials, the spreadsheet the paper's tables were taken from, and the original pass@*k* / energy-reduction@*k* analysis script are in [`paper_data/`](paper_data/README.md). To recompute Tables II–V and the main numeric claims from the records and compare them with the printed values, run:
+
+```bash
+python scripts/reproduce_paper.py
+```
+
+This needs only `pandas` and `numpy`, not a GPU or an LLM. Every printed value is reproduced, either within rounding or within the Monte Carlo noise of the paper's energy-reduction@*k* estimates for *k* = 3 and 5. The one exception is a documented item in Table IV (the keogh / A100 source row; see [`paper_data/README.md`](paper_data/README.md)).
+
+### Differences from the published Artifact Description
+
+- The appendix says `unified_metrics_analyzer.py` estimates energy-reduction@*k* with 1,000 Monte Carlo simulations and seed 42. The script is included as it was used ([`paper_data/original_analysis/`](paper_data/original_analysis/)). Its point estimates use an unseeded simulation with 500 draws, and seed 42 applies only to its bootstrap confidence intervals. `scripts/reproduce_paper.py` computes the same expectation exactly.
+- The appendix lists both miniApps as included. XSBench is included; miniMDock is not yet (see above).
 
 ## Adding a New Kernel
 
@@ -165,7 +183,7 @@ If you use LASSI-EE in your research, please cite:
 
 > M. T. Dearing, Y. Tao, X. Wu, Z. Lan, and V. Taylor, "LASSI: An LLM-based Automated Self-Correcting Pipeline for Translating Parallel Scientific Codes," in *International Workshop on Large Language Models and HPC (LLMxHPC), IEEE International Conference on Cluster Computing (CLUSTER)*, 2024. DOI: [10.1109/CLUSTERWorkshops61563.2024.00029](https://doi.org/10.1109/CLUSTERWorkshops61563.2024.00029)
 
-> M. T. Dearing, X. Wu, V. Taylor, and Z. Lan, "LASSI-Verify: Adaptive Empirical Verification of LLM-Generated Parallel Scientific Code Transformations," in *SC26 Workshops (Correctness 2026)*, Chicago, IL, USA, Nov. 2026.
+> M. T. Dearing, X. Wu, Z. Lan, and V. Taylor, "LASSI-Verify: Adaptive empirical verification of LLM-generated parallel scientific code transformations," in *Proceedings of the 10th International Workshop on Software Correctness for HPC Applications (Correctness '26), held with SC26: The International Conference for High Performance Computing, Networking, Storage and Analysis*, Nov. 2026 (to appear).
 
 ## License
 

@@ -1,0 +1,108 @@
+trial_number,timestamp,experiment,gpu_vendor,app_name,code_line_count,llm,llm_coder,llm_judge,source_v0_energy_J,source_v0_avg_power_W,source_v0_runtime_s,base_v1_energy_J,base_v1_avg_power_W,base_v1_runtime_s,base_v1_valid,base_v1_energy_diff,base_v1_avg_power_diff,base_v1_runtime_diff,lassiee_energy_J,lassiee_avg_power_W,lassiee_runtime_s,lassiee_valid,lassiee_version,lassiee_llm_temp,lassiee_selfcorrections,lassiee_eeiterations,lassiee_energy_diff,lassiee_avg_power_diff,lassiee_runtime_diff,lassiee_optimization_methods,total_selfcorrections,total_eeiterations,pipeline_runtime_min
+1,10-24-2025_t13_11_17,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,157.95,68.82352941176471,2.2642178535461426,189.6658823529411,78.22222222222223,2.431713342666626,VALID,20.08,13.66,7.4,158,68.53,2.27,VALID,6,0.6,0,5,0.03,-0.43,0.26,None,0,6,15.26
+2,10-24-2025_t13_28_01,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,174.55312500000002,76.41176470588235,2.271195650100708,250.96500000000003,74.36,3.3931617736816406,VALID,43.78,-2.69,49.4,159.28,68.76,2.27,VALID,6,0.6,0,5,-8.75,-10.01,-0.05,"Pinned (page‐locked) host memory allocation via hipHostMalloc  
+Asynchronous host↔device transfers with hipMemcpyAsync  
+Dedicated HIP stream for overlapping transfers and execution  
+Event‐based GPU timing (hipEventRecord/ElapsedTime)  
+Elimination of CPU‐side busy‐waits (std::chrono/hipDeviceSynchronize)",0,9,24.29
+3,10-24-2025_t13_53_55,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,157.14000000000001,68.47058823529412,2.264240026473999,295.24000000000024,114.63157894736842,2.489137649536133,VALID,87.88,67.42,9.93,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,17.03
+4,10-24-2025_t14_12_25,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,145.92374999999998,63,2.2917230129241943,NA,NA,NA,INVALID,NA,NA,NA,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,14.81
+5,10-24-2025_t14_28_42,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,143.49124999999998,62.23529411764706,2.270353317260742,211.96736842105253,78.05,2.720061779022217,VALID,47.72,25.41,19.81,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,0,6,15.9
+6,10-24-2025_t14_46_04,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,181.05937499999985,78.52941176470588,2.2748382091522217,202.33351111111094,79.20842105263158,2.4958181381225586,VALID,11.75,0.86,9.71,174.82,76.53,2.28,VALID,3,0.2,0,2,-3.45,-2.55,0.23,"Pinned host memory via hipHostMalloc  
+Asynchronous host↔device transfers using hipMemcpyAsync  
+Stream-based kernel dispatch and memory operations  
+Stream-scoped synchronization instead of device-wide synchronizations  
+HIP events for fine-grained timing in place of global barriers",0,6,19.09
+7,10-24-2025_t15_06_47,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,176.1111600000001,80.9334375,2.2550649642944336,174.67249999999999,75.41176470588235,2.3672235012054443,VALID,-0.82,-6.82,4.97,172.03,70.33,2.37,VALID,3,0.2,1,2,-2.32,-13.1,5.1,"Pinned (page-locked) host memory for faster transfers  
+Event-based GPU timing to reduce synchronization overhead  
+Kernel `__launch_bounds__` annotations for better occupancy  
+Vectorized loads (`int4`) with `#pragma unroll` in the AoS kernel  
+Setting cache preference to favor L1 (`hipDeviceSetCacheConfig`)  
+Using `hipDeviceReset` at exit to cleanly power down the GPU",1,6,19.34
+8,10-24-2025_t15_27_44,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,173.87499999999991,76.47058823529412,2.2594285011291504,290.2744828,72.13333333333334,4.071796655654907,VALID,66.94,-5.67,80.21,114.44,77.64,1.41,VALID,4,0.2,0,3,-34.18,1.53,-37.59,"• Page-locked (pinned) host memory via hipHostMalloc/hipHostFree  
+• Querying device properties (warp size and max threads) with hipGetDeviceProperties  
+• Dynamically computing blockSize as a multiple of wave (warp) size and adjusting grid accordingly",0,7,20.58
+9,10-24-2025_t15_50_00,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,175.49875,76.11764705882354,2.2649011611938477,258.3478687500001,76.07790000000001,3.3754756450653076,VALID,47.21,-0.05,49.03,160.42,68.94,2.28,VALID,2,0.2,0,1,-8.59,-9.43,0.67,• Allocating host-side buffers with pinned (page-locked) memory via hipHostMalloc/hipHostFree instead of standard malloc/free,0,6,17.22
+10,10-24-2025_t16_08_52,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,160.4133937500001,68.93941176470588,2.268545389175415,239.94521739130437,74.41666666666667,3.2852065563201904,VALID,49.58,7.95,44.82,143.74,62.06,2.27,VALID,6,0.2,0,5,-10.39,-9.98,0.06,"- Vectorized memory loads in AoS kernel using `int4`
+- Asynchronous kernel launches and timing with HIP events
+- Eliminated redundant `hipDeviceSynchronize()` calls
+- Reduced host–device synchronization barriers",0,9,23.34
+11,10-24-2025_t16_33_48,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,159.84,69.64705882,2.2648508548736572,175.06312499999996,75.23529411764706,2.3610241413116455,VALID,9.52,8.02,4.25,157.93,72.94,2.22,VALID,6,0.6,0,5,-1.19,4.73,-1.98,"- Internal iteration loop inside the kernel (reduces kernel-launch overhead)  
+- Single-kernel launch instead of multiple launches  
+- Only final-iteration result written to global memory (cuts down on store traffic)  
+- Reduced host–device synchronization calls",0,9,23.71
+12,10-24-2025_t16_59_27,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,174.9449999999999,76.94117647058823,2.270054817199707,146.79714285714283,71.73333333333333,2.037492275238037,INVALID,-16.09,-6.77,-10.24,144.02,62.18,2.27,VALID,3,0.2,0,2,-17.68,-19.19,0,"• Replaced host‐side `<chrono>` timing and repeated `hipDeviceSynchronize()` with HIP event timing (hipEventRecord/hipEventSynchronize/hipEventElapsedTime).  
+• Eliminated redundant global synchronizations to reduce busy‐waiting on the CPU and idle‐waiting on the GPU.  
+• Scoped synchronization only to the timing events, minimizing power‐hungry stalls.",0,6,17.61
+13,10-24-2025_t17_18_53,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,161.8133333333334,74,2.2644896507263184,203.6155789473685,74.398,2.776669741,VALID,25.83,0.54,22.62,80.56,67.56,1.23,VALID,9,0.6,0,8,-50.21,-8.7,-45.68,"• Page-locked (“pinned”) host allocations via hipHostMalloc  
+• HIP event–based timing to remove extra CPU↔GPU synchronizations  
+• Cooperative block‐level reduction in AoSKernel using shared memory  
+• Strided per-thread loads for full memory coalescing in AoSKernel  
+• One‐block‐per‐tree launch configuration to maximize occupancy and enable shared‐memory reduction",0,11,28.64
+14,10-24-2025_t17_49_17,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,160.85666666666674,73.5625,2.255831480026245,1378.1026635273972,69.09277210884355,19.913455486297607,VALID,756.73,-6.08,782.75,146.88,64,2.27,VALID,4,0.2,0,3,-8.69,-13,0.63,"• Vectorized memory loads using `int4`  
+• Loop unrolling with `#pragma unroll`",0,7,18.4
+15,10-24-2025_t18_09_17,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,177.66374999999982,76.35294118,2.275420665740967,136.92307692307685,71.42857142857143,1.9098560810089111,VALID,-22.93,-6.45,-16.07,135.88,71.29,1.92,VALID,7,0.8,0,6,-23.52,-6.63,-15.62,"• Reduced work‐group size and use of __launch_bounds__ for occupancy/power tuning  
+• Vectorized loads via int4 in the AoS kernel  
+• Loop unrolling (#pragma unroll) in both kernels  
+• Pinned (page‐locked) host memory allocation with hipHostMalloc  
+• GPU timing via hipEvent_t instead of host‐side chrono",0,10,27.83
+16,10-24-2025_t18_38_43,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,167.9264625000001,72.16823529411764,2.272369146347046,210.72269473684202,78.197875,2.742605447769165,VALID,25.49,8.35,20.69,158.8,77.6,2.09,VALID,11,0.6,0,10,-5.43,7.53,-8.03,"- Offloaded data initialization to the GPU with FillAoS and FillSoA kernels  
+- Eliminated host-to-device memcpy for initial data by initializing on device  
+- Allocated host buffers as pinned memory via hipHostMalloc  
+- Used HIP events for GPU‐only timing, reducing host–device synchronization  
+- Replaced CPU nested‐loop reference computation with a closed‐form formula",0,11,28.06
+17,10-24-2025_t19_08_23,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,147.27305156249997,63.29220588235294,2.2755959033966064,196.74666666666667,75.15789473684211,2.6168692111968994,VALID,33.59,18.75,15,146.2,63.12,2.28,VALID,4,0.2,0,3,-0.73,-0.27,0.19,"Use of GPU event timing (hipEventRecord/hipEventElapsedTime) instead of host timers  
+Reduced explicit hipDeviceSynchronize calls by synchronizing on events only  
+Timing only the kernel launches (excluding memcpy) to avoid extra stalls",0,7,19.1
+18,10-24-2025_t19_29_05,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,176.44812499999983,76.52941176470588,2.2677154541015625,NA,NA,NA,INVALID,NA,NA,NA,158.69,69.47,2.3,VALID,6,0.6,0,5,-10.06,-9.22,1.42,"Pinned (page-locked) host memory allocation (hipHostMalloc/hipHostFree)
+Asynchronous memory copies with hipMemcpyAsync
+Multiple CUDA streams to overlap and isolate AoS/SoA workloads
+Event-based GPU timing (hipEventRecord/hipEventElapsedTime)
+Stream-level synchronization instead of full device synchronizations",0,9,22.14
+19,10-24-2025_t19_52_48,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,163.06245000000013,71.05117647058823,2.283486843109131,186.19913684210542,73.398,2.548314332962036,VALID,14.19,3.3,11.6,142.23,61.41,2.23,VALID,4,0.2,0,3,-12.78,-13.57,-2.34,"• Fusion of host-side iterations into a single device kernel  
+• Reduction of kernel launches from N to 1 per algorithm  
+• Fewer host–device synchronizations  
+• Avoidance of redundant global-memory writes by only storing the final iteration’s result",0,7,21.16
+20,10-24-2025_t20_15_32,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,146.16812812499995,62.81735294117648,2.293870210647583,165.61875000000012,71.17647058823529,2.280503511428833,VALID,13.31,13.31,-0.58,N/A,N/A,N/A,N/A,0,N/A,N/A,N/A,N/A,N/A,N/A,None,1,6,15.44
+21,10-24-2025_t20_32_27,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,174.64950000000005,76.10000000000001,2.2859079837799072,260.83809347826093,79.60822916666666,3.225260019302368,VALID,49.35,4.61,41.09,82.23,75.74,1.19,VALID,3,0.2,0,2,-52.92,-0.47,-47.94,"Cooperative shared‐memory reduction per block  
+Chunked, strided global loads for full coalescing  
+Compile‐time `static_assert` for work‐division correctness  
+Closed‐form reference computation on CPU  
+HIP event–based timing to reduce CPU idle overhead  
+Separate grid configurations matching new kernel decomposition",0,6,16.36
+22,10-24-2025_t20_50_24,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,176.3121093749998,75.77205882,2.3152177333831787,179.42645,77.82117647058824,2.345163583755493,VALID,1.77,2.7,1.29,162.72,70.25,2.34,VALID,5,0.4,0,4,-7.71,-7.29,1.07,"pinned host memory allocation (hipHostMalloc/hipHostFree)
+asynchronous timing with HIP events (hipEventRecord/hipEventElapsedTime)
+elimination of per-iteration hipDeviceSynchronize to reduce sync stalls",1,8,20.57
+23,10-24-2025_t21_12_34,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,180.53812500000012,77.58823529411765,2.312394142150879,204.19240249999993,71.75976190476189,2.8152737617492676,VALID,13.1,-7.51,21.75,164.61,74.2,2.27,VALID,2,0.2,0,1,-8.82,-4.37,-1.83,"Kernel fusion via in‐kernel repetition loop  
+Use of GPU constant memory (`__constant__ gRepeat`) for broadcast parameters  
+Reduction of host‐device synchronization and kernel launch overhead",0,6,16.29
+24,10-24-2025_t21_30_28,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,174.05603906250016,75.49191176470588,2.308279275894165,192.4034888888889,74.70368421,2.616492986679077,VALID,10.54,-1.04,13.35,155.26,67.34,2.3,VALID,5,0.4,0,4,-10.8,-10.8,-0.36,"• Use of hipEventRecord and hipEventSynchronize for GPU‐side timing rather than host‐side chrono + hipDeviceSynchronize  
+• Removal of global hipDeviceSynchronize calls in favor of stream‐ordered event synchronization  
+• Scoped creation/destruction of hipEvent objects to precisely bracket kernel execution without excessive CPU blocking",0,8,20.79
+25,10-24-2025_t21_52_53,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,177.3845999999999,77.29176470588236,2.3121213912963867,200.77442222222209,78.92421053,2.4805150032043457,VALID,13.19,2.11,7.28,155.67,68.46,2.3,VALID,2,0.2,0,1,-12.24,-11.43,-0.52,"Use a closed-form formula to compute reference sums on the host instead of explicit nested loops, reducing CPU work and overall energy consumption.",0,6,17.31
+26,10-24-2025_t22_11_47,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,191.65265624999995,82.74264705882354,2.2983148097991943,158.75561250000004,69.17455882352941,2.2661006450653076,VALID,-17.16,-16.4,-1.4,158.62,69.11,2.28,VALID,7,0.8,0,6,-17.24,-16.48,-0.8,"• 16-byte data alignment for vector loads  
+• Vectorized loads via int4 and loop unrolling  
+• Internal iteration loops inside kernels to collapse multiple launches  
+• Boundary checks to disable idle threads  
+• Pinned (page-locked) host memory via hipHostMalloc  
+• Single kernel launches with hipEvent timing instead of host‐side looped launches",1,10,25.95
+27,10-24-2025_t22_39_21,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,179.09750588235295,72.59555555555556,2.419940710067749,178.97615937499992,76.22088235294119,2.4152896404266357,VALID,-0.07,4.99,-0.19,178.98,76.22,2.42,basellm_stage1_VALID,1,0.2,1,0,-0.07,4.99,0,"• Kernel launch bounds (`__launch_bounds__`)  
+• Pinned (page-locked) host memory (`hipMallocHost`)  
+• Asynchronous transfers with streams (`hipMemcpyAsync` + `hipStream_t`)  
+• Event-based GPU timing (`hipEventRecord`/`hipEventElapsedTime`)  
+• Stream synchronization instead of full device sync",1,6,17.56
+28,10-24-2025_t22_58_31,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,175.60931250000002,76.87411764705882,2.280102252960205,2373.840931,71.31679591836739,33.279444456100464,VALID,1251.77,-7.23,1359.56,112.13,104.38,1.03,VALID,9,0.2,0,8,-36.15,35.78,-54.83,"• Offloaded data initialization to small GPU kernels (AoSInit/SoAInit) instead of host loops + large H2D copies  
+• Allocated pinned (page-locked) host memory via hipHostMalloc for higher DMA throughput  
+• Swapped naïve per-thread summation with a block-based shared-memory reduction in AoSKernel  
+• Used HIP events for on-device timing instead of std::chrono + hipDeviceSynchronize  
+• Tuned grid/block dimensions for full occupancy and reduced idle threads",0,11,29.49
+29,10-24-2025_t23_29_40,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,175.4500000000001,75.05882352941177,2.267981767654419,173.9864812500001,75.11558823529413,2.2958133220672607,VALID,-0.83,0.08,1.23,159.35,69.11,2.3,VALID,7,0.8,0,6,-9.18,-7.93,1.41,"Pinned (page-locked) host memory allocation  
+Asynchronous memory copy (hipMemcpyAsync)  
+Compute/data-transfer pipelining using multiple streams  
+Event-based stream synchronization (hipEventRecord/WaitEvent)  
+GPU‐side timing with hipEventElapsedTime",1,10,27.93
+30,10-24-2025_t23_59_12,exp0925_gpto4mini_layout_ee_AMD,AMD,layout-hip_main_ee_refactorcode_HIP_expexp0925_gpto4mini_layout_ee_AMD,197,gpto4mini,gpto4mini,gpt41,165.76133333333348,75.4375,2.273517370223999,222.6984579545454,70.30228260869565,3.1799442768096924,VALID,34.35,-6.81,39.87,95.78,78.11,1.22,VALID,5,0.2,0,4,-42.22,3.54,-46.34,"• Use of page-locked (pinned) host memory via hipHostMalloc/hipHostFree for faster host–device transfers  
+• Block-parallel reduction in AoSKernel to distribute work across threads and reduce per-thread workload  
+• Shared-memory reduction (tree-structured) to lower global-memory transactions and synchronization overhead  
+• Strided loads within a block to achieve fully coalesced memory accesses  
+• Adjusted grid configuration per kernel to maximize occupancy and minimize idle cycles",0,8,21.6

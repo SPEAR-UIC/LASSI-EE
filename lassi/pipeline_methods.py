@@ -167,7 +167,7 @@ def test_source_code(app_name, experiment_data_directory,
                     exe_input_parameters = "-m event -l 1700000000".split()
             elif source_lang == "HIP":
                 if app_name == "miniMDock":
-                    execute_file = "bin/autodock_hip_gpu_64wi"  # HARD CODED FOR MINIMDOCK
+                    execute_file = "bin/autodock_gpu_64wi"  # HARD CODED FOR MINIMDOCK (same binary name as the refactored-code runs)
                     exe_input_parameters = "-lfile ./input/7cpa/7cpa_ligand.pdbqt -nrun 250".split()
                 elif app_name == "XSBench":
                     execute_file = "XSBench"  # HARD CODED FOR XSBENCH

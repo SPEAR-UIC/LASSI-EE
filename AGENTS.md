@@ -71,7 +71,7 @@ lassi/                  Core package
 
 source_codes/HeCBench/   The 20 HeCBench kernels in the reported experiment
                          (flat layout: <kernel>/<kernel>-cuda_main.cu, -hip_main.cu)
-source_codes/Miniapps/   Merged miniApp sources (XSBench; see its README)
+source_codes/Miniapps/   Merged miniApp sources (XSBench; miniMDock kernels + Makefiles, upstream fetched by setup)
 test_codes/              Small kernels used during development (not in the paper)
 
 paper_data/              Per-trial records and spreadsheet behind the paper's results

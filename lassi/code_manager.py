@@ -250,8 +250,10 @@ def execute_code(experiment_data_directory, code_version, zero_shot, trial_numbe
     # Change the working directory to the subdirectory of the executable
     if make_script:
         os.chdir(initial_dir)
-        # executable = directory_path + "/" + executable
-        # executable = experiment_data_directory
+        # Keep the executable's subfolder, if any, relative to the app folder:
+        # miniMDock builds bin/autodock_gpu_64wi, XSBench builds XSBench in place.
+        if directory_path:
+            executable = os.path.join(directory_path, executable)
     else:
         # os.chdir(initial_dir + "/" + directory_path)
         os.chdir(directory_path)
@@ -508,7 +510,9 @@ def execute_code_amd(experiment_data_directory, code_version, zero_shot, trial_n
 
     if make_script:
         os.chdir(initial_dir)
-        # executable = directory_path + "/" + executable
+        # Keep the executable's subfolder, if any (miniMDock: bin/autodock_gpu_64wi).
+        if directory_path:
+            executable = os.path.join(directory_path, executable)
     else:
         os.chdir(directory_path)
         

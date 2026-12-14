@@ -2,6 +2,8 @@
 
 <img src="lassi/lassi-ee-logo.png" alt="LASSI-EE Logo" width="300"/>
 
+[![DOI](https://zenodo.org/badge/915784791.svg)](https://doi.org/10.5281/zenodo.25175842)
+
 ## What is LASSI-EE?
 
 LASSI-EE (LLM-based Automated Self-correcting pipeline for generating parallel ScIentific codes for Energy Efficiency) is an automated framework that refactors parallel scientific GPU codes to consume less energy. It closes the loop between LLM code generation and empirical measurement: every candidate is compiled, executed and power-profiled on the target GPU, and those measurements, together with compiler and runtime errors, are fed back into the next generation attempt.
@@ -128,6 +130,14 @@ In `experimental_setup()`, set the application (`source_collection`, `source_app
 Each run writes to `generated_codes/experiment/<label>__<timestamp>/`: every generated code version, a power plot and power CSV for each version, the per-trial results (`lassi-ee_pipeline_data.csv`), and a metadata summary. A trial typically takes tens of minutes, depending on how many iterations the LLM needs.
 
 ## Reproducing the Paper's Setup
+
+The code and data that accompany the paper are archived as release [`v1.0.0`](https://github.com/SPEAR-UIC/LASSI-EE/releases/tag/v1.0.0):
+
+| Paper | Release | Archive (DOI) |
+|---|---|---|
+| Dearing et al., EESP '26 at SC26 | [`v1.0.0`](https://github.com/SPEAR-UIC/LASSI-EE/releases/tag/v1.0.0) | [10.5281/zenodo.25175843](https://doi.org/10.5281/zenodo.25175843) |
+
+To reproduce the paper, check out that tag (`git checkout v1.0.0`) or download the archive. The DOI in the badge at the top, [10.5281/zenodo.25175842](https://doi.org/10.5281/zenodo.25175842), always resolves to the latest LASSI-EE release.
 
 - **Models:** `o4-mini` for context building and code generation on the HeCBench applications, `gpt-5` for code generation on the two miniApps, and `gpt-4.1` as the Judge. The notebook defaults to these OpenAI model IDs.
 - **Sampling temperature:** neither o4-mini nor GPT-5 accepts one, so in all reported experiments the 0.2-to-1.0 value served only as the stopping counter; LASSI-EE drops the parameters these models reject automatically.

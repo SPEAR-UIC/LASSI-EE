@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 type: software
 version: 1.0.0
-date-released: 2026-12-14
+date-released: 2026-12-13
 doi: "10.5281/zenodo.25175842"
 title: "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency"
 abstract: "LASSI-EE is an LLM-based automated self-correcting pipeline that refactors parallel scientific GPU codes for energy efficiency, guided by power measured on the target GPU."
@@ -50,4 +50,4 @@ preferred-citation:
   location: "Chicago, Illinois, USA"
   year: 2026
   month: 11
-  # DOI not yet assigned; proceedings are not indexed until around the conference date.
+  doi: "10.1109/SCW72768.2026.00196"

@@ -82,9 +82,9 @@ Kernels with a local header compile correctly via the `-I` flag described in [Ad
 
 The two miniApps, XSBench (1,472 lines; `-m event -l 1700000000`) and miniMDock (2,394 lines; `-lfile ./input/7cpa/7cpa_ligand.pdbqt -nrun 250`), are built from merged source files through their own make scripts.
 
-XSBench's merged CUDA and HIP sources are in [`source_codes/Miniapps/XSBench/`](source_codes/Miniapps/), with setup steps in [its README](source_codes/Miniapps/README.md).
+XSBench's merged CUDA and HIP sources are in [`source_codes/Miniapps/XSBench/`](source_codes/Miniapps/), with setup steps in [its README](source_codes/Miniapps/README.md). Run `bash scripts/setup_miniapps.sh` to stage both miniApps for the notebook.
 
-> **Not yet included:** the merged miniMDock source is not in this repository yet, so miniMDock cannot be run from a fresh clone. Its per-trial results are in `paper_data/`.
+miniMDock's merged CUDA kernel and Makefiles are in [`source_codes/Miniapps/miniMDock/`](source_codes/Miniapps/miniMDock/README.md). The setup script fetches the rest of the application from upstream. The merged HIP kernel used on the MI100 was not preserved, so the repository contains a reconstruction built from upstream's HIP kernels in the same way as the CUDA file. Its code is identical to upstream, but it has not yet been compiled on an AMD GPU (see that folder's README).
 
 ## Getting Started
 
@@ -149,7 +149,7 @@ This needs only `pandas` and `numpy`, not a GPU or an LLM. Every printed value i
 ### Differences from the published Artifact Description
 
 - The appendix says `unified_metrics_analyzer.py` estimates energy-reduction@*k* with 1,000 Monte Carlo simulations and seed 42. The script is included as it was used ([`paper_data/original_analysis/`](paper_data/original_analysis/)). Its point estimates use an unseeded simulation with 500 draws, and seed 42 applies only to its bootstrap confidence intervals. `scripts/reproduce_paper.py` computes the same expectation exactly.
-- The appendix lists both miniApps as included. XSBench is included; miniMDock is not yet (see above).
+- The appendix lists both miniApps as included. Both are, but the merged miniMDock HIP kernel is a reconstruction, and the full miniMDock application is fetched from upstream by `scripts/setup_miniapps.sh` rather than stored in the repository (see above).
 
 ## Adding a New Kernel
 

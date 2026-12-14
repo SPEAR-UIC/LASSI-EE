@@ -22,6 +22,6 @@ bash scripts/setup_miniapps.sh
 
 Then, in `experimental_setup()` of `LASSI_power_pipeline_v3.ipynb`, set `source_collection = "Miniapps"`, `source_app = "XSBench"` and `make_script = True`. The source language (`CUDA` or `HIP`) selects the `cuda/` or `hip/` build. For the paper's AMD runs, the `XSBench` entry in `source_apps.json` pointed to `XSBench/hip`, so set its `app_folder` to `"XSBench/hip"` when running on an AMD GPU. The paper used GPT-5 as the code-generation model for both miniApps.
 
-## miniMDock (not yet included)
+## miniMDock (included; HIP kernel reconstructed)
 
-miniMDock ([ORNL-PE/miniMDock](https://github.com/ORNL-PE/miniMDock), LGPL-2.1-or-later) is not yet included in this repository. Its per-trial results are in [`paper_data/per_trial/`](../../paper_data/per_trial/). Build notes from the experiments are in [`../miniMDock_CUDA_tutorial.md`](../miniMDock_CUDA_tutorial.md).
+The merged CUDA kernel used in the experiments, a reconstruction of the merged HIP kernel, and the two Makefiles are in [`miniMDock/`](miniMDock/). The rest of the application is fetched from upstream ([ORNL-PE/miniMDock](https://github.com/ORNL-PE/miniMDock), GPL-2.0 and/or LGPL-2.1) by `scripts/setup_miniapps.sh`. See [`miniMDock/README.md`](miniMDock/README.md) for provenance, the reconstruction and run instructions. Build notes from the experiments are in [`miniMDock_CUDA_tutorial.md`](miniMDock_CUDA_tutorial.md).

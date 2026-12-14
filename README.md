@@ -36,6 +36,8 @@ The **LLM-as-a-Judge** compares the source and refactored code together with the
 
 **Power measurement.** Power is sampled every 0.01 s from NVML on NVIDIA GPUs and from `rocm-smi --showpower` on AMD GPUs. Idle power is estimated from readings taken before and after each execution (with 15 s of post-run capture) and subtracted from every sample to give net energy; negative net samples (measurement noise) are clamped to zero. Vendor counters update coarsely — on the A100, NVML repeats each reading across about ten 10 ms samples — so the paper's applications all run for at least a second, and results are averaged over 30 trials. Very short runs cannot be resolved.
 
+> **Scope of this release.** This repository reproduces the paper's energy-efficiency experiment: the pipeline, the 22 applications, and the per-trial data and analysis script behind the paper's results in Tables II–V (see [Reproducing the Paper's Setup](#reproducing-the-papers-setup)). Empirical verification of refactored code is in [LASSI-Verify](#related-projects). Further development, including merging code translation, optimization and verification into one pipeline, continues in [LASSI](https://github.com/SPEAR-UIC/LASSI).
+
 ## Repository Layout
 
 - `LASSI_power_pipeline_v3.ipynb` — the entry point: configure `experimental_setup()` and run the pipeline

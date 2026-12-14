@@ -36,7 +36,7 @@ The **LLM-as-a-Judge** compares the source and refactored code together with the
 
 **Power measurement.** Power is sampled every 0.01 s from NVML on NVIDIA GPUs and from `rocm-smi --showpower` on AMD GPUs. Idle power is estimated from readings taken before and after each execution (with 15 s of post-run capture) and subtracted from every sample to give net energy; negative net samples (measurement noise) are clamped to zero. Vendor counters update coarsely — on the A100, NVML repeats each reading across about ten 10 ms samples — so the paper's applications all run for at least a second, and results are averaged over 30 trials. Very short runs cannot be resolved.
 
-> **Scope of this release.** This repository reproduces the paper's energy-efficiency experiment: the pipeline, the 22 applications, and the per-trial data and analysis script behind the paper's results in Tables II–V (see [Reproducing the Paper's Setup](#reproducing-the-papers-setup)). Empirical verification of refactored code is in [LASSI-Verify](#related-projects). Further development, including merging code translation, optimization and verification into one pipeline, continues in [LASSI](https://github.com/SPEAR-UIC/LASSI).
+> **Scope of this release.** This repository reproduces the paper's energy-efficiency experiment: the pipeline, the 22 applications, and the per-trial data and analysis script behind the paper's results in Tables II–V (see [Reproducing the Paper's Setup](#reproducing-the-papers-setup)). Empirical verification of refactored code is in [LASSI-Verify](https://github.com/SPEAR-UIC/LASSI-Verify). Further development, including merging code translation, optimization and verification into one pipeline, continues in [LASSI](https://github.com/SPEAR-UIC/LASSI).
 
 ## Repository Layout
 
@@ -179,9 +179,9 @@ No code changes are required to add a kernel from the HeCBench collection that i
 
 LASSI-EE is part of a suite of tools from the SPEAR research group exploring LLM-based automated refactoring of parallel scientific GPU/HPC code:
 
-- **LASSI** — the original self-correcting pipeline for translating parallel scientific code between languages (e.g., CUDA to OpenMP) via an iterative LLM self-correction loop. LASSI-EE builds directly on this design.
+- [**LASSI**](https://github.com/SPEAR-UIC/LASSI) — the original self-correcting pipeline for translating parallel scientific code between languages (e.g., CUDA to OpenMP) via an iterative LLM self-correction loop. LASSI-EE builds directly on this design.
 - **LASSI-EE** (this repository) — re-targets the same self-correction loop at energy-efficiency refactoring, using runtime GPU power profiling and an LLM-as-a-Judge screening step.
-- **LASSI-Verify** — replaces human review / LLM-judge screening with a three-tier empirical verification framework plus a witness chain for cheat-resistant loop-deletion detection.
+- [**LASSI-Verify**](https://github.com/SPEAR-UIC/LASSI-Verify) — replaces human review / LLM-judge screening with a three-tier empirical verification framework plus a witness chain for cheat-resistant loop-deletion detection.
 
 See the Citation section below for references to all three.
 

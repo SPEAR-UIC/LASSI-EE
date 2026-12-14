@@ -2,7 +2,7 @@
 
 This folder holds the experimental records behind the results reported in:
 
-> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, V. Taylor, "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency," *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26* (Nov. 2026) (to appear).
+> M. T. Dearing, Y. Tao, X. Wu, Z. Lan, V. Taylor, "LASSI-EE: LLM-based automated refactoring of parallel scientific codes for energy efficiency," *Proceedings of the 3rd International Workshop on Energy Efficiency with Sustainable Performance (EESP '26), held with SC26* (Nov. 2026). DOI: [10.1109/SCW72768.2026.00196](https://doi.ieeecomputersociety.org/10.1109/SCW72768.2026.00196)
 
 To recompute the paper's tables and main numeric claims from these records and compare them with the printed values, run from the repository root:
 

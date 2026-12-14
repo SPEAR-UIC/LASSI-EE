@@ -2,7 +2,7 @@
 """Recompute the LASSI-EE paper's results from the released per-trial records.
 
 Dearing et al., "LASSI-EE: LLM-based automated refactoring of parallel
-scientific codes for energy efficiency," EESP '26 (SC26), to appear.
+scientific codes for energy efficiency," EESP '26 (SC26), doi:10.1109/SCW72768.2026.00196.
 
 Reads paper_data/per_trial/*.csv (22 applications x 2 GPUs x 30 trials),
 recomputes Table IV (which contains every Table II row), Table V (which
